@@ -199,15 +199,15 @@ def access_token(data, public_key, fake_user, headers_app, access_token_2fa_logi
             )
 
     def wrapper(
-        *,
-        user="",
-        device_uid="",
-        app_id="",
-        fake=False,
-        internal_group=data.internal_user.auto.group,
-        password="",
-        is_service=False,
-        is_2fa=False
+            *,
+            user="",
+            device_uid="",
+            app_id="",
+            fake=False,
+            internal_group=data.internal_user.auto.group,
+            password="",
+            is_service=False,
+            is_2fa=False
     ) -> Services | tuple:
         username = (user or data["user"]) if not fake else fake_user()
         username = username if "@" in username else f"{username}{data['domain']}"
@@ -261,7 +261,7 @@ def access_token_2fa_login(
         payload = dict(
             username=_username,
             password=encrypt_util.encrypt_rsa_base64(
-                    password or data["password"], public_key
+                password or data["password"], public_key
             ),
             grant_type="password",
         )
@@ -445,7 +445,7 @@ def data(runtime_profile, res_yaml, config):
     # User prefixes
     full_data["user_prefixes"] = res_yaml["user_prefix"]
     default_user_prefix = (
-        res_yaml["general_data"]["internal_user"]["auto"]["prefix"] + "_"
+            res_yaml["general_data"]["internal_user"]["auto"]["prefix"] + "_"
     )
     full_data["user_prefix"] = default_user_prefix
     full_data["external_prefix"] = f"auto_ext_unused_"
@@ -605,9 +605,9 @@ def avoid_timeout():
                 try:
                     return f(*args, **kwargs)
                 except (
-                    requests.exceptions.ConnectTimeout,
-                    requests.exceptions.ReadTimeout,
-                    requests.exceptions.ConnectionError,
+                        requests.exceptions.ConnectTimeout,
+                        requests.exceptions.ReadTimeout,
+                        requests.exceptions.ConnectionError,
                 ):
                     time.sleep(polling)
 
@@ -698,7 +698,7 @@ def create_3rd_party_accounts(
         resp_3rd = user_sv.third_party_account.create(amount=amount)
 
         request.addfinalizer(
-            lambda : user_sv.third_party_account.post_delete(
+            lambda: user_sv.third_party_account.post_delete(
                 item_id=resp_3rd.json()["data"][0]["id"], step=CLEAN)
         )
 
@@ -730,12 +730,12 @@ def get_default_folder(data, data_dav, headers, logger):
 
         col_id = resp_setting["default_folder"]
         cal_uri = (
-            resp_setting["default_cal"]
-            or user_sv.setting.put(
-                dict(data=dict(default_folder=col_id)),
-                step=PREREQUISITE,
-                check_code=200,
-            )["data"]["default_cal"]
+                resp_setting["default_cal"]
+                or user_sv.setting.put(
+            dict(data=dict(default_folder=col_id)),
+            step=PREREQUISITE,
+            check_code=200,
+        )["data"]["default_cal"]
         )
 
         global exist_calendar_uri
@@ -760,7 +760,7 @@ def get_init_collections_of_user(logger, data, headers, res_yaml):
             item
             for item in resp.json()["data"]
             if item["name"]
-            in [def_col["name"] for def_col in res_yaml["initial_data"]["collections"]]
+               in [def_col["name"] for def_col in res_yaml["initial_data"]["collections"]]
         ]
 
         logger.info(
@@ -779,7 +779,7 @@ def get_init_collections(get_init_collections_of_user):
 
 @pytest.fixture(scope="session")
 def get_cal_uri_by_col_id(
-    data, data_dav, res_yaml, headers, logger, get_default_folder, get_omni_calendar_uri
+        data, data_dav, res_yaml, headers, logger, get_default_folder, get_omni_calendar_uri
 ):
     # get_calendar_uri_by_collection_id
     def _handler(collection_id, /, *, user_headers=headers, user_sv: Services = None, **kwargs):
@@ -842,15 +842,15 @@ def get_omni_calendar_uri(data, data_dav, res_yaml, headers, logger):
 
 @pytest.fixture(scope="session")
 def create_objects(
-    data,
-    data_dav,
-    headers,
-    request,
-    delete_objects,
-    logger,
-    get_cal_uri_by_col_id,
-    fake_user,
-    runtime_profile,
+        data,
+        data_dav,
+        headers,
+        request,
+        delete_objects,
+        logger,
+        get_cal_uri_by_col_id,
+        fake_user,
+        runtime_profile,
 ):
     """
     Creates objects of a specified type and amount for testing purposes.
@@ -1242,7 +1242,7 @@ def delete_objects(logger, data, data_dav, headers, delete_trash_objects):
                             **(
                                 dict(
                                     collection_id=collection_id
-                                    or item["linked_collection"]["collection_id"]
+                                                  or item["linked_collection"]["collection_id"]
                                 )
                                 if _api_url == data.url.url_members_delete
                                 else dict()
@@ -1257,7 +1257,7 @@ def delete_objects(logger, data, data_dav, headers, delete_trash_objects):
 
         match object_type:
             case _ if object_type in (
-                ObjectsModel.dav().list_mix + [ObjectsModel.SCHEDULE_CALL]
+                    ObjectsModel.dav().list_mix + [ObjectsModel.SCHEDULE_CALL]
             ):
                 dav_util.delete_multiple_objects(objects_data, **dav)
             case data.object_types.api.BOOKMARK:
@@ -1274,9 +1274,9 @@ def delete_objects(logger, data, data_dav, headers, delete_trash_objects):
                 for _id in meeting_ids:
                     user_sv.meetings.delete(item_id=_id, step=CLEAN)
             case (
-                data.object_types.api.EMAIL
-                | data.object_types.api.GMAIL
-                | data.object_types.api.EMAIL365
+            data.object_types.api.EMAIL
+            | data.object_types.api.GMAIL
+            | data.object_types.api.EMAIL365
             ):
                 _delete_items(data.url.metadata_emails_delete)
             case object_type if object_type == ObjectsModel().COLLECTION:
@@ -1336,13 +1336,13 @@ def create_linked_collection(logger, data, headers, random_objects_data):
 
 @pytest.fixture(scope="session")
 def create_objects_linked_collection(
-    logger,
-    data,
-    headers,
-    create_objects_by_list,
-    get_default_folder,
-    get_cal_uri_by_col_id,
-    runtime_profile,
+        logger,
+        data,
+        headers,
+        create_objects_by_list,
+        get_default_folder,
+        get_cal_uri_by_col_id,
+        runtime_profile,
 ):
     def _handler(object_type=None, collection_id=None, amount=1, user_sv: Services = None, **kwargs):
         user_headers = kwargs.pop("user_headers", None) or headers
@@ -1451,19 +1451,19 @@ def get_default_kanban(logger, data, headers):
 
 @pytest.fixture(scope="session")
 def create_objects_kanban_card(
-    logger,
-    data,
-    headers,
-    create_objects_linked_collection,
-    get_default_kanban,
+        logger,
+        data,
+        headers,
+        create_objects_linked_collection,
+        get_default_kanban,
 ):
     def _handler(
-        object_type,
-        collection_id=None,
-        kanban_id=None,
-        amount=1,
-        user_sv: Services = None,
-        **kwargs,
+            object_type,
+            collection_id=None,
+            kanban_id=None,
+            amount=1,
+            user_sv: Services = None,
+            **kwargs,
     ):
         user_headers = kwargs.pop("user_headers", None) or headers
         user_sv = user_sv or Services(user_headers)
@@ -1523,13 +1523,13 @@ def trash_objects(logger, data, headers):
     """post_trashes"""
 
     def _handler(
-        object_type,
-        objects_data,
-        /,
-        user_headers=None,
-        user_sv=None,
-        step=CLEAN,
-        **kwargs,
+            object_type,
+            objects_data,
+            /,
+            user_headers=None,
+            user_sv=None,
+            step=CLEAN,
+            **kwargs,
     ):
         objects_data = (
             objects_data.get("data", [objects_data])
@@ -1597,14 +1597,14 @@ def delete_trash_objects(logger, data, headers, trash_objects):
     """post_delete_trashes"""
 
     def _handler(
-        object_type,
-        objects_data,
-        trash_data=None,
-        user_headers=headers,
-        user_sv=None,
-        owner_headers=headers,
-        owner_sv=None,
-        step=CLEAN,
+            object_type,
+            objects_data,
+            trash_data=None,
+            user_headers=headers,
+            user_sv=None,
+            owner_headers=headers,
+            owner_sv=None,
+            step=CLEAN,
             **kwargs
     ):
         objects_data = (
@@ -1616,14 +1616,14 @@ def delete_trash_objects(logger, data, headers, trash_objects):
         user_sv = user_sv or Services(user_headers)
         is_member = kwargs.get("is_member") if kwargs.get("is_member") is not None else user_sv.is_member
         trash_data = (
-            trash_data
-            or trash_objects(
-                object_type,
-                objects_data,
-                user_sv=user_sv,
-                is_member=is_member,
-                step=step,
-            )["data"]
+                trash_data
+                or trash_objects(
+            object_type,
+            objects_data,
+            user_sv=user_sv,
+            is_member=is_member,
+            step=step,
+        )["data"]
         )
 
         owner_headers = owner_headers or headers
@@ -1680,22 +1680,22 @@ def add_objects_to_collections(headers):
 
 @pytest.fixture(scope="session")
 def move_object_to_collection(
-    logger,
-    data,
-    headers,
-    create_objects,
-    delete_objects,
-    create_linked_collection,
-    get_cal_uri_by_col_id,
+        logger,
+        data,
+        headers,
+        create_objects,
+        delete_objects,
+        create_linked_collection,
+        get_cal_uri_by_col_id,
 ):
     def _handler(
-        object_type,
-        old_objects_data,
-        new_collection_id,
-        new_object_data=None,
-        put_activities=False,
-        collection_activity_id=None,
-        **kwargs,
+            object_type,
+            old_objects_data,
+            new_collection_id,
+            new_object_data=None,
+            put_activities=False,
+            collection_activity_id=None,
+            **kwargs,
     ):
         """
         * This function only support move 1 object at a time, if you want to move more please do loop in the test case
@@ -1764,10 +1764,10 @@ def move_object_to_collection(
         # 3. Create new objects with same data
         if not new_object_data:
             new_calendar_uri = (
-                kwargs.get("new_calendar_uri", None)
-                or get_cal_uri_by_col_id(new_collection_id, user_headers=user_headers)[
-                    1
-                ]
+                    kwargs.get("new_calendar_uri", None)
+                    or get_cal_uri_by_col_id(new_collection_id, user_headers=user_headers)[
+                        1
+                    ]
             )
             new_object_uid = str(uuid.uuid4())
             new_object_data = create_objects(
@@ -1836,17 +1836,17 @@ def move_object_to_collection(
 @pytest.fixture(scope="session")
 def get_paging_modified_gte(data, logger, headers):
     def _handler(
-        endpoint=data.endpoints.v4.collections,
-        query_params=None,
-        current_modified=None,
-        last_modified=None,
-        paging_step=0.0001,
-        user_headers=headers,
-        step=TEST,
-        check_code=200,
-        api_sv=None,
-        user_sv=None,
-        **kwargs,
+            endpoint=data.endpoints.v4.collections,
+            query_params=None,
+            current_modified=None,
+            last_modified=None,
+            paging_step=0.0001,
+            user_headers=headers,
+            step=TEST,
+            check_code=200,
+            api_sv=None,
+            user_sv=None,
+            **kwargs,
     ):
         user_sv = user_sv or Services(user_headers)  # Don't remove, use for eval
         api_sv = api_sv or eval(f"user_sv.{endpoint}")
@@ -1855,15 +1855,15 @@ def get_paging_modified_gte(data, logger, headers):
         paging_param = "modified_gte"
         paging_field = "updated_date"
         _query_params = {
-            "page_size": 1100,
-            paging_param: current_modified,
-        } | (query_params or dict())
+                            "page_size": 1100,
+                            paging_param: current_modified,
+                        } | (query_params or dict())
         current_modified = _query_params.get(paging_param) or datetime_util.timestamp(3)
         last_modified = (
-            last_modified
-            or user_sv.api_last_modified.get(
-                dict(api_name=api_sv.endpoint().last_modified), step=PREREQUISITE
-            )["data"][0]["updated_date"]
+                last_modified
+                or user_sv.api_last_modified.get(
+            dict(api_name=api_sv.endpoint().last_modified), step=PREREQUISITE
+        )["data"][0]["updated_date"]
         )
         _full_data = []
         _full_data_del = []
@@ -1885,9 +1885,9 @@ def get_paging_modified_gte(data, logger, headers):
             ]
 
             if paging_field not in (
-                (str(resp_data) and str(resp_data_del))
-                if _query_params.get("has_del")
-                else str(resp_data)
+                    (str(resp_data) and str(resp_data_del))
+                    if _query_params.get("has_del")
+                    else str(resp_data)
             ):
                 _full_data.extend(resp_data)
                 _full_data_del.extend(resp_data_del)
@@ -1905,10 +1905,10 @@ def get_paging_modified_gte(data, logger, headers):
                 break
 
             _query_params[paging_param] = (
-                data_sorted[-1][paging_field]
-                if paging_param != "page_no"
-                else _query_params[paging_param]
-            ) + paging_step
+                                              data_sorted[-1][paging_field]
+                                              if paging_param != "page_no"
+                                              else _query_params[paging_param]
+                                          ) + paging_step
             current_modified = data_sorted[-1][paging_field]
         logger.info(f"- data: {len(_full_data)} items | data_del: {len(_full_data_del)} items [{count} pages]")
 
@@ -2058,17 +2058,17 @@ def delete_mailbox(data):
 @pytest.fixture(scope="session")
 def get_all_data_api(data, logger, headers):
     def _handler(
-        query_params=None,
-        endpoint=data.endpoints.v4.collections,
-        user_headers=headers,
-        paging_param=None,
-        paging_field=None,
-        paging_step=None,
-        step=CLEAN,
-        check_code=None,
-        api_sv=None,
-        user_sv=None,
-        **kwargs,
+            query_params=None,
+            endpoint=data.endpoints.v4.collections,
+            user_headers=headers,
+            paging_param=None,
+            paging_field=None,
+            paging_step=None,
+            step=CLEAN,
+            check_code=None,
+            api_sv=None,
+            user_sv=None,
+            **kwargs,
     ):
         user_sv = user_sv or Services(user_headers)  # Don't remove, use for eval
         api_sv = api_sv or eval(f"user_sv.{endpoint}")
@@ -2085,9 +2085,9 @@ def get_all_data_api(data, logger, headers):
                 paging_field = paging_field or "updated_date"
                 paging_step = paging_step or 0.0001
         _query_params = {
-            "page_size": 1100,
-            f"{paging_param}": paging_step,
-        } | (query_params or dict())
+                            "page_size": 1100,
+                            f"{paging_param}": paging_step,
+                        } | (query_params or dict())
         _full_data = []
         _full_data_del = []
         _username = user_sv.username if not api_sv else Services(api_sv.headers).username
@@ -2108,9 +2108,9 @@ def get_all_data_api(data, logger, headers):
             ]
 
             if paging_field not in (
-                (str(resp_data) and str(resp_data_del))
-                if _query_params.get("has_del")
-                else str(resp_data)
+                    (str(resp_data) and str(resp_data_del))
+                    if _query_params.get("has_del")
+                    else str(resp_data)
             ):
                 _full_data.extend(resp_data)
                 _full_data_del.extend(resp_data_del)
@@ -2128,10 +2128,10 @@ def get_all_data_api(data, logger, headers):
                 break
 
             _query_params[paging_param] = (
-                data_sorted[-1][paging_field]
-                if paging_param != "page_no"
-                else _query_params[paging_param]
-            ) + paging_step
+                                              data_sorted[-1][paging_field]
+                                              if paging_param != "page_no"
+                                              else _query_params[paging_param]
+                                          ) + paging_step
         logger.info(f"- data: {len(_full_data)} items | data_del: {len(_full_data_del)} items [{count} pages]")
 
         return dict(data=_full_data, data_del=_full_data_del)
@@ -2141,7 +2141,6 @@ def get_all_data_api(data, logger, headers):
 
 @pytest.fixture(scope="session")
 def clean_data_api(data, logger, runtime_profile, headers, res_yaml, get_all_data_api):
-
     def _handler(endpoint=data.endpoints.v4.collections, user_headers=headers):
         """
         Clean data:
@@ -2174,9 +2173,9 @@ def clean_data_api(data, logger, runtime_profile, headers, res_yaml, get_all_dat
                     item["id"]
                     for item in full_data
                     if item["name"]
-                    not in [
-                        init["name"] for init in res_yaml["initial_data"]["collections"]
-                    ]
+                       not in [
+                           init["name"] for init in res_yaml["initial_data"]["collections"]
+                       ]
                 ]
             case data.url.kanbans:
                 id_list = [item["id"] for item in full_data if item["kanban_type"] != 1]
@@ -2185,20 +2184,20 @@ def clean_data_api(data, logger, runtime_profile, headers, res_yaml, get_all_dat
                     item["id"]
                     for item in full_data
                     if item["url"]
-                    not in [
-                        init["url"]
-                        for init in res_yaml["initial_data"]["urls_bookmark"]
-                    ]
+                       not in [
+                           init["url"]
+                           for init in res_yaml["initial_data"]["urls_bookmark"]
+                       ]
                 ]
             case data.url.system_collections:
                 id_list = [
                     item["id"]
                     for item in full_data
                     if item["name"]
-                    not in [
-                        init["name"]
-                        for init in res_yaml["initial_data"]["system_collections"]
-                    ]
+                       not in [
+                           init["name"]
+                           for init in res_yaml["initial_data"]["system_collections"]
+                       ]
                 ]
             case _:
                 id_list = [item["id"] for item in full_data]
@@ -2209,7 +2208,7 @@ def clean_data_api(data, logger, runtime_profile, headers, res_yaml, get_all_dat
         # Split the list up to 50 items in each part
         chunk_size = 50
         id_list_chunked = (
-            id_list[i : i + chunk_size] for i in range(0, delete_items, chunk_size)
+            id_list[i: i + chunk_size] for i in range(0, delete_items, chunk_size)
         )
 
         # Clean all collected data
@@ -2234,13 +2233,12 @@ def clean_data_api(data, logger, runtime_profile, headers, res_yaml, get_all_dat
 
 @pytest.fixture(scope="session")
 def clean_data_api_single_object(
-    data, logger, runtime_profile, headers, res_yaml, get_all_data_api
+        data, logger, runtime_profile, headers, res_yaml, get_all_data_api
 ):
-
     def _handler(
-        endpoint=data.endpoints.v4.device_token,
-        param="device_token",
-        user_headers=headers,
+            endpoint=data.endpoints.v4.device_token,
+            param="device_token",
+            user_headers=headers,
     ):
         """
         Clean data:
@@ -2339,7 +2337,7 @@ def clean_data_caldav_objects(data, data_dav, logger, headers, res_yaml):
             item["calendar_uri"]
             for item in resp.json()["data"]
             if item["name"]
-            in [def_col["name"] for def_col in res_yaml["initial_data"]["collections"]]
+               in [def_col["name"] for def_col in res_yaml["initial_data"]["collections"]]
         ]
 
         logger.info(
@@ -2347,8 +2345,8 @@ def clean_data_caldav_objects(data, data_dav, logger, headers, res_yaml):
         )
 
         calendar_list = [
-            resp_setting.json()["data"]["omni_cal_id"]
-        ] + default_collections
+                            resp_setting.json()["data"]["omni_cal_id"]
+                        ] + default_collections
         obj_list = []
         for calendar_uri in calendar_list:
             resp_report = dav_util.report_all_calendar_objects(calendar_uri, **dav)
@@ -2504,7 +2502,7 @@ def clean_users(data, logger, access_token):
 
         for i in range(retries):
             list_chunked = (
-                deleting_users[i : i + chunk_size]
+                deleting_users[i: i + chunk_size]
                 for i in range(0, number_of_emails, chunk_size)
             )
             for email_list in list_chunked:

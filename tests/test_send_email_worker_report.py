@@ -184,10 +184,10 @@ def test_send_allure_email(data, logger, runtime_profile):
         pass_rate=pass_rate_str,
         num_pass=num_pass,
         num_fail_total=(
-            stats_root.failed
-            + stats_root.broken
-            + stats_root.skipped
-            + stats_root.unknown
+                stats_root.failed
+                + stats_root.broken
+                + stats_root.skipped
+                + stats_root.unknown
         ),
         num_failed_by_function=stats_root.failed,
         num_failed_by_broken=stats_root.broken,

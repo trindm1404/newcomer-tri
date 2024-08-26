@@ -7,10 +7,6 @@ from src.consts import suites
 from src.consts.steps_definition import TEST
 from src.utils import datetime_util, logging_util, response_util
 
-"""
-Author: Quang Bui
-"""
-
 pytestmark = [
     allure.parent_suite(suites.SUT_FUNCTION_FLOW),
     allure.suite("/collections"),
@@ -27,18 +23,18 @@ pytestmark = [
 
 @pytest.mark.basic
 def test_positive_flow_collections(
-    logger,
-    data,
-    user_test,
-    post_collections,
-    put_collections,
-    delete_collections,
-    check_collections_created_data,
-    check_collections_updated_data,
-    check_deleted_data,
-    get_paging_modified_gte,
-    verify_last_modified,
-    verify_deleted_items,
+        logger,
+        data,
+        user_test,
+        post_collections,
+        put_collections,
+        delete_collections,
+        check_collections_created_data,
+        check_collections_updated_data,
+        check_deleted_data,
+        get_paging_modified_gte,
+        verify_last_modified,
+        verify_deleted_items,
 ):
     """
     Scenario: Collections
@@ -84,12 +80,12 @@ def test_positive_flow_collections(
     )
 
     with allure.step(
-        f"# Create items ({amount_post} items, check last modified, get paging)"
+            f"# Create items ({amount_post} items, check last modified, get paging)"
     ):
         logger.info(f"# Create items ({amount_post} items)")
         payload_post = dict(
             data=[required_params(ref=str(uuid.uuid4()))]
-            + [full_params(ref=str(uuid.uuid4())) for _ in range(amount_post - 1)]
+                 + [full_params(ref=str(uuid.uuid4())) for _ in range(amount_post - 1)]
         )
         resp_post = post_collections(payload_post, step=TEST)
         check_collections_created_data(resp_post, payload_post)
@@ -121,12 +117,12 @@ def test_positive_flow_collections(
     )
 
     with allure.step(
-        f"# Update items ({amount_put} items, check last modified, get paging)"
+            f"# Update items ({amount_put} items, check last modified, get paging)"
     ):
         logger.info(f"# Update items ({amount_put} items)")
         payload_put = dict(
             data=[required_params(id=resp_get_data_1["data"][0]["id"])]
-            + [full_params(id=item["id"]) for item in resp_get_data_1["data"][1:amount_put]]
+                 + [full_params(id=item["id"]) for item in resp_get_data_1["data"][1:amount_put]]
         )
 
         resp_put = put_collections(payload_put, step=TEST)
@@ -162,7 +158,7 @@ def test_positive_flow_collections(
     query_params["has_del"] = 1
 
     with allure.step(
-        f"# Delete items ({amount_delete} items, check deleted, check last modified, get paging)"
+            f"# Delete items ({amount_delete} items, check deleted, check last modified, get paging)"
     ):
         logger.info(f"# Delete items ({amount_delete} items)")
         delete_ids = [item["id"] for item in resp_post["data"][:amount_delete]]

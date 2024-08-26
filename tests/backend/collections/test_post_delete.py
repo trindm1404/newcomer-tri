@@ -9,10 +9,6 @@ from src.consts.error_messages import ErrMsgDict
 from src.routes.base import Services
 from src.utils import random_util, response_util, test_util
 
-"""
-Author: Quang Bui
-"""
-
 pytestmark = [
     allure.parent_suite(suites.SUT_COLLECTIONS),
     allure.suite("POST /collections/delete"),
@@ -29,11 +25,11 @@ pytestmark = [
 @pytest.mark.basic
 @pytest.mark.delete_collection
 def test_positive_full_params(
-    logger,
-    data,
-    create_data_collections,
-    delete_collections,
-    check_deleted_data,
+        logger,
+        data,
+        create_data_collections,
+        delete_collections,
+        check_deleted_data,
 ):
     amount = 1
     resp_post_data = create_data_collections(amount=amount)["data"]
@@ -45,11 +41,11 @@ def test_positive_full_params(
 @pytest.mark.v41
 @pytest.mark.delete_collection
 def test_positive_duplicate_items_in_single_request(
-    data,
-    delete_collections,
-    create_data_collections,
-    verify_deleted_items,
-    check_deleted_data,
+        data,
+        delete_collections,
+        create_data_collections,
+        verify_deleted_items,
+        check_deleted_data,
 ):
     amount = 1
     col = create_data_collections(amount=amount)["data"]
@@ -70,10 +66,10 @@ def test_positive_duplicate_items_in_single_request(
 
 @pytest.mark.delete_collection
 def test_positive_one_item_success_and_fail(
-    delete_collections,
-    create_data_collections,
-    runtime_profile,
-    check_deleted_data,
+        delete_collections,
+        create_data_collections,
+        runtime_profile,
+        check_deleted_data,
 ):
     amount = 1
     col = create_data_collections(amount=amount)["data"]
@@ -101,7 +97,7 @@ def test_positive_one_item_success_and_fail(
 
 @pytest.mark.delete_collection
 def test_positive_junk_param_in_payload(
-    delete_collections, create_data_collections, check_deleted_data
+        delete_collections, create_data_collections, check_deleted_data
 ):
     amount = 1
     col = create_data_collections(amount=amount)["data"]
@@ -118,12 +114,12 @@ def test_positive_junk_param_in_payload(
 
 @pytest.mark.delete_collection
 def test_positive_parent_id_within_7_levels(
-    data,
-    post_collections,
-    delete_collections,
-    get_collections,
-    logger,
-    verify_deleted_items,
+        data,
+        post_collections,
+        delete_collections,
+        get_collections,
+        logger,
+        verify_deleted_items,
 ):
     max_level = 7
     resp = dict(data=[])
@@ -157,11 +153,11 @@ def test_positive_parent_id_within_7_levels(
 @pytest.mark.delete_collection
 @pytest.mark.parametrize("amount", [50])
 def test_positive_multiple_items_in_payload(
-    delete_collections,
-    create_data_collections,
-    logger,
-    amount,
-    check_deleted_data,
+        delete_collections,
+        create_data_collections,
+        logger,
+        amount,
+        check_deleted_data,
 ):
     resp_post_data = create_data_collections(amount=amount)["data"]
     payload = dict(data=[dict(id=_id["id"]) for _id in resp_post_data])
@@ -175,7 +171,7 @@ def test_positive_multiple_items_in_payload(
 
 
 def test_negative_missing_required_param(
-    schema_collections, delete_collections, runtime_profile
+        schema_collections, delete_collections, runtime_profile
 ):
     resp = delete_collections(
         dict(data=[dict()]), check_code=400, schema=schema_collections["multiple_error"]
@@ -193,7 +189,7 @@ def test_negative_missing_required_param(
 
 
 def test_negative_invalid_param_id(
-    logger, delete_collections, schema_collections, runtime_profile
+        logger, delete_collections, schema_collections, runtime_profile
 ):
     param = "id"
     msg_1 = f"{param} must be an integer number"
@@ -265,12 +261,12 @@ def test_negative_invalid_param_data(delete_collections):
 
 
 def test_negative_using_another_user_authorization(
-    logger,
-    data,
-    headers_another,
-    create_data_collections,
-    delete_collections,
-    schema_collections,
+        logger,
+        data,
+        headers_another,
+        create_data_collections,
+        delete_collections,
+        schema_collections,
 ):
     col = create_data_collections()
     col_id = col["data"][0]["id"]
@@ -295,12 +291,12 @@ def test_negative_using_another_user_authorization(
 
 
 def test_negative_duplicate_items_with_multiple_request(
-    data,
-    create_collections,
-    delete_collections,
-    schema_collections,
-    logger,
-    verify_deleted_items,
+        data,
+        create_collections,
+        delete_collections,
+        schema_collections,
+        logger,
+        verify_deleted_items,
 ):
     resp_post = create_collections()
     col_id = resp_post["data"][0]["id"]

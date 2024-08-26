@@ -44,7 +44,7 @@ pytestmark = [
 @pytest.fixture
 def verify_exist_caldav_object(logger, data, data_dav):
     def handler(
-        user_email, calendar_uri, *, object_uid=None, message, check_code=404, retries_count=0, **kwargs
+            user_email, calendar_uri, *, object_uid=None, message, check_code=404, retries_count=0, **kwargs
     ):
         dav = data_dav(username=user_email or data.user)
         object_uid = f"{object_uid}.ics" if object_uid else ""
@@ -169,15 +169,15 @@ def test_positive_worker_kanbans_after_delete_collection(
 @pytest.mark.delete_collection
 @pytest.mark.parametrize("amount", (1, 10))
 def test_positive_worker_related_data_after_deleting_collection(
-    create_collections,
-    create_objects_kanban_card,
-    delete_collections,
-    data,
-    data_dav,
-    headers,
-    verify_deleted_items,
-    verify_exist_caldav_object,
-    amount,
+        create_collections,
+        create_objects_kanban_card,
+        delete_collections,
+        data,
+        data_dav,
+        headers,
+        verify_deleted_items,
+        verify_exist_caldav_object,
+        amount,
 ):
     user_email = data.user
     resp_post = create_collections()
@@ -266,14 +266,14 @@ def test_positive_worker_related_data_after_deleting_collection(
 @pytest.mark.parametrize("amount", [1, 5])
 @allure.issue(url="https://floware.atlassian.net/browse/FB-2367", name="FB-2367")
 def test_positive_worker_delete_collection_has_child_collection_linked_with_DAV_objects_FB_2367(
-    data,
-    create_collections,
-    post_collections,
-    delete_collections,
-    logger,
-    verify_deleted_items,
-    create_objects_linked_collection,
-    amount,
+        data,
+        create_collections,
+        post_collections,
+        delete_collections,
+        logger,
+        verify_deleted_items,
+        create_objects_linked_collection,
+        amount,
 ):
     object_type = random.choice([item for item in data.object_types.dav.values()])
     resp_post = create_collections()
@@ -317,15 +317,15 @@ def test_positive_worker_delete_collection_has_child_collection_linked_with_DAV_
 @pytest.mark.parametrize("amount", [1, 5])
 @allure.issue(url="https://floware.atlassian.net/browse/FB-2367", name="FB-2367")
 def test_positive_worker_delete_collection_has_child_collection_linked_with_API_objects_FB_2367(
-    data,
-    create_collections,
-    post_collections,
-    delete_collections,
-    logger,
-    runtime_profile,
-    verify_deleted_items,
-    create_objects_linked_collection,
-    amount,
+        data,
+        create_collections,
+        post_collections,
+        delete_collections,
+        logger,
+        runtime_profile,
+        verify_deleted_items,
+        create_objects_linked_collection,
+        amount,
 ):
     object_type = ObjectsModel.pick_random_object_type(
         ObjectsModel.api(env=runtime_profile["env"])
@@ -369,12 +369,12 @@ def test_positive_worker_delete_collection_has_child_collection_linked_with_API_
 
 @pytest.mark.delete_collection
 def test_positive_worker_delete_trash_item_after_deleting_collection(
-    create_collections,
-    post_collections,
-    delete_collections,
-    data,
-    headers,
-    verify_deleted_items,
+        create_collections,
+        post_collections,
+        delete_collections,
+        data,
+        headers,
+        verify_deleted_items,
 ):
     amount = 1
     resp_post = create_collections(amount)
@@ -435,16 +435,16 @@ object_dav_list = ObjectsModel.caldav().list_key
     (1, 5),
 )
 def test_positive_worker_objects_linked_1_collection_after_deleting_main_collection(
-    logger,
-    create_collections,
-    create_objects_linked_collection,
-    delete_collections,
-    get_omni_calendar_uri,
-    data,
-    verify_deleted_items,
-    verify_exist_caldav_object,
-    # obj_type,
-    obj_amount,
+        logger,
+        create_collections,
+        create_objects_linked_collection,
+        delete_collections,
+        get_omni_calendar_uri,
+        data,
+        verify_deleted_items,
+        verify_exist_caldav_object,
+        # obj_type,
+        obj_amount,
 ):
     obj_type = random.choice(object_dav_list)
     # obj_amount = 10
@@ -512,17 +512,17 @@ def test_positive_worker_objects_linked_1_collection_after_deleting_main_collect
     (1, 5),
 )
 def test_positive_worker_objects_linked_2_collections_after_deleting_main_collection(
-    logger,
-    create_collections,
-    create_objects_linked_collection,
-    delete_collections,
-    data,
-    headers,
-    verify_deleted_items,
-    verify_exist_caldav_object,
-    verify_linked_collection_objects,
-    # obj_type,
-    obj_amount,
+        logger,
+        create_collections,
+        create_objects_linked_collection,
+        delete_collections,
+        data,
+        headers,
+        verify_deleted_items,
+        verify_exist_caldav_object,
+        verify_linked_collection_objects,
+        # obj_type,
+        obj_amount,
 ):
     obj_type = random.choice(object_dav_list)
     # obj_amount = 10
@@ -612,19 +612,19 @@ def test_positive_worker_objects_linked_2_collections_after_deleting_main_collec
     [(1, 3), (5, 5)],
 )
 def test_positive_worker_objects_linked_3_collections_or_more_after_deleting_main_collection(
-    logger,
-    create_collections,
-    create_objects_linked_collection,
-    delete_collections,
-    get_omni_calendar_uri,
-    data,
-    headers,
-    verify_deleted_items,
-    verify_exist_caldav_object,
-    verify_linked_collection_objects,
-    # obj_type,
-    obj_amount,
-    col_amount,
+        logger,
+        create_collections,
+        create_objects_linked_collection,
+        delete_collections,
+        get_omni_calendar_uri,
+        data,
+        headers,
+        verify_deleted_items,
+        verify_exist_caldav_object,
+        verify_linked_collection_objects,
+        # obj_type,
+        obj_amount,
+        col_amount,
 ):
     obj_type = random.choice(object_dav_list)
     # obj_amount = 10
@@ -662,7 +662,7 @@ def test_positive_worker_objects_linked_3_collections_or_more_after_deleting_mai
     get_items = len(linked_post_list)
     chunk_size = 50
     item_list_chunked = (
-        linked_post_list[i : i + chunk_size] for i in range(0, get_items, chunk_size)
+        linked_post_list[i: i + chunk_size] for i in range(0, get_items, chunk_size)
     )
 
     linked_data_list = dict(data=[])
@@ -718,14 +718,14 @@ def test_positive_worker_objects_linked_3_collections_or_more_after_deleting_mai
 @pytest.mark.delete_objects
 @allure.parent_suite(suites.SUT_WRK_DELETE_OBJECTS)
 def test_positive_worker_multi_objects_linked_1_collection_after_deleting_main_collection(
-    logger,
-    create_collections,
-    create_objects_linked_collection,
-    delete_collections,
-    get_omni_calendar_uri,
-    data,
-    verify_deleted_items,
-    verify_exist_caldav_object,
+        logger,
+        create_collections,
+        create_objects_linked_collection,
+        delete_collections,
+        get_omni_calendar_uri,
+        data,
+        verify_deleted_items,
+        verify_exist_caldav_object,
 ):
     obj_type = random.choice(object_dav_list)
     obj_amount = 10
@@ -787,15 +787,15 @@ def test_positive_worker_multi_objects_linked_1_collection_after_deleting_main_c
 @pytest.mark.delete_objects
 @allure.parent_suite(suites.SUT_WRK_DELETE_OBJECTS)
 def test_positive_worker_multi_objects_linked_2_collections_after_deleting_main_collection(
-    logger,
-    create_collections,
-    create_objects_linked_collection,
-    delete_collections,
-    data,
-    headers,
-    verify_deleted_items,
-    verify_exist_caldav_object,
-    verify_linked_collection_objects,
+        logger,
+        create_collections,
+        create_objects_linked_collection,
+        delete_collections,
+        data,
+        headers,
+        verify_deleted_items,
+        verify_exist_caldav_object,
+        verify_linked_collection_objects,
 ):
     obj_type = random.choice(object_dav_list)
     obj_amount = 10
@@ -880,17 +880,17 @@ def test_positive_worker_multi_objects_linked_2_collections_after_deleting_main_
 @allure.parent_suite(suites.SUT_WRK_DELETE_OBJECTS)
 @pytest.mark.parametrize("col_amount", [3, 5])
 def test_positive_worker_multi_objects_linked_3_collections_or_more_after_deleting_main_collection(
-    logger,
-    create_collections,
-    create_objects_linked_collection,
-    delete_collections,
-    get_omni_calendar_uri,
-    data,
-    headers,
-    verify_deleted_items,
-    verify_exist_caldav_object,
-    verify_linked_collection_objects,
-    col_amount,
+        logger,
+        create_collections,
+        create_objects_linked_collection,
+        delete_collections,
+        get_omni_calendar_uri,
+        data,
+        headers,
+        verify_deleted_items,
+        verify_exist_caldav_object,
+        verify_linked_collection_objects,
+        col_amount,
 ):
     obj_type = random.choice(object_dav_list)
     obj_amount = 10
@@ -928,7 +928,7 @@ def test_positive_worker_multi_objects_linked_3_collections_or_more_after_deleti
     get_items = len(linked_post_list)
     chunk_size = 50
     item_list_chunked = (
-        linked_post_list[i : i + chunk_size] for i in range(0, get_items, chunk_size)
+        linked_post_list[i: i + chunk_size] for i in range(0, get_items, chunk_size)
     )
 
     linked_data_list = dict(data=[])
@@ -990,18 +990,18 @@ def test_positive_worker_multi_objects_linked_3_collections_or_more_after_deleti
     (1, 5),
 )
 def test_positive_worker_objects_linked_3_collections_after_deleting_single_collection_leave_1_collection(
-    logger,
-    create_collections,
-    create_objects_linked_collection,
-    delete_collections,
-    get_omni_calendar_uri,
-    data,
-    headers,
-    verify_deleted_items,
-    verify_exist_caldav_object,
-    verify_linked_collection_objects,
-    # obj_type,
-    obj_amount,
+        logger,
+        create_collections,
+        create_objects_linked_collection,
+        delete_collections,
+        get_omni_calendar_uri,
+        data,
+        headers,
+        verify_deleted_items,
+        verify_exist_caldav_object,
+        verify_linked_collection_objects,
+        # obj_type,
+        obj_amount,
 ):
     obj_type = random.choice(object_dav_list)
     # obj_amount = 1
@@ -1041,7 +1041,7 @@ def test_positive_worker_objects_linked_3_collections_after_deleting_single_coll
     get_items = len(linked_post_list)
     chunk_size = 50
     item_list_chunked = (
-        linked_post_list[i : i + chunk_size] for i in range(0, get_items, chunk_size)
+        linked_post_list[i: i + chunk_size] for i in range(0, get_items, chunk_size)
     )
 
     linked_data_list = dict(data=[])
@@ -1119,16 +1119,16 @@ def test_positive_worker_objects_linked_3_collections_after_deleting_single_coll
 @pytest.mark.delete_objects
 @allure.parent_suite(suites.SUT_WRK_DELETE_OBJECTS)
 def test_positive_worker_multi_objects_linked_3_collections_after_deleting_single_collection_leave_1_collection(
-    logger,
-    create_collections,
-    create_objects_linked_collection,
-    delete_collections,
-    get_omni_calendar_uri,
-    data,
-    headers,
-    verify_deleted_items,
-    verify_exist_caldav_object,
-    verify_linked_collection_objects,
+        logger,
+        create_collections,
+        create_objects_linked_collection,
+        delete_collections,
+        get_omni_calendar_uri,
+        data,
+        headers,
+        verify_deleted_items,
+        verify_exist_caldav_object,
+        verify_linked_collection_objects,
 ):
     obj_type = random.choice(object_dav_list)
     obj_amount = 10
@@ -1168,7 +1168,7 @@ def test_positive_worker_multi_objects_linked_3_collections_after_deleting_singl
     get_items = len(linked_post_list)
     chunk_size = 50
     item_list_chunked = (
-        linked_post_list[i : i + chunk_size] for i in range(0, get_items, chunk_size)
+        linked_post_list[i: i + chunk_size] for i in range(0, get_items, chunk_size)
     )
 
     linked_data_list = dict(data=[])
@@ -1252,18 +1252,18 @@ def test_positive_worker_multi_objects_linked_3_collections_after_deleting_singl
     [(1, 3), (5, 5)],
 )
 def _test_positive_worker_objects_linked_many_collections_after_deleting_multi_collections_leave_1_collection(
-    logger,
-    create_collections,
-    create_objects_linked_collection,
-    delete_collections,
-    data,
-    headers,
-    verify_deleted_items,
-    verify_exist_caldav_object,
-    verify_linked_collection_objects,
-    # obj_type,
-    obj_amount,
-    col_amount,
+        logger,
+        create_collections,
+        create_objects_linked_collection,
+        delete_collections,
+        data,
+        headers,
+        verify_deleted_items,
+        verify_exist_caldav_object,
+        verify_linked_collection_objects,
+        # obj_type,
+        obj_amount,
+        col_amount,
 ):
     obj_type = random.choice(object_dav_list)
     # obj_amount = 1
@@ -1300,7 +1300,7 @@ def _test_positive_worker_objects_linked_many_collections_after_deleting_multi_c
     get_items = len(linked_post_list)
     chunk_size = 50
     item_list_chunked = (
-        linked_post_list[i : i + chunk_size] for i in range(0, get_items, chunk_size)
+        linked_post_list[i: i + chunk_size] for i in range(0, get_items, chunk_size)
     )
 
     linked_data_list = dict(data=[])
@@ -1350,16 +1350,16 @@ def _test_positive_worker_objects_linked_many_collections_after_deleting_multi_c
 @allure.parent_suite(suites.SUT_WRK_DELETE_OBJECTS)
 @pytest.mark.parametrize("col_amount", [3, 5])
 def _test_positive_worker_multi_objects_linked_many_collections_after_deleting_multi_collections_leave_1_collection(
-    logger,
-    create_collections,
-    create_objects_linked_collection,
-    delete_collections,
-    data,
-    headers,
-    verify_deleted_items,
-    verify_exist_caldav_object,
-    verify_linked_collection_objects,
-    col_amount,
+        logger,
+        create_collections,
+        create_objects_linked_collection,
+        delete_collections,
+        data,
+        headers,
+        verify_deleted_items,
+        verify_exist_caldav_object,
+        verify_linked_collection_objects,
+        col_amount,
 ):
     obj_type = random.choice(object_dav_list)
     obj_amount = 10
@@ -1395,7 +1395,7 @@ def _test_positive_worker_multi_objects_linked_many_collections_after_deleting_m
     get_items = len(linked_post_list)
     chunk_size = 50
     item_list_chunked = (
-        linked_post_list[i : i + chunk_size] for i in range(0, get_items, chunk_size)
+        linked_post_list[i: i + chunk_size] for i in range(0, get_items, chunk_size)
     )
 
     linked_data_list = dict(data=[])
@@ -1450,19 +1450,19 @@ def _test_positive_worker_multi_objects_linked_many_collections_after_deleting_m
     (1, 5),
 )
 def _test_positive_worker_objects_linked_inside_collections_tree_after_deleting_parent_collection(
-    logger,
-    post_collections,
-    create_objects_linked_collection,
-    delete_collections,
-    data,
-    headers,
-    get_omni_calendar_uri,
-    verify_deleted_items,
-    verify_exist_caldav_object,
-    verify_linked_collection_objects,
-    # obj_type,
-    obj_amount,
-    # col_amount
+        logger,
+        post_collections,
+        create_objects_linked_collection,
+        delete_collections,
+        data,
+        headers,
+        get_omni_calendar_uri,
+        verify_deleted_items,
+        verify_exist_caldav_object,
+        verify_linked_collection_objects,
+        # obj_type,
+        obj_amount,
+        # col_amount
 ):
     # obj_type = "NOTE"
     obj_type = random.choice(object_dav_list)
@@ -1571,18 +1571,18 @@ def _test_positive_worker_objects_linked_inside_collections_tree_after_deleting_
     (1, 5),
 )
 def _test_positive_worker_objects_linked_inside_collections_tree_after_deleting_child_collection(
-    logger,
-    post_collections,
-    create_objects_linked_collection,
-    delete_collections,
-    data,
-    headers,
-    verify_deleted_items,
-    verify_exist_caldav_object,
-    verify_linked_collection_objects,
-    # obj_type,
-    obj_amount,
-    # col_amount
+        logger,
+        post_collections,
+        create_objects_linked_collection,
+        delete_collections,
+        data,
+        headers,
+        verify_deleted_items,
+        verify_exist_caldav_object,
+        verify_linked_collection_objects,
+        # obj_type,
+        obj_amount,
+        # col_amount
 ):
     # obj_type = "NOTE"
     obj_type = random.choice(object_dav_list)
@@ -1684,16 +1684,16 @@ def _test_positive_worker_objects_linked_inside_collections_tree_after_deleting_
 @pytest.mark.delete_objects
 @allure.parent_suite(suites.SUT_WRK_DELETE_OBJECTS)
 def _test_positive_worker_objects_linked_outside_collections_tree_after_deleting_outside_collection(
-    logger,
-    create_collections,
-    post_collections,
-    create_objects_linked_collection,
-    delete_collections,
-    data,
-    headers,
-    verify_deleted_items,
-    verify_exist_caldav_object,
-    verify_linked_collection_objects,
+        logger,
+        create_collections,
+        post_collections,
+        create_objects_linked_collection,
+        delete_collections,
+        data,
+        headers,
+        verify_deleted_items,
+        verify_exist_caldav_object,
+        verify_linked_collection_objects,
 ):
     obj_type = random.choice(object_dav_list)
     obj_amount = 1

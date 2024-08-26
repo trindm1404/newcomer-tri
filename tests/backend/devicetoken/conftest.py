@@ -224,6 +224,7 @@ def put_devicetoken(data, headers, schema_devicetoken):
 @pytest.fixture(scope="package")
 def delete_devicetoken(data, headers, schema_devicetoken):
     """post_delete_devicetoken"""
+
     def handler(
             payload=None,
             headers=headers,
@@ -385,6 +386,7 @@ def devicetoken_send_invite_params(data):
 @pytest.fixture(scope="package")
 def conf_send_invite(data, headers, schema_devicetoken):
     """post_conference_send_invite"""
+
     def _handler(
             payload,
             /,

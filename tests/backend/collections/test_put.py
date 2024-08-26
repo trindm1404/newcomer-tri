@@ -11,10 +11,6 @@ from src.models.backend import collections_model
 from src.models.backend.collections_model import ColOpts
 from src.utils import random_util, response_util, string_util, test_util
 
-"""
-Author: Quang Bui
-"""
-
 pytestmark = [
     allure.parent_suite(suites.SUT_COLLECTIONS),
     allure.suite("PUT /collections"),
@@ -30,12 +26,12 @@ pytestmark = [
 @pytest.mark.load_test
 @pytest.mark.parametrize("amount", [50])
 def test_positive_multiple_items_in_payload(
-    logger,
-    data,
-    create_data_collections,
-    put_collections,
-    check_collections_updated_data,
-    amount,
+        logger,
+        data,
+        create_data_collections,
+        put_collections,
+        check_collections_updated_data,
+        amount,
 ):
     resp_post_data = create_data_collections(amount=amount)["data"]
 
@@ -58,11 +54,11 @@ def test_positive_multiple_items_in_payload(
 
 @pytest.mark.basic
 def test_positive_full_params(
-    logger,
-    data,
-    create_data_collections,
-    put_collections,
-    check_collections_updated_data,
+        logger,
+        data,
+        create_data_collections,
+        put_collections,
+        check_collections_updated_data,
 ):
     amount = 1
     resp_post_data = create_data_collections(amount=amount)["data"]
@@ -83,11 +79,11 @@ def test_positive_full_params(
 
 @pytest.mark.basic
 def test_positive_param_name(
-    logger,
-    data,
-    create_data_collections,
-    put_collections,
-    check_collections_updated_data,
+        logger,
+        data,
+        create_data_collections,
+        put_collections,
+        check_collections_updated_data,
 ):
     param = "name"
     enum_values = list(string_util.string_sample().values())
@@ -110,11 +106,11 @@ def test_positive_param_name(
 
 @allure.issue(url="https://floware.atlassian.net/browse/FB-1984", name="FB-1984")
 def test_positive_param_color_FB_1984(
-    logger,
-    data,
-    create_data_collections,
-    put_collections,
-    check_collections_updated_data,
+        logger,
+        data,
+        create_data_collections,
+        put_collections,
+        check_collections_updated_data,
 ):
     param = "color"
     enum_values = [
@@ -140,11 +136,11 @@ def test_positive_param_color_FB_1984(
 
 @pytest.mark.v41
 def test_positive_param_color_using_hex_color(
-    logger,
-    data,
-    create_data_collections,
-    put_collections,
-    check_collections_updated_data,
+        logger,
+        data,
+        create_data_collections,
+        put_collections,
+        check_collections_updated_data,
 ):
     param = "color"
     enum_values = [random_util.random_hex_color()]
@@ -166,11 +162,11 @@ def test_positive_param_color_using_hex_color(
 
 
 def test_positive_param_alerts(
-    logger,
-    data,
-    create_data_collections,
-    put_collections,
-    check_collections_updated_data,
+        logger,
+        data,
+        create_data_collections,
+        put_collections,
+        check_collections_updated_data,
 ):
     param = "alerts"
     enum_values = [0, 1, 3]
@@ -198,12 +194,12 @@ def test_positive_param_alerts(
     "param", ("flag", "is_hide", "kanban_mode", "is_expand", "view_mode", "is_trashed")
 )
 def test_positive_boolean_params(
-    logger,
-    data,
-    create_data_collections,
-    put_collections,
-    check_collections_updated_data,
-    param,
+        logger,
+        data,
+        create_data_collections,
+        put_collections,
+        check_collections_updated_data,
+        param,
 ):
     enum_values = [0, 1]
     amount = len(enum_values)
@@ -223,12 +219,12 @@ def test_positive_boolean_params(
 
 
 def test_positive_param_icon(
-    logger,
-    data,
-    create_data_collections,
-    put_collections,
-    check_collections_updated_data,
-    get_icon_shortcut,
+        logger,
+        data,
+        create_data_collections,
+        put_collections,
+        check_collections_updated_data,
+        get_icon_shortcut,
 ):
     param = "icon"
     enum_values = [random.choice(get_icon_shortcut), random.choice(get_icon_shortcut)]
@@ -250,11 +246,11 @@ def test_positive_param_icon(
 
 
 def test_positive_readonly_params(
-    logger,
-    data,
-    create_data_collections,
-    put_collections,
-    check_collections_updated_data,
+        logger,
+        data,
+        create_data_collections,
+        put_collections,
+        check_collections_updated_data,
 ):
     amount = 1
     resp_post_data = create_data_collections(amount=amount)["data"]
@@ -274,11 +270,11 @@ def test_positive_readonly_params(
 
 
 def test_positive_junk_params(
-    logger,
-    data,
-    create_data_collections,
-    put_collections,
-    check_collections_updated_data,
+        logger,
+        data,
+        create_data_collections,
+        put_collections,
+        check_collections_updated_data,
 ):
     amount = 1
     resp_post_data = create_data_collections(amount=amount)["data"]
@@ -299,11 +295,11 @@ def test_positive_junk_params(
 
 
 def test_positive_one_item_success_and_fail(
-    logger,
-    data,
-    create_data_collections,
-    put_collections,
-    check_collections_updated_data,
+        logger,
+        data,
+        create_data_collections,
+        put_collections,
+        check_collections_updated_data,
 ):
     param = "name"
     enum_values = [random_util.random_title(), 123]
@@ -342,11 +338,11 @@ def test_positive_one_item_success_and_fail(
 
 @pytest.mark.v41
 def test_positive_duplicate_items_in_single_request(
-    logger,
-    data,
-    create_data_collections,
-    put_collections,
-    check_collections_updated_data,
+        logger,
+        data,
+        create_data_collections,
+        put_collections,
+        check_collections_updated_data,
 ):
     param = collections_model.required()
 
@@ -382,7 +378,7 @@ def test_positive_duplicate_items_in_single_request(
 
 
 def test_positive_param_parent_id(
-    logger, data, create_collections, put_collections, check_collections_updated_data
+        logger, data, create_collections, put_collections, check_collections_updated_data
 ):
     param = "parent_id"
     amount = 2
@@ -404,7 +400,7 @@ def test_positive_param_parent_id(
 
 
 def test_positive_param_parent_id_within_7_levels(
-    logger, data, create_collections, put_collections, check_collections_updated_data
+        logger, data, create_collections, put_collections, check_collections_updated_data
 ):
     param = "parent_id"
     max_level = random_util.random_int_min_max(3, 7)
@@ -425,12 +421,12 @@ def test_positive_param_parent_id_within_7_levels(
 
 
 def test_positive_param_parent_id_with_exceed_level(
-    logger,
-    data,
-    create_collections,
-    put_collections,
-    check_collections_updated_data,
-    schema_collections,
+        logger,
+        data,
+        create_collections,
+        put_collections,
+        check_collections_updated_data,
+        schema_collections,
 ):
     param = "parent_id"
     exceed_level = 8
@@ -468,7 +464,7 @@ def test_positive_param_parent_id_with_exceed_level(
 
 @allure.issue(url="https://floware.atlassian.net/browse/FB-1985", name="FB-1985")
 def test_negative_param_parent_id_with_exceed_level_in_single_request_FB_1985(
-    logger, data, create_collections, put_collections, check_collections_updated_data
+        logger, data, create_collections, put_collections, check_collections_updated_data
 ):
     param = "parent_id"
     exceed_level = 8
@@ -514,12 +510,12 @@ def test_negative_param_parent_id_with_exceed_level_in_single_request_FB_1985(
 
 @allure.issue(url="https://floware.atlassian.net/browse/FB-1994", name="FB-1994")
 def test_positive_duplicate_name_in_different_levels_FB_1994(
-    logger,
-    data,
-    create_collections,
-    put_collections,
-    check_collections_updated_data,
-    schema_collections,
+        logger,
+        data,
+        create_collections,
+        put_collections,
+        check_collections_updated_data,
+        schema_collections,
 ):
     max_level = 7
     col_name = random_util.random_title()
@@ -542,12 +538,12 @@ def test_positive_duplicate_name_in_different_levels_FB_1994(
 
 @allure.issue(url="https://floware.atlassian.net/browse/FB-1994", name="FB-1994")
 def test_positive_duplicate_name_in_different_levels_in_single_request_FB_1994(
-    logger,
-    data,
-    create_collections,
-    put_collections,
-    check_collections_updated_data,
-    schema_collections,
+        logger,
+        data,
+        create_collections,
+        put_collections,
+        check_collections_updated_data,
+        schema_collections,
 ):
     max_level = 7
     col_name = random_util.random_title()
@@ -572,9 +568,9 @@ def test_positive_duplicate_name_in_different_levels_in_single_request_FB_1994(
 # -------- #
 
 
-@pytest.mark.parametrize("param", ("id", ))
+@pytest.mark.parametrize("param", ("id",))
 def test_negative_missing_each_required_params(
-    data, put_collections, param
+        data, put_collections, param
 ):
     msg = dict(
         id=ErrMsgDict(
@@ -596,9 +592,9 @@ def test_negative_missing_each_required_params(
     )
 
 
-@pytest.mark.parametrize("param", ("id", ))
+@pytest.mark.parametrize("param", ("id",))
 def test_negative_required_param_with_empty_value(
-    data, put_collections, param
+        data, put_collections, param
 ):
     msg = dict(
         id=ErrMsgDict(
@@ -621,13 +617,13 @@ def test_negative_required_param_with_empty_value(
 
 
 def test_negative_readonly_params_only(
-    logger,
-    data,
-    put_collections,
-    schema_collections,
-    create_data_collections,
-    runtime_profile,
-    check_collections_updated_data,
+        logger,
+        data,
+        put_collections,
+        schema_collections,
+        create_data_collections,
+        runtime_profile,
+        check_collections_updated_data,
 ):
     params = ["id", "calendar_id", "type"]
     amount = 1
@@ -672,9 +668,9 @@ def test_negative_readonly_params_only(
 
 
 def test_negative_invalid_param_id(
-    logger,
-    put_collections,
-    schema_collections,
+        logger,
+        put_collections,
+        schema_collections,
 ):
     param = "id"
     msg_1 = f"{param} must be an integer number"
@@ -725,9 +721,9 @@ def test_negative_invalid_param_id(
 
 
 def test_negative_invalid_param_name(
-    logger,
-    put_collections,
-    schema_collections,
+        logger,
+        put_collections,
+        schema_collections,
 ):
     param = "name"
     msg_1 = f"{param} must be a string"
@@ -773,12 +769,12 @@ def test_negative_invalid_param_name(
 
 
 def test_negative_exist_name(
-    logger,
-    data,
-    put_collections,
-    schema_collections,
-    create_collections,
-    runtime_profile,
+        logger,
+        data,
+        put_collections,
+        schema_collections,
+        create_collections,
+        runtime_profile,
 ):
     param = "name"
     resp_post_data = create_collections(amount=2)["data"]
@@ -812,11 +808,11 @@ def test_negative_exist_name(
 
 
 def test_negative_invalid_param_color(
-    logger,
-    data,
-    put_collections,
-    schema_collections,
-    runtime_profile,
+        logger,
+        data,
+        put_collections,
+        schema_collections,
+        runtime_profile,
 ):
     param = "color"
     msg_1 = f"{param} must be a hexa color code"
@@ -868,7 +864,7 @@ def test_negative_invalid_param_color(
 
 
 def test_negative_invalid_param_parent_id(
-    logger, put_collections, schema_collections, runtime_profile
+        logger, put_collections, schema_collections, runtime_profile
 ):
     param = "parent_id"
     msg_1 = f"{param} must not be less than 0"
@@ -929,7 +925,7 @@ def test_negative_invalid_param_parent_id(
 
 
 def test_negative_not_exist_parent_id(
-    logger, data, put_collections, schema_collections, create_data_collections
+        logger, data, put_collections, schema_collections, create_data_collections
 ):
     param = "parent_id"
     resp_post_data = create_data_collections(amount=1)["data"]
@@ -960,7 +956,7 @@ def test_negative_not_exist_parent_id(
 
 @pytest.mark.parametrize("param", ("due_date", "recent_time"))
 def test_negative_invalid_timestamp_params(
-    logger, put_collections, schema_collections, param
+        logger, put_collections, schema_collections, param
 ):
     msg_1 = f"{param} must not be less than 0"
     msg_2 = f"{msg_1}, {param} must be a number conforming to the specified constraints"
@@ -1005,9 +1001,9 @@ def test_negative_invalid_timestamp_params(
 
 
 def test_negative_invalid_param_alerts(
-    logger,
-    put_collections,
-    schema_collections,
+        logger,
+        put_collections,
+        schema_collections,
 ):
     param = "alerts"
     msg_1 = ErrMsgDict(param).max_elements().array().object_or_array()
@@ -1059,18 +1055,18 @@ def test_negative_invalid_param_alerts(
 
 
 def test_negative_invalid_param_alerts_uid(
-    logger,
-    put_collections,
-    schema_collections,
+        logger,
+        put_collections,
+        schema_collections,
 ):
     param = "uid"
     msg_4 = ErrMsgDict(param).uuid()
     msg_1 = msg_4 + ErrMsgDict(param).string()
     msg_2 = msg_4 + ErrMsgDict(param).not_be_empty()
     msg_3 = (
-        ErrMsgDict(param).not_be_null_or_undefined()
-        + msg_1
-        + ErrMsgDict(param).not_be_empty()
+            ErrMsgDict(param).not_be_null_or_undefined()
+            + msg_1
+            + ErrMsgDict(param).not_be_empty()
     )
 
     error_list = (
@@ -1118,18 +1114,18 @@ def test_negative_invalid_param_alerts_uid(
 
 
 def test_negative_invalid_param_alerts_action(
-    logger,
-    put_collections,
-    schema_collections,
+        logger,
+        put_collections,
+        schema_collections,
 ):
     param = "action"
     msg_4 = ErrMsgDict(param).enum(ColOpts.Action().string_list_value())
     msg_1 = msg_4 + ErrMsgDict(param).string()
     msg_2 = msg_4 + ErrMsgDict(param).not_be_empty()
     msg_3 = (
-        ErrMsgDict(param).not_be_null_or_undefined()
-        + msg_1
-        + ErrMsgDict(param).not_be_empty()
+            ErrMsgDict(param).not_be_null_or_undefined()
+            + msg_1
+            + ErrMsgDict(param).not_be_empty()
     )
 
     error_list = (
@@ -1178,9 +1174,9 @@ def test_negative_invalid_param_alerts_action(
 
 
 def test_negative_invalid_param_alerts_description(
-    logger,
-    put_collections,
-    schema_collections,
+        logger,
+        put_collections,
+        schema_collections,
 ):
     param = "description"
     msg_1 = f"{param} must be a string"
@@ -1237,9 +1233,9 @@ def test_negative_invalid_param_alerts_description(
 
 
 def test_negative_invalid_param_alerts_trigger(
-    logger,
-    put_collections,
-    schema_collections,
+        logger,
+        put_collections,
+        schema_collections,
 ):
     param = "trigger"
     msg_1 = ErrMsgDict(param).property_object_or_array()
@@ -1298,9 +1294,9 @@ def test_negative_invalid_param_alerts_trigger(
 
 
 def test_negative_invalid_param_alerts_trigger_past(
-    logger,
-    put_collections,
-    schema_collections,
+        logger,
+        put_collections,
+        schema_collections,
 ):
     param = "past"
     msg_1 = f"{param} must be a boolean value"
@@ -1355,9 +1351,9 @@ def test_negative_invalid_param_alerts_trigger_past(
 
 
 def test_negative_invalid_param_alerts_trigger_weeks(
-    logger,
-    put_collections,
-    schema_collections,
+        logger,
+        put_collections,
+        schema_collections,
 ):
     param = "weeks"
     msg_1 = f"{param} must be an integer number"
@@ -1414,9 +1410,9 @@ def test_negative_invalid_param_alerts_trigger_weeks(
 
 
 def test_negative_invalid_param_alerts_trigger_days(
-    logger,
-    put_collections,
-    schema_collections,
+        logger,
+        put_collections,
+        schema_collections,
 ):
     param = "days"
     msg_1 = f"{param} must be an integer number"
@@ -1473,9 +1469,9 @@ def test_negative_invalid_param_alerts_trigger_days(
 
 
 def test_negative_invalid_param_alerts_trigger_hours(
-    logger,
-    put_collections,
-    schema_collections,
+        logger,
+        put_collections,
+        schema_collections,
 ):
     param = "hours"
     msg_1 = f"{param} must be an integer number"
@@ -1532,9 +1528,9 @@ def test_negative_invalid_param_alerts_trigger_hours(
 
 
 def test_negative_invalid_param_alerts_trigger_minutes(
-    logger,
-    put_collections,
-    schema_collections,
+        logger,
+        put_collections,
+        schema_collections,
 ):
     param = "minutes"
     msg_1 = f"{param} must be an integer number"
@@ -1591,9 +1587,9 @@ def test_negative_invalid_param_alerts_trigger_minutes(
 
 
 def test_negative_invalid_param_alerts_trigger_seconds(
-    logger,
-    put_collections,
-    schema_collections,
+        logger,
+        put_collections,
+        schema_collections,
 ):
     param = "seconds"
     msg_1 = f"{param} must be an integer number"
@@ -1651,7 +1647,7 @@ def test_negative_invalid_param_alerts_trigger_seconds(
 
 @pytest.mark.parametrize("param", ("is_hide", "kanban_mode", "is_expand", "view_mode"))
 def test_negative_invalid_boolean_params(
-    logger, put_collections, schema_collections, param
+        logger, put_collections, schema_collections, param
 ):
     msg_1 = f"{param} must be one of the following values: 0, 1"
     msg_2 = f"{msg_1}, {param} must be an integer number"
@@ -1848,12 +1844,12 @@ def test_negative_invalid_param_data(put_collections):
 
 
 def test_negative_using_another_user_authorization(
-    logger,
-    data,
-    headers_another,
-    create_data_collections,
-    put_collections,
-    schema_collections,
+        logger,
+        data,
+        headers_another,
+        create_data_collections,
+        put_collections,
+        schema_collections,
 ):
     col = create_data_collections()
     col_id = col["data"][0]["id"]
@@ -1885,7 +1881,7 @@ def test_negative_using_another_user_authorization(
 
 
 def test_positive_collections_tree_within_7_levels(
-    logger, data, post_collections, put_collections, check_collections_updated_data
+        logger, data, post_collections, put_collections, check_collections_updated_data
 ):
     param = "parent_id"
     max_level = 7
@@ -1919,12 +1915,12 @@ def test_positive_collections_tree_within_7_levels(
 
 
 def test_positive_collections_tree_exceed_level(
-    logger,
-    data,
-    post_collections,
-    put_collections,
-    check_collections_updated_data,
-    schema_collections,
+        logger,
+        data,
+        post_collections,
+        put_collections,
+        check_collections_updated_data,
+        schema_collections,
 ):
     param = "parent_id"
     max_level = 8
@@ -1972,7 +1968,7 @@ def test_positive_collections_tree_exceed_level(
 
 
 def test_negative_set_parent_collection_using_itself(
-    data, headers, post_collections, put_collections, schema_collections
+        data, headers, post_collections, put_collections, schema_collections
 ):
     payload_post_01 = dict(data=[collections_model.required()])
     resp_post_data_01 = post_collections(
@@ -2000,7 +1996,7 @@ def test_negative_set_parent_collection_using_itself(
 
 
 def test_negative_set_parent_collection_using_child_collection(
-    data, headers, post_collections, put_collections, schema_collections
+        data, headers, post_collections, put_collections, schema_collections
 ):
     payload_post_01 = dict(data=[collections_model.required()])
     resp_post_data_01 = post_collections(
@@ -2037,7 +2033,7 @@ def test_negative_set_parent_collection_using_child_collection(
 
 @allure.issue(url="https://floware.atlassian.net/browse/FB-1986", name="FB-1986")
 def test_negative_multiple_items_with_circular_reference_FB_1986(
-    logger, data, create_collections, put_collections, check_collections_updated_data
+        logger, data, create_collections, put_collections, check_collections_updated_data
 ):
     param = "parent_id"
     max_level = random_util.random_int_min_max(2, 6)
@@ -2081,13 +2077,13 @@ def test_negative_multiple_items_with_circular_reference_FB_1986(
 
 @allure.issue(url="https://floware.atlassian.net/browse/FB-1974", name="FB-1974")
 def test_negative_set_parent_collection_using_trashed_collection_FB_1974(
-    data,
-    headers,
-    post_collections,
-    put_collections,
-    schema_collections,
-    trash_objects,
-    verify_trashed_items,
+        data,
+        headers,
+        post_collections,
+        put_collections,
+        schema_collections,
+        trash_objects,
+        verify_trashed_items,
 ):
     payload_post_01 = dict(data=[collections_model.required()])
     resp_post_data_01 = post_collections(
@@ -2133,7 +2129,7 @@ def test_negative_set_parent_collection_using_trashed_collection_FB_1974(
 
 @allure.issue(url="https://floware.atlassian.net/browse/FB-1992", name="FB-1992")
 def test_negative_move_and_change_name_collections_with_duplicate_name_from_different_levels_to_same_level_FB_1992(
-    logger, data, post_collections, put_collections, schema_collections
+        logger, data, post_collections, put_collections, schema_collections
 ):
     max_level = 7
     col_ids = []
@@ -2180,7 +2176,7 @@ def test_negative_move_and_change_name_collections_with_duplicate_name_from_diff
 
 @allure.issue(url="https://floware.atlassian.net/browse/FB-1992", name="FB-1992")
 def test_negative_move_collections_with_duplicate_name_from_different_levels_to_same_level_FB_1992(
-    logger, data, post_collections, put_collections, schema_collections
+        logger, data, post_collections, put_collections, schema_collections
 ):
     col_name = random_util.random_title()
     max_level = 7
@@ -2231,12 +2227,12 @@ def test_negative_move_collections_with_duplicate_name_from_different_levels_to_
 
 @allure.issue(url="https://floware.atlassian.net/browse/FB-1992", name="FB-1992")
 def test_negative_move_collections_with_duplicate_name_from_different_levels_to_same_level_in_single_request_FB_1992(
-    logger,
-    data,
-    post_collections,
-    put_collections,
-    schema_collections,
-    check_collections_updated_data,
+        logger,
+        data,
+        post_collections,
+        put_collections,
+        schema_collections,
+        check_collections_updated_data,
 ):
     col_name = random_util.random_title()
     max_level = 7
@@ -2298,7 +2294,7 @@ def test_negative_move_collections_with_duplicate_name_from_different_levels_to_
 
 @allure.issue(url="https://floware.atlassian.net/browse/FB-1992", name="FB-1992")
 def test_negative_move_collections_with_duplicate_name_from_different_levels_of_other_tree_to_same_level_FB_1992(
-    logger, data, post_collections, put_collections, schema_collections
+        logger, data, post_collections, put_collections, schema_collections
 ):
     col_name = random_util.random_title()
     max_level = 7

@@ -11,7 +11,6 @@ from src.utils import random_util, response_util, encrypt_util, string_util, Dot
 from src.utils.response_util import XRequests
 
 """
-Author: Lam Tran
 Checklist
 ---------
 POSITIVE

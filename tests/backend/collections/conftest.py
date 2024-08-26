@@ -91,6 +91,7 @@ def get_collections(logger, data, schema_collections, res_yaml):
 @pytest.fixture(scope="package")
 def delete_collections(logger, data, schema_collections):
     """post_delete_collections"""
+
     def _handler(payload=None, /, *, user_headers=None, step=TEST, check_code=200, schema="", item_id=None):
         if not schema and step == TEST:
             schema = schema_collections[f"delete_{check_code}"]

@@ -8,10 +8,6 @@ from src.consts.steps_definition import PREREQUISITE, TEST
 from src.routes.base import Services
 from src.utils import datetime_util, response_util, test_util
 
-"""
-Author: Quang Bui
-"""
-
 pytestmark = [
     allure.parent_suite(suites.SUT_COLLECTIONS),
     allure.suite("GET /collections"),
@@ -51,14 +47,8 @@ def test_positive_param_ids(logger, create_data_collections, get_collections):
 
 
 @pytest.mark.basic
-def test_positive_paging_with_modified_gte(
-    logger,
-    data,
-    create_data_collections,
-    get_collections,
-    delete_collections,
-    verify_deleted_items,
-):
+def test_positive_paging_with_modified_gte(logger, data, create_data_collections, get_collections, delete_collections,
+                                           verify_deleted_items):
     amount = 15
 
     resp_post_data = create_data_collections(amount=amount)
@@ -91,16 +81,12 @@ def test_positive_paging_with_modified_gte(
     )
 
 
-def test_positive_param_has_del(
-    logger, create_data_collections, get_collections
-):
+def test_positive_param_has_del(logger, create_data_collections, get_collections):
     resp_post_data = create_data_collections(data_del=True)
     test_util.verify_has_del(get_collections, resp_post_data, schema_type="has_del")
 
 
-def test_positive_param_fields(
-    logger, create_data_collections, get_collections, runtime_profile
-):
+def test_positive_param_fields(logger, create_data_collections, get_collections, runtime_profile):
     amount = 3
 
     create_data_collections(amount=amount)
@@ -127,9 +113,8 @@ def test_positive_param_fields(
 
 
 @allure.issue(url="https://floware.atlassian.net/browse/FB-1991", name="FB-1991")
-def test_positive_param_fields_using_junk_params_FB_1991(
-    logger, create_data_collections, get_collections, runtime_profile
-):
+def test_positive_param_fields_using_junk_params_FB_1991(logger, create_data_collections, get_collections,
+                                                         runtime_profile):
     amount = 3
 
     create_data_collections(amount=amount)
@@ -169,9 +154,7 @@ def test_positive_junk_params(logger, create_data_collections, get_collections):
     response_util.check_data_equals(len(resp_data), amount)
 
 
-def test_positive_full_params_no_has_del(
-    logger, create_data_collections, get_collections
-):
+def test_positive_full_params_no_has_del(logger, create_data_collections, get_collections):
     amount = 10
 
     resp_post_data = create_data_collections(amount=amount)
@@ -208,15 +191,8 @@ def test_positive_full_params_no_has_del(
     )
 
 
-def test_positive_full_params_with_has_del(
-    data,
-    logger,
-    create_data_collections,
-    delete_collections,
-    get_collections,
-    runtime_profile,
-    verify_deleted_items,
-):
+def test_positive_full_params_with_has_del(data, logger, create_data_collections, delete_collections, get_collections,
+                                           runtime_profile, verify_deleted_items):
     amount = 10
 
     resp_post_data = create_data_collections(amount=amount)
@@ -287,13 +263,13 @@ def test_negative_missing_each_required_params(get_collections):
 @pytest.mark.parametrize(
     "param",
     (
-        "page_size",
-        "min_id",
-        "ids",
-        "modified_gte",
-        "modified_lt",
-        "has_del",
-        "fields",
+            "page_size",
+            "min_id",
+            "ids",
+            "modified_gte",
+            "modified_lt",
+            "has_del",
+            "fields",
     ),
 )
 def test_negative_invalid_params(get_collections, param):
@@ -316,14 +292,8 @@ def test_negative_missing_authorization(method):
     test_util.missing_authorization(method, url)
 
 
-def test_negative_using_another_user_authorization(
-    logger,
-    data,
-    headers_another,
-    create_data_collections,
-    get_collections,
-    schema_collections,
-):
+def test_negative_using_another_user_authorization(logger, data, headers_another, create_data_collections,
+                                                   get_collections, schema_collections):
     collections = create_data_collections()
     col_id = collections["data"][0]["id"]
     another_headers = headers_another

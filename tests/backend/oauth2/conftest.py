@@ -66,6 +66,7 @@ def post_token(data, path_url):
 @pytest.fixture(scope="package")
 def check_email(data):
     """post_check_email"""
+
     def _handler(payload, headers="", /, *, device_uid="", app_id="", step=TEST, check_code=CODE_OK, schema=''):
         headers = headers or dict(
             device_uid=device_uid or data["device_uid"],
@@ -111,7 +112,8 @@ def check_signup_data(logger, data, post_token):
             response_util.check_data_equals(response["data"]["token_type"], "Bearer", api_info="token_type"),
             # Check expires_in
             response_util.check_data_equals(act_expires_in.hour, exp_expires_in.hour, api_info="expires_in_hour"),
-            response_util.check_data_less_or_equals(act_expires_in.hour - datetime_now.hour, 4, api_info="expires_in_duration"),
+            response_util.check_data_less_or_equals(act_expires_in.hour - datetime_now.hour, 4,
+                                                    api_info="expires_in_duration"),
         ]
 
         if login_payload:
@@ -595,6 +597,7 @@ def post_collections(data, headers):
 @pytest.fixture(scope="package")
 def create_third_party_account(data, headers):
     """post_third_party_account"""
+
     def handler(
             payload, *, user_header=headers, check_code=201, step=PREREQUISITE, schema=""
     ):

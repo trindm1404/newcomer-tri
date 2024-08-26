@@ -31,10 +31,10 @@ from src.models.backend.share_members_model import SharedStatusEnum, SharedAcces
 from src.models.chime.chatting_model import ChatChannelType
 from src.obj.object_enum import ObjectsModel
 from src.routes.base import Services, RolesModel
+from src.test_helpers.real_time_helper import check_socket_event, wait_for_events, verify_channel_created
 from src.utils import datetime_util, file_util, random_util, response_util, string_util, DotDict
 from src.utils.real_time_util import RealTimeServer
 from src.utils.response_util import XRequests, catch_result_failed
-from src.test_helpers.real_time_helper import check_socket_event, wait_for_events, verify_channel_created
 
 _WEBSOCKET_RECEIVE_TIMEOUT = 5
 
@@ -1764,7 +1764,6 @@ def verify_objects_data_are_trashed(data, logger, headers, verify_trashed_items,
 
 @pytest.fixture
 def verify_objects_data_are_deleted(data, logger, headers, verify_deleted_items, verify_last_modified):
-
     def _handler(
             related_data: dict, action_time, retries=0, page_size=None, check_last_modified=True,
             user_headers=headers
@@ -1799,6 +1798,7 @@ def create_shared_col_for_realtime(logger, users_test):
     Create shared collection for real-time chat.
     (Moved from tests/backend/real_time/conftest.py)
     """
+
     def _handler(owner_sv=None, members_sv=None, collection_id=None, access=SharedAccessEnum.editor, answer=True):
         owner_sv = owner_sv or users_test.owner
         members_sv = members_sv or users_test.member

@@ -12,10 +12,6 @@ from src.models.backend import collections_model
 from src.models.backend.collections_model import ColOpts
 from src.utils import random_util, response_util, string_util, test_util
 
-"""
-Author: Quang Bui
-"""
-
 pytestmark = [
     allure.parent_suite(suites.SUT_COLLECTIONS),
     allure.suite("POST /collections"),
@@ -31,12 +27,7 @@ pytestmark = [
 
 @pytest.mark.load_test
 @pytest.mark.parametrize("amount", [50])
-def test_positive_multiple_items_in_payload(
-    post_collections,
-    check_collections_created_data,
-    logger,
-    amount,
-):
+def test_positive_multiple_items_in_payload(post_collections, check_collections_created_data, logger, amount):
     payload = dict(
         data=[collections_model.full_params() for _ in range(amount)]
     )
@@ -65,9 +56,7 @@ def test_positive_full_params(post_collections, check_collections_created_data):
 
 @pytest.mark.basic
 @pytest.mark.parametrize("param", ("name", "ref"))
-def test_positive_string_params(
-    logger, data, post_collections, check_collections_created_data, param
-):
+def test_positive_string_params(logger, data, post_collections, check_collections_created_data, param):
     list_values = list(string_util.string_sample().values())
     payload = test_util.handle_payload_list(
         collections_model.required, param, list_values
@@ -89,9 +78,7 @@ def test_positive_param_color(data, post_collections, check_collections_created_
 
 
 @pytest.mark.v41
-def test_positive_param_color_using_hex_color(
-    data, post_collections, check_collections_created_data
-):
+def test_positive_param_color_using_hex_color(data, post_collections, check_collections_created_data):
     payload = dict(
         data=[
             collections_model.required(color=random_util.random_hex_color())
@@ -102,9 +89,7 @@ def test_positive_param_color_using_hex_color(
     check_collections_created_data(resp, payload)
 
 
-def test_positive_param_calendar_uri(
-    logger, data, post_collections, check_collections_created_data
-):
+def test_positive_param_calendar_uri(logger, data, post_collections, check_collections_created_data):
     param = "calendar_uri"
     value = str(uuid.uuid4())
     payload = dict(data=[])
@@ -118,12 +103,8 @@ def test_positive_param_calendar_uri(
     check_collections_created_data(resp, payload)
 
 
-def test_positive_param_parent_id_to_exceed_level(
-    logger,
-    post_collections,
-    check_collections_created_data,
-    schema_collections,
-):
+def test_positive_param_parent_id_to_exceed_level(logger, post_collections, check_collections_created_data,
+                                                  schema_collections):
     exceed_level = 8
     parent_id = 0
 
@@ -161,9 +142,7 @@ def test_positive_param_parent_id_to_exceed_level(
         logger.info("-" * 20)
 
 
-def test_positive_param_type(
-    logger, data, post_collections, check_collections_created_data
-):
+def test_positive_param_type(logger, data, post_collections, check_collections_created_data):
     param = "type"
     list_values = ColOpts.Type().list_value()
 
@@ -182,9 +161,7 @@ def test_positive_param_type(
 @pytest.mark.parametrize(
     "param", ("flag", "is_hide", "kanban_mode", "is_expand", "view_mode", "is_trashed")
 )
-def test_positive_boolean_params(
-    logger, data, post_collections, check_collections_created_data, param
-):
+def test_positive_boolean_params(logger, data, post_collections, check_collections_created_data, param):
     list_values = [0, 1]
 
     payload = dict(data=[])
@@ -200,9 +177,7 @@ def test_positive_boolean_params(
 
 
 @pytest.mark.parametrize("param", ("due_date", "recent_time"))
-def test_positive_timestamp_params(
-    logger, data, post_collections, check_collections_created_data, param
-):
+def test_positive_timestamp_params(logger, data, post_collections, check_collections_created_data, param):
     list_values = [1, round(time.time(), ndigits=3)]
 
     payload = dict(data=[])
@@ -217,9 +192,7 @@ def test_positive_timestamp_params(
     check_collections_created_data(resp, payload)
 
 
-def test_positive_param_alerts(
-    logger, data, post_collections, check_collections_created_data
-):
+def test_positive_param_alerts(logger, data, post_collections, check_collections_created_data):
     param = "alerts"
     amount = [0, 1, 3]
 
@@ -239,9 +212,7 @@ def test_positive_param_alerts(
         check_collections_created_data(resp, payload)
 
 
-def test_positive_param_icon(
-    logger, data, post_collections, check_collections_created_data, get_icon_shortcut
-):
+def test_positive_param_icon(logger, data, post_collections, check_collections_created_data, get_icon_shortcut):
     param = "icon"
     list_values = [random.choices(get_icon_shortcut, k=k) for k in (1, 3, 5)]
 
@@ -283,7 +254,8 @@ def test_positive_junk_params(post_collections, check_collections_created_data):
 
 
 def test_positive_one_item_success_and_fail(
-    post_collections, check_collections_created_data
+        post_collections,
+        check_collections_created_data
 ):
     payload = dict(data=[collections_model.required(), dict(a=1)])
     resp_json = post_collections(payload, check_code=207)["response_json"]
@@ -305,7 +277,7 @@ def test_positive_one_item_success_and_fail(
 
 @pytest.mark.v41
 def test_positive_duplicate_items_in_single_request(
-    post_collections, check_collections_created_data
+        post_collections, check_collections_created_data
 ):
     col_name = random_util.random_title()
     params = collections_model.required(name=col_name)
@@ -331,7 +303,7 @@ def test_positive_duplicate_items_in_single_request(
 
 
 def test_positive_duplicate_name_in_different_levels(
-    logger, post_collections, check_collections_created_data
+        logger, post_collections, check_collections_created_data
 ):
     max_level = 7
     col_name = random_util.random_title()
@@ -357,7 +329,7 @@ def test_positive_duplicate_name_in_different_levels(
 
 
 def test_positive_duplicate_items_in_multiple_requests(
-    post_collections, check_collections_created_data, schema_collections
+        post_collections, check_collections_created_data, schema_collections
 ):
     col_name = random_util.random_title()
     params = collections_model.required(name=col_name)
@@ -383,7 +355,7 @@ def test_positive_duplicate_items_in_multiple_requests(
 
 @pytest.mark.parametrize("param", ("name", "color"))
 def test_negative_missing_each_required_params(
-    data, post_collections, schema_collections, runtime_profile, param
+        data, post_collections, schema_collections, runtime_profile, param
 ):
     msg = dict(
         name=ErrMsgDict(param)
@@ -408,7 +380,7 @@ def test_negative_missing_each_required_params(
 
 @pytest.mark.parametrize("param", ("name", "color"))
 def test_negative_required_param_with_empty_value(
-    data, post_collections, schema_collections, runtime_profile, param
+        data, post_collections, schema_collections, runtime_profile, param
 ):
     msg = dict(
         name=ErrMsgDict(param)
@@ -432,9 +404,9 @@ def test_negative_required_param_with_empty_value(
 
 
 def test_negative_invalid_param_name(
-    logger,
-    post_collections,
-    schema_collections,
+        logger,
+        post_collections,
+        schema_collections,
 ):
     param = "name"
     msg_1 = ErrMsgDict(param).string()
@@ -489,9 +461,9 @@ def test_negative_invalid_param_color(
 
 
 def test_negative_invalid_param_calendar_uri(
-    logger,
-    post_collections,
-    schema_collections,
+        logger,
+        post_collections,
+        schema_collections,
 ):
     param = "calendar_uri"
     msg_1 = ErrMsgDict(param).uuid_or_fqdn()
@@ -519,9 +491,9 @@ def test_negative_invalid_param_calendar_uri(
 
 
 def test_negative_using_exist_calendar_uri(
-    logger,
-    post_collections,
-    schema_collections,
+        logger,
+        post_collections,
+        schema_collections,
 ):
     cal_uri = str(uuid.uuid4())
     payload_01 = dict(
@@ -575,7 +547,7 @@ def test_negative_using_exist_calendar_uri(
 
 
 def test_negative_invalid_param_parent_id(
-    logger, post_collections, schema_collections, runtime_profile
+        logger, post_collections, schema_collections, runtime_profile
 ):
     param = "parent_id"
     msg_1 = ErrMsgDict(param).integer()
@@ -605,7 +577,7 @@ def test_negative_invalid_param_parent_id(
 
 
 def test_negative_not_exist_parent_id(
-    logger, data, post_collections, schema_collections
+        logger, data, post_collections, schema_collections
 ):
     param = "parent_id"
     value = random_util.random_int_by_len(15)
@@ -635,9 +607,9 @@ def test_negative_not_exist_parent_id(
 
 
 def test_negative_invalid_param_type(
-    logger,
-    post_collections,
-    schema_collections,
+        logger,
+        post_collections,
+        schema_collections,
 ):
     param = "type"
     msg_1 = ErrMsgDict(param).enum(ColOpts.Type().string_list_value())
@@ -665,7 +637,7 @@ def test_negative_invalid_param_type(
 
 @pytest.mark.parametrize("param", ("due_date", "recent_time"))
 def test_negative_invalid_timestamp_params(
-    logger, post_collections, schema_collections, param
+        logger, post_collections, schema_collections, param
 ):
     msg_1 = ErrMsgDict(param).not_be_less_than(0)
     msg_2 = msg_1 + ErrMsgDict().number()
@@ -690,9 +662,9 @@ def test_negative_invalid_timestamp_params(
 
 
 def test_negative_invalid_param_alerts(
-    logger,
-    post_collections,
-    schema_collections,
+        logger,
+        post_collections,
+        schema_collections,
 ):
     param = "alerts"
     msg_1 = ErrMsgDict(param).max_elements().array().object_or_array()
@@ -722,18 +694,18 @@ def test_negative_invalid_param_alerts(
 
 
 def test_negative_invalid_param_alerts_uid(
-    logger,
-    post_collections,
-    schema_collections,
+        logger,
+        post_collections,
+        schema_collections,
 ):
     param = "uid"
     msg_4 = ErrMsgDict(param).uuid()
     msg_1 = msg_4 + ErrMsgDict(param).string()
     msg_2 = msg_4 + ErrMsgDict(param).not_be_empty()
     msg_3 = (
-        ErrMsgDict(param).not_be_null_or_undefined()
-        + msg_1
-        + ErrMsgDict(param).not_be_empty()
+            ErrMsgDict(param).not_be_null_or_undefined()
+            + msg_1
+            + ErrMsgDict(param).not_be_empty()
     )
     test_util.verify_invalid_params_multiple_objects(
         api_function=post_collections,
@@ -760,9 +732,9 @@ def test_negative_invalid_param_alerts_uid(
 
 
 def test_negative_invalid_param_alerts_action(
-    logger,
-    post_collections,
-    schema_collections,
+        logger,
+        post_collections,
+        schema_collections,
 ):
     param = "action"
 
@@ -770,9 +742,9 @@ def test_negative_invalid_param_alerts_action(
     msg_1 = msg_4 + ErrMsgDict(param).string()
     msg_2 = msg_4 + ErrMsgDict(param).not_be_empty()
     msg_3 = (
-        ErrMsgDict(param).not_be_null_or_undefined()
-        + msg_1
-        + ErrMsgDict(param).not_be_empty()
+            ErrMsgDict(param).not_be_null_or_undefined()
+            + msg_1
+            + ErrMsgDict(param).not_be_empty()
     )
 
     error_list = (
@@ -815,9 +787,9 @@ def test_negative_invalid_param_alerts_action(
 
 
 def test_negative_invalid_param_alerts_description(
-    logger,
-    post_collections,
-    schema_collections,
+        logger,
+        post_collections,
+        schema_collections,
 ):
     param = "description"
     msg_1 = ErrMsgDict(param).string()
@@ -862,9 +834,9 @@ def test_negative_invalid_param_alerts_description(
 
 
 def test_negative_invalid_param_alerts_trigger(
-    logger,
-    post_collections,
-    schema_collections,
+        logger,
+        post_collections,
+        schema_collections,
 ):
     param = "trigger"
     msg_1 = ErrMsgDict(param).property_object_or_array()
@@ -917,9 +889,9 @@ def test_negative_invalid_param_alerts_trigger(
 
 
 def test_negative_invalid_param_alerts_trigger_past(
-    logger,
-    post_collections,
-    schema_collections,
+        logger,
+        post_collections,
+        schema_collections,
 ):
     param = "past"
     msg_1 = ErrMsgDict(param).boolean()
@@ -965,7 +937,7 @@ def test_negative_invalid_param_alerts_trigger_past(
 
 @pytest.mark.parametrize("param", ("weeks", "days", "hours", "minutes", "seconds"))
 def test_negative_invalid_param_alerts_trigger_params(
-    logger, post_collections, schema_collections, param
+        logger, post_collections, schema_collections, param
 ):
     # param = "weeks"
     match param:
@@ -1023,7 +995,7 @@ def test_negative_invalid_param_alerts_trigger_params(
 
 @pytest.mark.parametrize("param", ("is_hide", "kanban_mode", "is_expand", "view_mode"))
 def test_negative_invalid_boolean_integer_params(
-    logger, post_collections, schema_collections, param
+        logger, post_collections, schema_collections, param
 ):
     msg_1 = ErrMsgDict(param).enum("0, 1")
     msg_2 = msg_1 + ErrMsgDict(param).integer()
@@ -1052,10 +1024,10 @@ def test_negative_invalid_boolean_integer_params(
 
 @pytest.mark.parametrize("param", ("flag", "is_trashed"))
 def test_negative_invalid_boolean_params(
-    logger,
-    post_collections,
-    schema_collections,
-    param
+        logger,
+        post_collections,
+        schema_collections,
+        param
 ):
     msg_1 = ErrMsgDict(param).enum("0, 1")
 
@@ -1082,9 +1054,9 @@ def test_negative_invalid_boolean_params(
 
 
 def test_negative_invalid_param_icon(
-    logger,
-    post_collections,
-    schema_collections,
+        logger,
+        post_collections,
+        schema_collections,
 ):
     param = "icon"
 
@@ -1142,7 +1114,7 @@ def test_negative_invalid_param_data(post_collections):
 
 @pytest.mark.v41
 def test_negative_set_parent_for_share_collection(
-    post_collections, get_collections, schema_collections
+        post_collections, get_collections, schema_collections
 ):
     payload = dict(data=[collections_model.required()])
     resp = post_collections(payload)
@@ -1168,13 +1140,13 @@ def test_negative_set_parent_for_share_collection(
 
 @allure.issue(url="https://floware.atlassian.net/browse/FB-1974", name="FB-1974")
 def test_negative_set_parent_using_trashed_collection_FB_1974(
-    data,
-    headers,
-    post_collections,
-    get_collections,
-    schema_collections,
-    trash_objects,
-    verify_trashed_items,
+        data,
+        headers,
+        post_collections,
+        get_collections,
+        schema_collections,
+        trash_objects,
+        verify_trashed_items,
 ):
     payload = dict(data=[collections_model.required()])
     resp = post_collections(payload)

@@ -9,10 +9,6 @@ from src.consts.error_messages import ErrMsgDict
 from src.models.backend.devicetoken_model import DeviceOptions
 from src.utils import response_util, string_util
 
-"""
-Author: Quang Bui
-"""
-
 pytestmark = [
     allure.parent_suite("[Flo Mobile] Device Token"),
     allure.suite("POST /devicetoken"),
@@ -31,7 +27,7 @@ worker_time_sleep = 5
 
 @pytest.mark.basic
 def test_positive_required_params(
-    devicetoken_req_params, post_devicetoken, check_devicetoken_created_data
+        devicetoken_req_params, post_devicetoken, check_devicetoken_created_data
 ):
     payload = dict(data=devicetoken_req_params())
     resp_data = post_devicetoken(payload)
@@ -41,7 +37,7 @@ def test_positive_required_params(
 @pytest.mark.basic
 @pytest.mark.load_test
 def test_positive_full_params(
-    devicetoken_full_params, post_devicetoken, check_devicetoken_created_data
+        devicetoken_full_params, post_devicetoken, check_devicetoken_created_data
 ):
     payload = dict(data=devicetoken_full_params())
     resp_data = post_devicetoken(payload)
@@ -68,7 +64,7 @@ def test_positive_junk_params(devicetoken_full_params, post_devicetoken, logger)
     "param", ("device_type", "status_app_run", "device_env", "env_silent", "cert_env")
 )
 def test_positive_enum_params(
-    devicetoken_req_params, post_devicetoken, check_devicetoken_created_data, param
+        devicetoken_req_params, post_devicetoken, check_devicetoken_created_data, param
 ):
     field = param
     values = dict(
@@ -86,7 +82,7 @@ def test_positive_enum_params(
 
 @pytest.mark.parametrize("param", ("time_sent_silent", "time_received_silent"))
 def test_positive_timestamp_params(
-    devicetoken_req_params, post_devicetoken, check_devicetoken_created_data, param
+        devicetoken_req_params, post_devicetoken, check_devicetoken_created_data, param
 ):
     field = param
     payload = dict(
@@ -97,7 +93,7 @@ def test_positive_timestamp_params(
 
 
 def test_positive_param_ref(
-    devicetoken_req_params, post_devicetoken, check_devicetoken_created_data
+        devicetoken_req_params, post_devicetoken, check_devicetoken_created_data
 ):
     field = "ref"
     payload = dict(data=devicetoken_req_params() | {f"{field}": str(uuid.uuid1())})
@@ -127,7 +123,7 @@ def test_negative_empty_payload(schema_devicetoken, post_devicetoken, logger):
 
 
 def test_negative_data_as_array(
-    schema_devicetoken, devicetoken_req_params, post_devicetoken, logger
+        schema_devicetoken, devicetoken_req_params, post_devicetoken, logger
 ):
     payload = dict(data=[devicetoken_req_params()])
 
@@ -146,12 +142,12 @@ def test_negative_data_as_array(
 
 @pytest.mark.parametrize("param", ("device_token", "device_type"))
 def test_negative_missing_each_required_params(
-    logger,
-    schema_devicetoken,
-    devicetoken_req_params,
-    post_devicetoken,
-    runtime_profile,
-    param,
+        logger,
+        schema_devicetoken,
+        devicetoken_req_params,
+        post_devicetoken,
+        runtime_profile,
+        param,
 ):
     payload = dict(data=devicetoken_req_params())
     payload["data"].pop(param)
@@ -178,12 +174,12 @@ def test_negative_missing_each_required_params(
 
 @pytest.mark.parametrize("param", ("device_token", "device_type"))
 def test_negative_required_param_with_empty_value(
-    logger,
-    schema_devicetoken,
-    devicetoken_req_params,
-    post_devicetoken,
-    runtime_profile,
-    param,
+        logger,
+        schema_devicetoken,
+        devicetoken_req_params,
+        post_devicetoken,
+        runtime_profile,
+        param,
 ):
     payload = dict(data=devicetoken_req_params())
     payload["data"][param] = None
@@ -209,7 +205,7 @@ def test_negative_required_param_with_empty_value(
 
 
 def test_negative_invalid_param_device_token(
-    logger, schema_devicetoken, devicetoken_req_params, post_devicetoken
+        logger, schema_devicetoken, devicetoken_req_params, post_devicetoken
 ):
     param = "device_token"
     msg_1 = f"{param} must be a string"
@@ -254,7 +250,7 @@ def test_negative_invalid_param_device_token(
 @pytest.mark.v41
 @allure.issue(url="https://floware.atlassian.net/browse/FB-2517", name="FB-2517")
 def test_negative_invalid_param_device_token_using_blank_FB_2517(
-    logger, schema_devicetoken, devicetoken_req_params, post_devicetoken
+        logger, schema_devicetoken, devicetoken_req_params, post_devicetoken
 ):
     param = "device_token"
     msg_1 = f"{param} should not be empty"
@@ -285,7 +281,7 @@ def test_negative_invalid_param_device_token_using_blank_FB_2517(
 
 
 def test_negative_invalid_param_device_type(
-    logger, schema_devicetoken, devicetoken_req_params, post_devicetoken
+        logger, schema_devicetoken, devicetoken_req_params, post_devicetoken
 ):
     param = "device_type"
     msg_1 = (
@@ -334,7 +330,7 @@ def test_negative_invalid_param_device_type(
 
 
 def test_negative_invalid_param_status_app_run(
-    logger, schema_devicetoken, devicetoken_req_params, post_devicetoken
+        logger, schema_devicetoken, devicetoken_req_params, post_devicetoken
 ):
     param = "status_app_run"
     msg_1 = f"{param} must be one of the following values: 1, 2, 0"
@@ -377,7 +373,7 @@ def test_negative_invalid_param_status_app_run(
 
 
 def test_negative_invalid_param_device_env(
-    logger, schema_devicetoken, devicetoken_req_params, post_devicetoken
+        logger, schema_devicetoken, devicetoken_req_params, post_devicetoken
 ):
     param = "device_env"
     msg_1 = f"{param} must be one of the following values: 0, 1"
@@ -420,7 +416,7 @@ def test_negative_invalid_param_device_env(
 
 
 def test_negative_invalid_param_env_silent(
-    logger, schema_devicetoken, devicetoken_req_params, post_devicetoken
+        logger, schema_devicetoken, devicetoken_req_params, post_devicetoken
 ):
     param = "env_silent"
     msg_1 = f"{param} must be one of the following values: 0, 1"
@@ -463,7 +459,7 @@ def test_negative_invalid_param_env_silent(
 
 
 def test_negative_invalid_param_cert_env(
-    logger, schema_devicetoken, devicetoken_req_params, post_devicetoken
+        logger, schema_devicetoken, devicetoken_req_params, post_devicetoken
 ):
     param = "cert_env"
     cert_list = string_util.join_list_as_str(
@@ -514,7 +510,7 @@ def test_negative_invalid_param_cert_env(
 
 
 def test_negative_invalid_param_cert_env_for_mac(
-    logger, schema_devicetoken, devicetoken_req_params, post_devicetoken
+        logger, schema_devicetoken, devicetoken_req_params, post_devicetoken
 ):
     param = "cert_env"
     cert_list = string_util.join_list_as_str(DeviceOptions.CertEnv().MAC_CERTS)
@@ -560,7 +556,7 @@ def test_negative_invalid_param_cert_env_for_mac(
 
 @pytest.mark.parametrize("param", ("time_sent_silent", "time_received_silent"))
 def test_negative_invalid_timestamp_param(
-    logger, schema_devicetoken, devicetoken_req_params, post_devicetoken, param
+        logger, schema_devicetoken, devicetoken_req_params, post_devicetoken, param
 ):
     msg = f"{param} must not be less than 0, {param} must be a number conforming to the specified constraints"
 
@@ -597,7 +593,7 @@ def test_negative_invalid_timestamp_param(
 
 
 def test_negative_duplicate_items_in_multiple_requests(
-    logger, schema_devicetoken, devicetoken_req_params, post_devicetoken
+        logger, schema_devicetoken, devicetoken_req_params, post_devicetoken
 ):
     params = devicetoken_req_params()
     payload = dict(data=params)

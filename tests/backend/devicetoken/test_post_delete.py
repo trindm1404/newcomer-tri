@@ -5,10 +5,6 @@ import pytest
 
 from src.utils import response_util
 
-"""
-Author: Quang Bui
-"""
-
 pytestmark = [
     allure.parent_suite("[Flo Mobile] Device Token"),
     allure.suite("POST /devicetoken/delete"),
@@ -84,7 +80,7 @@ def test_negative_data_as_array(schema_devicetoken, delete_devicetoken, logger):
 
 
 def test_negative_missing_each_required_params(
-    logger, schema_devicetoken, post_devicetoken
+        logger, schema_devicetoken, post_devicetoken
 ):
     param = "device_token"
     payload = dict(data=dict(device_token=str(uuid.uuid1())))
@@ -106,7 +102,7 @@ def test_negative_missing_each_required_params(
 
 
 def test_negative_required_param_with_empty_value(
-    logger, schema_devicetoken, delete_devicetoken
+        logger, schema_devicetoken, delete_devicetoken
 ):
     param = "device_token"
     payload = dict(data=dict(device_token=str(uuid.uuid1())))
@@ -130,7 +126,7 @@ def test_negative_required_param_with_empty_value(
 
 
 def test_negative_invalid_param_device_token(
-    logger, schema_devicetoken, devicetoken_req_params, delete_devicetoken
+        logger, schema_devicetoken, devicetoken_req_params, delete_devicetoken
 ):
     param = "device_token"
     msg_1 = f"{param} must be a string"
@@ -176,7 +172,7 @@ def test_negative_invalid_param_device_token(
 
 
 def test_negative_using_access_token_another_account(
-    data, headers_another, schema_devicetoken, create_devicetoken, delete_devicetoken
+        data, headers_another, schema_devicetoken, create_devicetoken, delete_devicetoken
 ):
     another_headers = headers_another
 

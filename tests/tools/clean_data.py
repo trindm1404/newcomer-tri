@@ -7,36 +7,36 @@ pytestmark = [allure.parent_suite("Tools"), allure.suite("Clean data")]
 @pytest.mark.parametrize(
     "endpoints",
     (
-        "manual_rules",
-        "suggested_collections",
-        "collection_histories",
-        "collection_comments",
-        "url_members",
-        "linked_collection_object_members",
-        "call_history",
-        "conference_chat",
-        "conference_history",
-        "conference",
-        "system_collections",
-        "histories",
-        "recent_objects",
-        "linked_objects",
-        "kanban_cards",
-        "linked_collection_objects",
-        "clouds",
-        "urls",
-        "trackings",
-        "metadata_emails",
-        "third_party_account",
-        "kanbans",
-        "collections",
-        "trashes",
-        "todos_order",
-        "credential",
+            "manual_rules",
+            "suggested_collections",
+            "collection_histories",
+            "collection_comments",
+            "url_members",
+            "linked_collection_object_members",
+            "call_history",
+            "conference_chat",
+            "conference_history",
+            "conference",
+            "system_collections",
+            "histories",
+            "recent_objects",
+            "linked_objects",
+            "kanban_cards",
+            "linked_collection_objects",
+            "clouds",
+            "urls",
+            "trackings",
+            "metadata_emails",
+            "third_party_account",
+            "kanbans",
+            "collections",
+            "trashes",
+            "todos_order",
+            "credential",
     ),
 )
 def test_positive_clean_api_multiple_objects(
-    data, headers, access_token, clean_data_api, endpoints
+        data, headers, access_token, clean_data_api, endpoints
 ):
     # user_headers, _ = access_token(user=f"{data.username_share}")
     user_headers, _ = (headers, data.user)
@@ -52,7 +52,7 @@ def test_positive_clean_specific_api(data, headers, access_token, clean_data_api
 
 @pytest.mark.parametrize("endpoints, params", [("devicetoken", "device_token")])
 def test_positive_clean_api_single_object(
-    data, headers, access_token, clean_data_api_single_object, endpoints, params
+        data, headers, access_token, clean_data_api_single_object, endpoints, params
 ):
     # user_headers, _ = access_token(user=f"{data.username_share}")
     user_headers, _ = (headers, data.user)
@@ -77,11 +77,11 @@ def test_positive_clean_admin_users(data, clean_data_users):
 @pytest.mark.parametrize(
     "endpoints",
     (
-        "groups",
-        # "filters",
-        # "os_versions",
-        # "platform_setting_defaults",
-        # "releases",
+            "groups",
+            # "filters",
+            # "os_versions",
+            # "platform_setting_defaults",
+            # "releases",
     ),
 )
 def test_positive_clean_admin_api(clean_data_api_admin, endpoints):

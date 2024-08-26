@@ -5,10 +5,6 @@ import pytest
 
 from src.utils import response_util, test_util
 
-"""
-Author: Quang Bui
-"""
-
 pytestmark = [
     allure.parent_suite("[Flo Mobile] Device Token"),
     allure.suite("GET /devicetoken"),

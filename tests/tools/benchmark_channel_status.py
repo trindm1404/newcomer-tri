@@ -44,6 +44,7 @@ def create_conference(logger):
             step=PREREQUISITE
         )
         return conference
+
     return _handler
 
 

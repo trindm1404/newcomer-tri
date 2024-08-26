@@ -40,16 +40,16 @@ def token_req_params(data, public_key, fake_user):
 @pytest.fixture(scope="package")
 def post_token(data, path_url):
     def _handler(
-        payload,
-        headers="",
-        /,
-        *,
-        device_uid="",
-        app_id="",
-        step=PREREQUISITE,
-        check_code=200,
-        schema="",
-        live_in_3s=False,
+            payload,
+            headers="",
+            /,
+            *,
+            device_uid="",
+            app_id="",
+            step=PREREQUISITE,
+            check_code=200,
+            schema="",
+            live_in_3s=False,
     ):
         headers = headers or dict(
             device_uid=device_uid or data["device_uid"],
@@ -510,7 +510,7 @@ def get_conference_data(api_name, headers_user, data, channel_id, channel_uid, l
 
                 resp_linked.extend(resp_json_data)
                 linked_query_params["modified_gte"] = (
-                    resp_json_data[-1]["updated_date"] + 0.0001
+                        resp_json_data[-1]["updated_date"] + 0.0001
                 )
 
             actual_list = [item["object_uid"] for item in resp_linked]
@@ -596,10 +596,10 @@ def create_invalid_kanban_cards(logger):
 
 @pytest.fixture
 def create_invalid_linked_objects(
-    logger, get_omni_calendar_uri, create_objects, create_objects_linked_collection
+        logger, get_omni_calendar_uri, create_objects, create_objects_linked_collection
 ):
     def _handler(
-        user_test, object_type, objects_data, linked_obj, amount, real_objects, **kwargs
+            user_test, object_type, objects_data, linked_obj, amount, real_objects, **kwargs
     ):
         logger.info("- [Create] Linked objects")
         other_object_type = random.choice(list_object)
@@ -675,11 +675,11 @@ def create_invalid_linked_objects(
 
 @pytest.fixture
 def create_invalid_sort_todos(
-    logger,
-    generate_order_number,
-    put_sort_todos,
-    check_status_object_orders,
-    get_order_todos,
+        logger,
+        generate_order_number,
+        put_sort_todos,
+        check_status_object_orders,
+        get_order_todos,
 ):
     def _handler(user_headers, objects_data, sort_todos, amount, modified_gte):
         logger.info("- [Create] Sort todos")
@@ -781,7 +781,7 @@ def generate_order_number():
 @pytest.fixture(scope="session")
 def get_order_todos(data, headers):
     def _handler(
-        params, /, *, user_headers=None, step=PREREQUISITE, check_code=200, schema=""
+            params, /, *, user_headers=None, step=PREREQUISITE, check_code=200, schema=""
     ):
         return XRequests.get(
             url=data.url.todos_order,
@@ -798,7 +798,7 @@ def get_order_todos(data, headers):
 @pytest.fixture(scope="session")
 def put_sort_todos(data, headers):
     def _handler(
-        payload, /, *, user_headers=None, step=PREREQUISITE, check_code=200, schema=""
+            payload, /, *, user_headers=None, step=PREREQUISITE, check_code=200, schema=""
     ):
         return XRequests.put(
             url=data.url.todos_sort,
@@ -815,14 +815,14 @@ def put_sort_todos(data, headers):
 @pytest.fixture(scope="session")
 def check_status_object_orders(data, headers, logger):
     def _handler(
-        request_uid,
-        /,
-        *,
-        user_headers=None,
-        step=PREREQUISITE,
-        check_code=200,
-        schema="",
-        **kwargs,
+            request_uid,
+            /,
+            *,
+            user_headers=None,
+            step=PREREQUISITE,
+            check_code=200,
+            schema="",
+            **kwargs,
     ):
         logger.info(
             f"[Step] Checking status object orders {request_uid!r} changed to 'DONE'"
@@ -972,14 +972,14 @@ def delete_email(data):
 @pytest.fixture(scope="package")
 def verify_deleted_items(logger, data, headers):
     def _handler(
-        *,
-        api_url,
-        amount,
-        modified_gte,
-        ids=None,
-        user_headers=headers,
-        step=VERIFY,
-        **kwargs,
+            *,
+            api_url,
+            amount,
+            modified_gte,
+            ids=None,
+            user_headers=headers,
+            step=VERIFY,
+            **kwargs,
     ):
         data_items = None  # Avoid, warning of PyCharm
         deleted_items = None  # Avoid, warning of PyCharm
@@ -1072,14 +1072,14 @@ def verify_deleted_items(logger, data, headers):
 @pytest.fixture(scope="package")
 def verify_remain_items(logger, data, headers):
     def _handler(
-        *,
-        api_url,
-        amount,
-        modified_gte,
-        ids=None,
-        user_headers=headers,
-        step=VERIFY,
-        **kwargs,
+            *,
+            api_url,
+            amount,
+            modified_gte,
+            ids=None,
+            user_headers=headers,
+            step=VERIFY,
+            **kwargs,
     ):
         data_items = None  # Avoid, warning of PyCharm
         deleted_items = None  # Avoid, warning of PyCharm
@@ -1193,13 +1193,13 @@ def share_collections_to_member(logger, users_data, users_share, create_share_ca
     member_headers, member_email = users_data["member_user_1"]
 
     def _handler(
-        *,
-        share=True,
-        access=2,
-        shared_status=1,
-        item_amount=1,
-        collection_name_prefix="Invalid data",
-        real_objects=False,
+            *,
+            share=True,
+            access=2,
+            shared_status=1,
+            item_amount=1,
+            collection_name_prefix="Invalid data",
+            real_objects=False,
     ):
         logger.info("- Create new Collection")
         payload_post = dict(
@@ -1266,7 +1266,7 @@ def share_collections_to_member(logger, users_data, users_share, create_share_ca
 
 @pytest.fixture(scope="package")
 def create_share_calendar(
-    logger, data_dav, create_new_calendar, share_calendar, get_shared_calendar
+        logger, data_dav, create_new_calendar, share_calendar, get_shared_calendar
 ):
     def _handler(username, shared_email, calendar_uri):
         calendar = create_new_calendar(username, calendar_uri)
