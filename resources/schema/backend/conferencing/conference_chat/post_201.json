@@ -1,0 +1,56 @@
+{
+    "type": "object",
+    "required": [
+        "data"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "data": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "created_date",
+                    "updated_date",
+                    "parent_id",
+                    "conference_member_id",
+                    "email",
+                    "message_uid",
+                    "message_text",
+                    "message_type",
+                    "id"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                    "created_date": {
+                        "type": "number"
+                    },
+                    "updated_date": {
+                        "type": "number"
+                    },
+                    "parent_id": {
+                        "type": "integer"
+                    },
+                    "conference_member_id": {
+                        "type": "integer"
+                    },
+                    "email": {
+                        "type": "string"
+                    },
+                    "message_uid": {
+                        "type": "string"
+                    },
+                    "message_text": {
+                        "type": "string"
+                    },
+                    "message_type": {
+                        "type": "integer"
+                    },
+                    "id": {
+                        "type": "integer"
+                    }
+                }
+            }
+        }
+    }
+}

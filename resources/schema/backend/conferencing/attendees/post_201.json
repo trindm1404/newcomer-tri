@@ -1,0 +1,81 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "properties": {
+    "data": {
+      "type": "object",
+      "required": [
+        "Attendees",
+        "NonAttendees"
+      ],
+      "properties": {
+        "Attendees": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "object",
+                "required": [
+                  "ExternalUserId",
+                  "AttendeeId",
+                  "JoinToken"
+                ],
+                "properties": {
+                  "ExternalUserId": {
+                    "type": "string"
+                  },
+                  "AttendeeId": {
+                    "type": "string"
+                  },
+                  "JoinToken": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "NonAttendees": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "object",
+                "required": [
+                  "ExternalUserId",
+                  "AttendeeId",
+                  "JoinToken"
+                ],
+                "properties": {
+                  "ExternalUserId": {
+                    "type": "string"
+                  },
+                  "AttendeeId": {
+                    "type": "string"
+                  },
+                  "JoinToken": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "Errors": {
+          "type": "array",
+          "items": {}
+        }
+      },
+      "additionalProperties": false
+    },
+    "Errors": {
+      "type": "array",
+      "items": {}
+    }
+  },
+  "additionalProperties": false
+}

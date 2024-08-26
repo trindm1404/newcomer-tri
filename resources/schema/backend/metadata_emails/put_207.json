@@ -1,0 +1,198 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "created_date",
+          "updated_date"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "account_id": {
+            "type": "integer"
+          },
+          "object_uid_buf": {
+            "type": "object",
+            "required": [
+              "type",
+              "data"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "data": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "object_type": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "from": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "email"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "email": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "to": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "email"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "email": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "cc": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "email"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "email": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "bcc": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "email"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "email": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "received_date": {
+            "type": "number"
+          },
+          "snippet": {
+            "type": "string"
+          },
+          "created_date": {
+            "type": "number"
+          },
+          "updated_date": {
+            "type": "number"
+          },
+          "object_uid": {
+            "type": [
+              "object",
+              "string"
+            ],
+            "required": [],
+            "additionalProperties": false,
+            "properties": {
+              "uid": {
+                "type": "integer"
+              },
+              "path": {
+                "type": "string"
+              },
+              "id": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "error": {
+      "type": "object",
+      "required": [
+        "errors"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "errors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "attributes"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "attributes": {
+                "type": "object",
+                "required": [
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "account_id": {},
+                  "object_type": {},
+                  "subject": {},
+                  "from": {},
+                  "message_id": {},
+                  "to": {},
+                  "cc": {},
+                  "bcc": {},
+                  "received_date": {},
+                  "sent_date": {},
+                  "snippet": {},
+                  "created_date": {},
+                  "updated_date": {},
+                  "id": {},
+                  "object_uid": {},
+                  "ref": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

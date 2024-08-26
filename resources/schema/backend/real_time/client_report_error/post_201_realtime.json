@@ -1,0 +1,27 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "properties": {
+    "data": {
+      "type": "object",
+      "required": [
+        "error_code",
+        "error_message",
+        "retries"
+      ],
+      "properties": {
+        "error_code": {
+          "type": "integer"
+        },
+        "error_message": {
+          "type": "string"
+        },
+        "retries": {
+          "type": "integer"
+        }
+      }
+    }
+  }
+}

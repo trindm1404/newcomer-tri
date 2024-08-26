@@ -1,0 +1,355 @@
+{
+  "release_id": {
+    "type": "object",
+    "required": [
+      "code",
+      "data"
+    ],
+    "additionalProperties": true,
+    "properties": {
+      "code": {
+        "type": "number"
+      },
+      "data": {
+        "type": "object",
+        "additionalItems": true,
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "version",
+            "checksum",
+            "release_note",
+            "description",
+            "file_name",
+            "file_uid",
+            "app_id",
+            "build_number",
+            "os_support",
+            "length",
+            "file_dsym",
+            "file_dsym_uid",
+            "release_type",
+            "title",
+            "message",
+            "expire_date",
+            "is_expired",
+            "message_expire",
+            "release_time",
+            "release_status",
+            "upload_status",
+            "created_date",
+            "updated_date",
+            "owner",
+            "url_update_file",
+            "url_dsym_file",
+            "url_download"
+          ],
+          "additionalProperties": true,
+          "properties": {
+            "id": {
+              "type": "number"
+            },
+            "version": {
+              "type": "string"
+            },
+            "checksum": {
+              "type": "string"
+            },
+            "release_note": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "description": {
+              "type": "string"
+            },
+            "file_name": {
+              "type": "string"
+            },
+            "file_uid": {
+              "type": ["null", "string"]
+            },
+            "app_id": {
+              "type": "string"
+            },
+            "build_number": {
+              "type": "number"
+            },
+            "os_support": {
+              "type": "string"
+            },
+            "length": {
+              "type": "number"
+            },
+            "file_dsym": {
+              "type": "string"
+            },
+            "file_dsym_uid": {
+              "type": ["null", "string"]
+            },
+            "release_type": {
+              "type": "number"
+            },
+            "title": {
+              "type": "string"
+            },
+            "message": {
+              "type": "string"
+            },
+            "expire_date": {
+              "type": "number"
+            },
+            "is_expired": {
+              "type": "number"
+            },
+            "message_expire": {
+              "type": "string"
+            },
+            "release_time": {
+              "type": ["number", "null"]
+            },
+            "release_status": {
+              "type": "number"
+            },
+            "upload_status": {
+              "type": "number"
+            },
+            "created_date": {
+              "type": "number"
+            },
+            "updated_date": {
+              "type": "number"
+            },
+            "owner": {
+              "type": "string"
+            },
+            "url_update_file": {
+              "type": "string"
+            },
+            "url_dsym_file": {
+              "type": "string"
+            },
+            "url_download": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "release_all": {
+    "type": "object",
+    "required": [
+      "code",
+      "data"
+    ],
+    "additionalProperties": true,
+    "properties": {
+      "code": {
+        "type": "number"
+      },
+      "data": {
+        "type": "array",
+        "additionalItems": true,
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "version",
+            "checksum",
+            "release_note",
+            "description",
+            "file_name",
+            "file_uid",
+            "app_id",
+            "build_number",
+            "os_support",
+            "length",
+            "file_dsym",
+            "file_dsym_uid",
+            "release_type",
+            "title",
+            "message",
+            "expire_date",
+            "is_expired",
+            "message_expire",
+            "release_time",
+            "release_status",
+            "upload_status",
+            "created_date",
+            "updated_date",
+            "owner",
+            "url_update_file",
+            "url_dsym_file",
+            "url_download"
+          ],
+          "additionalProperties": true,
+          "properties": {
+            "id": {
+              "type": "number"
+            },
+            "version": {
+              "type": "string"
+            },
+            "checksum": {
+              "type": "string"
+            },
+            "release_note": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "description": {
+              "type": "string"
+            },
+            "file_name": {
+              "type": "string"
+            },
+            "file_uid": {
+              "type": ["null", "string"]
+            },
+            "app_id": {
+              "type": "string"
+            },
+            "build_number": {
+              "type": "number"
+            },
+            "os_support": {
+              "type": "string"
+            },
+            "length": {
+              "type": "number"
+            },
+            "file_dsym": {
+              "type": "string"
+            },
+            "file_dsym_uid": {
+              "type": ["null", "string"]
+            },
+            "release_type": {
+              "type": "number"
+            },
+            "title": {
+              "type": "string"
+            },
+            "message": {
+              "type": "string"
+            },
+            "expire_date": {
+              "type": "number"
+            },
+            "is_expired": {
+              "type": "number"
+            },
+            "message_expire": {
+              "type": "string"
+            },
+            "release_time": {
+              "type": ["number", "null"]
+            },
+            "release_status": {
+              "type": "number"
+            },
+            "upload_status": {
+              "type": "number"
+            },
+            "created_date": {
+              "type": "number"
+            },
+            "updated_date": {
+              "type": "number"
+            },
+            "owner": {
+              "type": "string"
+            },
+            "url_update_file": {
+              "type": "string"
+            },
+            "url_dsym_file": {
+              "type": "string"
+            },
+            "url_download": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "platform_release": {
+    "type": "object",
+    "required": [
+      "data"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "type": "object",
+        "required": [],
+        "additionalProperties": false,
+        "properties": {
+          "app_id": {
+            "type": "string"
+          },
+          "build_number": {
+            "type": "integer"
+          },
+          "checksum": {
+            "type": "string"
+          },
+          "created_date": {
+            "type": "number"
+          },
+          "force_update": {
+            "type": "integer"
+          },
+          "is_expired": {
+            "type": "integer"
+          },
+          "length": {
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          },
+          "message_expire": {
+            "type": "string"
+          },
+          "old_build_expire": {
+            "type": "number"
+          },
+          "os_support": {
+            "type": "string"
+          },
+          "release_note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "release_time": {
+            "type": ["number", "null"]
+          },
+          "title": {
+            "type": "string"
+          },
+          "updated_date": {
+            "type": "number"
+          },
+          "url_download": {
+            "type": "string"
+          },
+          "url_download_expire": {
+            "type": "number"
+          },
+          "version": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

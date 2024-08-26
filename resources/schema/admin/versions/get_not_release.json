@@ -1,0 +1,25 @@
+{
+  "type": "object",
+  "required": [
+    "code",
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "code": {
+      "type": "string"
+    },
+    "data": {
+      "type": "object",
+      "required": [
+        "message"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "message": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

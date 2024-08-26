@@ -1,0 +1,53 @@
+---
+url:
+  oauth2: https://oauth2-api.k8s.flodev.net
+  oauth2_token3s: https://oauth2-api-4qc-limit.k8s.flodev.net
+  # oauth2: http://172.16.48.69:3333  # Ân BE's local machine
+  v4_raw: https://v41-api.k8s.flodev.net
+  v4: https://v41-api.k8s.flodev.net
+  # v4: http://172.16.48.69:4001  # Ân BE's local machine
+  # v4: http://172.16.48.153:4001  # Hải BE's local machine
+  # v4: http://172.16.48.106:3000  # Thanh BE's local machine
+  sabredav: https://dav.k8s.flodev.net
+  chime: https://chime.k8s.flodev.net
+  admin: https://admin-api.k8s.flodev.net/intl-api
+  admin_gateway: https://admin-api.k8s.flodev.net/api
+  analytics: https://floanalytics.flostage.com
+  cdn: https://static-cdn.flodev.net
+
+# Credential
+# ----------
+user: auto763e90_test_240603@flodev.net
+user_po: auto763e90_admin_po01@flodev.net
+user_dev: auto763e90_admin_dev01@flodev.net
+user_po_2fa: auto763e90_admin_po02@flodev.net
+password: QWFAMTIzNDU=
+#user: quangadmin_dev_po_02@flodev.net
+#password: MTk4NkBRdWFuZw==
+#user: anph_lead@flodev.net
+#user_po: anph_po@flodev.net
+#user_dev: anph_po@flodev.net
+#password: YW5waEBmbG8=
+#user_po_32: anph_po_32@flodev.net
+#password: anph@flo
+
+# Benchmark
+# ---------
+avg_res_time: 0.5
+max_res_time: 1
+
+# Mail server
+# -----------
+smtp_host: mail.flodev.net
+smtp_port: 465
+imap_host: imap.flodev.net
+imap_port: 993
+
+# Email reporting
+# ---------------
+outgoing_server_smtp: mail.flomail.net
+outgoing_server_port: 465
+subject: Report API 4.1 Dev - %s
+sender_email: automation.team@flomail.net
+sender_password: QWFAMTIzNDU=
+to_emails: qaautomation@flomail.net

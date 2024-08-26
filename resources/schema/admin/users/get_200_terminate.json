@@ -1,0 +1,64 @@
+{
+  "type": "object",
+  "required": [
+    "code",
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "code": {
+      "type": "integer"
+    },
+    "data": {
+      "type": "object",
+      "required": [
+        "count",
+        "rows"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "username",
+              "is_disabled",
+              "progress",
+              "cleaning_date",
+              "created_date"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "username": {
+                "type": "string"
+              },
+              "is_disabled": {
+                "type": "integer"
+              },
+              "progress": {
+                "type": "integer"
+              },
+              "cleaning_date": {
+                "type": [
+                  "number",
+                  "integer"
+                ]
+              },
+              "created_date": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

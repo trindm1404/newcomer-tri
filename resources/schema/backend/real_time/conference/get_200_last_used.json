@@ -1,0 +1,205 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": {
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "channel_id",
+          "unread_chat",
+          "last_seen_chat",
+          "last_chat",
+          "missed_calls",
+          "last_seen_call"
+        ],
+        "properties": {
+          "channel_id": {
+            "type": "integer"
+          },
+          "unread_chat": {
+            "type": "integer"
+          },
+          "last_seen_chat": {
+            "type": "object",
+            "properties": {
+              "message_uid": {
+                "type": "string"
+              }
+            },
+            "message_text": {
+              "type": "string"
+            },
+            "metadata": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "attachments": {
+                  "type": "array"
+                },
+                "mentions": {
+                  "type": "array"
+                }
+              }
+            },
+            "parent_uid": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "reply_number": {
+              "type": "number"
+            },
+            "content_marked": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "message_marked": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "message_uid": {
+                  "type": "string"
+                },
+                "channel_id": {
+                  "type": "number"
+                },
+                "email": {
+                  "type": "string"
+                },
+                "content": {
+                  "type": "string"
+                },
+                "metadata": {
+                  "type": "object"
+                },
+                "sent_time": {
+                  "type": "number"
+                },
+                "created_date": {
+                  "type": "number"
+                },
+                "updated_date": {
+                  "type": "number"
+                }
+              }
+            },
+            "email": {
+              "type": "string",
+              "format": "email"
+            },
+            "created_date": {
+              "type": "number"
+            },
+            "updated_date": {
+              "type": "number"
+            },
+            "deleted_date": {
+              "type": "number"
+            }
+          },
+          "last_chat": {
+            "type": "object",
+            "properties": {
+              "message_uid": {
+                "type": "string"
+              }
+            },
+            "message_text": {
+              "type": "string"
+            },
+            "metadata": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "attachments": {
+                  "type": "array"
+                },
+                "mentions": {
+                  "type": "array"
+                }
+              }
+            },
+            "parent_uid": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "reply_number": {
+              "type": "number"
+            },
+            "content_marked": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "message_marked": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "message_uid": {
+                  "type": "string"
+                },
+                "channel_id": {
+                  "type": "number"
+                },
+                "email": {
+                  "type": "string"
+                },
+                "content": {
+                  "type": "string"
+                },
+                "metadata": {
+                  "type": "object"
+                },
+                "sent_time": {
+                  "type": "number"
+                },
+                "created_date": {
+                  "type": "number"
+                },
+                "updated_date": {
+                  "type": "number"
+                }
+              }
+            },
+            "email": {
+              "type": "string",
+              "format": "email"
+            },
+            "created_date": {
+              "type": "number"
+            },
+            "updated_date": {
+              "type": "number"
+            },
+            "deleted_date": {
+              "type": "number"
+            }
+          },
+          "missed_calls": {
+            "type": "integer"
+          },
+          "last_seen_call": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  }
+}

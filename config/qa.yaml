@@ -1,0 +1,41 @@
+---
+url:
+  oauth2: https://oauth2-api.k8s.flouat.net
+  oauth2_token3s: https://oauth2-api-4qc-limit2.k8s.flouat.net
+  v4_raw: https://v41-api.k8s.flouat.net
+  v4: https://v41-api.k8s.flouat.net
+  sabredav: https://dav.k8s.flouat.net
+  chime: https://chime.k8s.flouat.net
+  admin: https://admin-api.k8s.flouat.net/intl-api
+  admin_gateway: https://admin.k8s.flouat.net/api
+  analytics: https://floanalytics.flostage.com
+  cdn: https://static-cdn.flouat.net
+
+# Credential
+# ----------
+user: auto763e90_test_240604@flouat.net
+user_po: auto763e90_admin_po01@flouat.net
+user_dev: auto763e90_admin_dev01@flouat.net
+user_po_2fa: auto763e90_admin_po02@flouat.net
+password: QWFAMTIzNDU=
+
+# Benchmark
+# ---------
+avg_res_time: 0.3
+max_res_time: 0.5
+
+# Mail server
+# -----------
+smtp_host: mail.flouat.net
+smtp_port: 465
+imap_host: imap.flouat.net
+imap_port: 993
+
+# Email reporting
+# ---------------
+outgoing_server_smtp: mail.flomail.net
+outgoing_server_port: 465
+subject: Report API 4.1 QA - %s
+sender_email: automation.team@flomail.net
+sender_password: QWFAMTIzNDU=
+to_emails: qaautomation@flomail.net

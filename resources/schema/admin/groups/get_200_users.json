@@ -1,0 +1,88 @@
+{
+  "type": "object",
+  "required": [
+    "code",
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "code": {
+      "type": "integer"
+    },
+    "data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "fullname",
+          "email",
+          "groups",
+          "account_3rd",
+          "account_3rd_emails",
+          "join_date",
+          "last_used_date",
+          "next_renewal",
+          "storage",
+          "sub_id",
+          "subs_current_date",
+          "disabled",
+          "deleted",
+          "subs_time",
+          "subs_type"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "groups": {
+            "type": "string"
+          },
+          "account_3rd": {
+            "type": "integer"
+          },
+          "account_3rd_emails": {
+            "type": ["string", "null"]
+          },
+          "join_date": {
+            "type": "number"
+          },
+          "last_used_date": {
+            "type": ["number", "null"]
+          },
+          "next_renewal": {
+            "type": "number"
+          },
+          "storage": {
+            "type": "integer"
+          },
+          "sub_id": {
+            "type": "string"
+          },
+          "subs_current_date": {
+            "type": "number"
+          },
+          "disabled": {
+            "type": "integer"
+          },
+          "deleted": {
+            "type": "integer"
+          },
+          "subs_time": {
+            "type": "string"
+          },
+          "subs_type": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

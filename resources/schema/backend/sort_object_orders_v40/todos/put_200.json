@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "type": "object",
+  "required": [
+    "request_uid",
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "request_uid": {
+      "type": "string"
+    },
+    "data": {
+      "type": "array",
+      "additionalItems": true,
+      "items": {
+        "type": "object",
+        "required": [
+          "order_number",
+          "order_update_time",
+          "uid",
+          "account_id",
+          "object_href"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "order_number": {
+            "type": "string"
+          },
+          "order_update_time": {
+            "type": "number"
+          },
+          "uid": {
+            "type": "string"
+          },
+          "account_id": {
+            "type": "integer"
+          },
+          "object_href": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

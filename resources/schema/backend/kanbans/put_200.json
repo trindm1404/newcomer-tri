@@ -1,0 +1,81 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "type": "array",
+      "additionalItems": false,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "collection_id",
+          "name",
+          "created_date",
+          "updated_date",
+          "color",
+          "order_number",
+          "archive_status",
+          "order_update_time",
+          "show_done_todo",
+          "add_new_obj_type",
+          "sort_by_type",
+          "archived_time",
+          "kanban_type",
+          "is_trashed"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "collection_id": {
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "created_date": {
+            "type": "number"
+          },
+          "updated_date": {
+            "type": "number"
+          },
+          "color": {
+            "type": "string"
+          },
+          "order_number": {
+            "type": "number"
+          },
+          "archive_status": {
+            "type": "number"
+          },
+          "order_update_time": {
+            "type": "number"
+          },
+          "show_done_todo": {
+            "type": "number"
+          },
+          "add_new_obj_type": {
+            "type": "number"
+          },
+          "sort_by_type": {
+            "type": "number"
+          },
+          "archived_time": {
+            "type": "number"
+          },
+          "kanban_type": {
+            "type": "number"
+          },
+          "is_trashed": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  }
+}

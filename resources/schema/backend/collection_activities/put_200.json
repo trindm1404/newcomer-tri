@@ -1,0 +1,40 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "collection_activity_id",
+          "collection_id",
+          "object_uid",
+          "object_href",
+          "updated_date"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "collection_activity_id": {
+            "type": "integer"
+          },
+          "collection_id": {
+            "type": "integer"
+          },
+          "object_uid": {
+            "type": "string"
+          },
+          "object_href": {
+            "type": "string"
+          },
+          "updated_date": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "type": "object",
+      "required": [
+        "Meeting",
+        "Attendees",
+        "NonAttendees"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "Meeting": {
+          "type": "object",
+          "required": [
+            "MeetingId",
+            "ExternalMeetingId",
+            "MediaPlacement",
+            "MediaRegion"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "MeetingId": {
+              "type": "string"
+            },
+            "ExternalMeetingId": {
+              "type": "string"
+            },
+            "MediaPlacement": {
+              "type": "object",
+              "required": [
+                "AudioHostUrl",
+                "AudioFallbackUrl",
+                "ScreenDataUrl",
+                "ScreenSharingUrl",
+                "ScreenViewingUrl",
+                "SignalingUrl",
+                "TurnControlUrl",
+                "EventIngestionUrl"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "AudioHostUrl": {
+                  "type": "string"
+                },
+                "AudioFallbackUrl": {
+                  "type": "string"
+                },
+                "ScreenDataUrl": {
+                  "type": "string"
+                },
+                "ScreenSharingUrl": {
+                  "type": "string"
+                },
+                "ScreenViewingUrl": {
+                  "type": "string"
+                },
+                "SignalingUrl": {
+                  "type": "string"
+                },
+                "TurnControlUrl": {
+                  "type": "string"
+                },
+                "EventIngestionUrl": {
+                  "type": "string"
+                }
+              }
+            },
+            "MediaRegion": {
+              "type": "string"
+            }
+          }
+        },
+        "Attendees": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "ExternalUserId",
+              "AttendeeId",
+              "JoinToken"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "ExternalUserId": {
+                "type": "string"
+              },
+              "AttendeeId": {
+                "type": "string"
+              },
+              "JoinToken": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "NonAttendees": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "ExternalUserId",
+              "AttendeeId",
+              "JoinToken"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "ExternalUserId": {
+                "type": "string"
+              },
+              "AttendeeId": {
+                "type": "string"
+              },
+              "JoinToken": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "Errors": {
+      "type": "array",
+      "items": {}
+    }
+  }
+}

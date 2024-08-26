@@ -1,0 +1,25 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [],
+        "additionalProperties": false,
+        "properties": {
+          "device_token": {
+            "type": "string"
+          },
+          "device_uid": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

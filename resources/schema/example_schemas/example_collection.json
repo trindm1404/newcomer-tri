@@ -1,0 +1,92 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "object",
+            "required": [
+              "calendar_uri",
+              "name",
+              "color",
+              "type",
+              "created_date",
+              "updated_date",
+              "parent_id",
+              "due_date",
+              "alerts",
+              "recent_time",
+              "id",
+              "flag",
+              "is_hide",
+              "kanban_mode",
+              "is_trashed",
+              "is_expand",
+              "view_mode"
+            ],
+            "properties": {
+              "calendar_uri": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "color": {
+                "type": "string"
+              },
+              "type": {
+                "type": "integer"
+              },
+              "created_date": {
+                "type": "number"
+              },
+              "updated_date": {
+                "type": "number"
+              },
+              "parent_id": {
+                "type": "integer"
+              },
+              "due_date": {
+                "type": "integer"
+              },
+              "alerts": {
+                "type": "null"
+              },
+              "recent_time": {
+                "type": "integer"
+              },
+              "id": {
+                "type": "integer"
+              },
+              "flag": {
+                "type": "integer"
+              },
+              "is_hide": {
+                "type": "integer"
+              },
+              "kanban_mode": {
+                "type": "integer"
+              },
+              "is_trashed": {
+                "type": "integer"
+              },
+              "is_expand": {
+                "type": "integer"
+              },
+              "view_mode": {
+                "type": "integer"
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,46 @@
+import pytest
+
+
+@pytest.mark.parametrize("endpoint", (
+        "call_history",
+        "clouds",
+        "collection_comments",
+        "collection_histories",
+        "collections",
+        "conference",
+        "conference_history",
+        "histories",
+        "kanban_cards",
+        "kanbans",
+        "linked_collection_object_members",
+        "linked_collection_objects",
+        "linked_objects",
+        "manual_rules",
+        "metadata_emails",
+        "recent_objects",
+        "suggested_collections",
+        "system_collections",
+        "third_party_account",
+        "todos_order",
+        "trackings",
+        "trashes",
+        "url_members",
+        "urls",
+        "collection_icons",
+        "user_profile",
+        "dynamic_key",
+        "last_modified",
+        "devicetoken",
+        "global_setting",
+        "share_members",
+        "collections_member",
+        "share_members_member",
+        "platform_setting_defaults",
+        "collections_instance_member",
+        "subscription",
+        "conference_members",
+        "collection_notifications",
+
+))
+def test_read_all(logger, data, headers, endpoint, get_all_data_api):
+    get_all_data_api(dict(), endpoint, headers)

@@ -1,0 +1,16 @@
+{
+  "type": "object",
+  "required": [
+    "pkey",
+    "updated_date"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "pkey": {
+      "type": "string"
+    },
+    "updated_date": {
+      "type": "integer"
+    }
+  }
+}

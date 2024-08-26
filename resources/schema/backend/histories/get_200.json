@@ -1,0 +1,304 @@
+{
+  "data": {
+    "type": "object",
+    "required": [
+      "data"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "created_date",
+            "updated_date",
+            "id",
+            "is_trashed",
+            "source_account_id",
+            "destination_account_id",
+            "source_object_href",
+            "destination_object_href",
+            "action_data",
+            "action",
+            "source_object_uid",
+            "destination_object_uid",
+            "source_object_type",
+            "destination_object_type",
+            "path"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "created_date": {
+              "type": "number"
+            },
+            "updated_date": {
+              "type": "number"
+            },
+            "id": {
+              "type": "integer"
+            },
+            "is_trashed": {
+              "type": "integer"
+            },
+            "source_account_id": {
+              "type": "integer"
+            },
+            "destination_account_id": {
+              "type": "integer"
+            },
+            "source_object_href": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "destination_object_href": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "action_data": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "action": {
+              "type": "integer"
+            },
+            "source_object_uid": {
+              "type": "string"
+            },
+            "destination_object_uid": {
+              "type": [
+                "string",
+                "object"
+              ],
+              "additionalProperties": true
+            },
+            "source_object_type": {
+              "type": "string"
+            },
+            "destination_object_type": {
+              "type": "string"
+            },
+            "path": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "data_del": {
+    "type": "object",
+    "required": [
+      "data",
+      "data_del"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "created_date",
+            "updated_date",
+            "id",
+            "is_trashed",
+            "source_account_id",
+            "destination_account_id",
+            "source_object_href",
+            "destination_object_href",
+            "action_data",
+            "action",
+            "source_object_uid",
+            "destination_object_uid",
+            "source_object_type",
+            "destination_object_type",
+            "path"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "created_date": {
+              "type": "number"
+            },
+            "updated_date": {
+              "type": "number"
+            },
+            "id": {
+              "type": "integer"
+            },
+            "is_trashed": {
+              "type": "integer"
+            },
+            "source_account_id": {
+              "type": "integer"
+            },
+            "destination_account_id": {
+              "type": "integer"
+            },
+            "source_object_href": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "destination_object_href": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "action_data": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "action": {
+              "type": "integer"
+            },
+            "source_object_uid": {
+              "type": "string"
+            },
+            "destination_object_uid": {
+              "type": [
+                "object",
+                "string"
+              ]
+            },
+            "source_object_type": {
+              "type": "string"
+            },
+            "destination_object_type": {
+              "type": "string"
+            },
+            "path": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "data_del": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "item_id",
+            "item_uid",
+            "is_recovery",
+            "created_date",
+            "updated_date"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "integer"
+            },
+            "item_id": {
+              "type": "integer"
+            },
+            "item_uid": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "is_recovery": {
+              "type": "integer"
+            },
+            "created_date": {
+              "type": "number"
+            },
+            "updated_date": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    }
+  },
+  "fields": {
+    "type": "object",
+    "required": [
+      "data"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "created_date": {
+              "type": "number"
+            },
+            "updated_date": {
+              "type": "number"
+            },
+            "id": {
+              "type": "integer"
+            },
+            "is_trashed": {
+              "type": "integer"
+            },
+            "source_account_id": {
+              "type": "integer"
+            },
+            "destination_account_id": {
+              "type": "integer"
+            },
+            "source_object_href": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "destination_object_href": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "action_data": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "action": {
+              "type": "integer"
+            },
+            "source_object_uid": {
+              "type": "string"
+            },
+            "destination_object_uid": {
+              "type": [
+                "string",
+                "object"
+              ],
+              "additionalProperties": true
+            },
+            "source_object_type": {
+              "type": "string"
+            },
+            "destination_object_type": {
+              "type": "string"
+            },
+            "path": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

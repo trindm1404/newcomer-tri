@@ -1,0 +1,63 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "type": "object",
+      "required": [
+        "created_date",
+        "updated_date",
+        "device_token",
+        "device_type",
+        "time_sent_silent",
+        "time_received_silent",
+        "status_app_run",
+        "env_silent",
+        "device_env",
+        "cert_env"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "created_date": {
+          "type": "number"
+        },
+        "updated_date": {
+          "type": "number"
+        },
+        "device_token": {
+          "type": "string"
+        },
+        "device_type": {
+          "type": "integer"
+        },
+        "time_sent_silent": {
+          "type": "number"
+        },
+        "time_received_silent": {
+          "type": "number"
+        },
+        "status_app_run": {
+          "type": "integer"
+        },
+        "env_silent": {
+          "type": "integer"
+        },
+        "device_env": {
+          "type": "integer"
+        },
+        "cert_env": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "ref": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

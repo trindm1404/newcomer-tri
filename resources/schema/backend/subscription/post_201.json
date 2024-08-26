@@ -1,0 +1,49 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "type": "object",
+      "required": [
+        "created_date",
+        "updated_date",
+        "sub_id",
+        "transaction_id",
+        "receipt_data",
+        "purchase_type",
+        "purchase_status",
+        "id"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "created_date": {
+          "type": "number"
+        },
+        "updated_date": {
+          "type": "number"
+        },
+        "sub_id": {
+          "type": "string"
+        },
+        "transaction_id": {
+          "type": "string"
+        },
+        "receipt_data": {
+          "type": "string"
+        },
+        "purchase_type": {
+          "type": "integer"
+        },
+        "purchase_status": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "integer"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "data": {
+    "type": "object",
+    "required": [
+      "data"
+    ],
+    "properties": {
+      "data": {
+        "type": "object",
+        "required": [],
+        "additionalProperties": true
+      }
+    },
+    "additionalProperties": false
+  }
+}

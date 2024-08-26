@@ -1,0 +1,47 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "properties": {
+    "data": {
+      "type": "object",
+      "required": [
+        "Attendees"
+      ],
+      "properties": {
+        "Attendees": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "ExternalUserId",
+              "AttendeeId",
+              "JoinToken"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "ExternalUserId": {
+                "type": "string"
+              },
+              "AttendeeId": {
+                "type": "string"
+              },
+              "JoinToken": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "NextToken": {
+          "type": [
+            "null",
+            "string"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

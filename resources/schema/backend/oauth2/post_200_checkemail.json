@@ -1,0 +1,21 @@
+{
+    "type": "object",
+    "required": [
+        "data"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "data": {
+            "type": "object",
+            "required": [
+                "is_exist"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "is_exist": {
+                    "type": "boolean"
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,95 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "collection_id",
+          "object_type",
+          "object_uid",
+          "object_href",
+          "updated_date",
+          "created_date",
+          "id",
+          "collection_activity_id",
+          "email",
+          "action",
+          "action_time",
+          "content",
+          "assignees"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "collection_id": {
+            "type": "integer"
+          },
+          "object_type": {
+            "type": "string"
+          },
+          "object_uid": {
+            "type": "string"
+          },
+          "object_href": {
+            "type": "string"
+          },
+          "updated_date": {
+            "type": "number"
+          },
+          "created_date": {
+            "type": "number"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "collection_activity_id": {
+            "type": "integer"
+          },
+          "email": {
+            "type": "string"
+          },
+          "action": {
+            "type": "integer"
+          },
+          "action_time": {
+            "type": "number"
+          },
+          "content": {
+            "type": "string"
+          },
+          "ref": {
+            "type": "string"
+          },
+          "assignees": {
+            "type": "array",
+            "items": {
+              "required": [
+                "email"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "email": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "kanban_card_id": {
+            "type": "integer"
+          },
+          "kanban_id": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  }
+}

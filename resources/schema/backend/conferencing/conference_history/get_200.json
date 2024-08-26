@@ -1,0 +1,304 @@
+{
+  "data": {
+    "type": "object",
+    "required": [
+      "data"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "created_date",
+            "updated_date",
+            "id",
+            "invitee",
+            "type",
+            "status",
+            "is_reply",
+            "organizer",
+            "meeting_id",
+            "external_meeting_id",
+            "start_time",
+            "end_time",
+            "action_time",
+            "attendees",
+            "channel_id",
+            "phone_number"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "created_date": {
+              "type": "number"
+            },
+            "updated_date": {
+              "type": "number"
+            },
+            "id": {
+              "type": "integer"
+            },
+            "invitee": {
+              "type": "string"
+            },
+            "type": {
+              "type": "integer"
+            },
+            "status": {
+              "type": "integer"
+            },
+            "is_reply": {
+              "type": "integer"
+            },
+            "organizer": {
+              "type": "string"
+            },
+            "meeting_id": {
+              "type": "string"
+            },
+            "external_meeting_id": {
+              "type": "string"
+            },
+            "start_time": {
+              "type": "number"
+            },
+            "end_time": {
+              "type": "number"
+            },
+            "action_time": {
+              "type": "number"
+            },
+            "attendees": {
+              "type": "array"
+            },
+            "channel_id": {
+              "type": "integer"
+            },
+            "duration": {
+              "type": "number"
+            },
+            "phone_number": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "fields": {
+    "type": "object",
+    "required": [
+      "data"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [],
+          "additionalProperties": false,
+          "properties": {
+            "created_date": {
+              "type": "number"
+            },
+            "updated_date": {
+              "type": "number"
+            },
+            "id": {
+              "type": "integer"
+            },
+            "channel_id": {
+              "type": "integer"
+            },
+            "invitee": {
+              "type": "string"
+            },
+            "type": {
+              "type": "integer"
+            },
+            "status": {
+              "type": "integer"
+            },
+            "is_reply": {
+              "type": "integer"
+            },
+            "organizer": {
+              "type": "string"
+            },
+            "meeting_id": {
+              "type": "string"
+            },
+            "external_meeting_id": {
+              "type": "string"
+            },
+            "start_time": {
+              "type": "number"
+            },
+            "end_time": {
+              "type": "number"
+            },
+            "action_time": {
+              "type": "number"
+            },
+            "attendees": {
+              "type": "array"
+            },
+            "phone_number": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "data_del": {
+        "type": "array",
+        "additionalItems": false,
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "item_id",
+            "item_uid",
+            "is_recovery",
+            "created_date",
+            "updated_date"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "number"
+            },
+            "item_id": {
+              "type": "number"
+            },
+            "item_uid": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "is_recovery": {
+              "type": "number"
+            },
+            "created_date": {
+              "type": "number"
+            },
+            "updated_date": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    }
+  },
+  "has_del": {
+    "type": "object",
+    "required": [
+      "data",
+      "data_del"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [],
+          "additionalProperties": false,
+          "properties": {
+            "created_date": {
+              "type": "number"
+            },
+            "updated_date": {
+              "type": "number"
+            },
+            "id": {
+              "type": "integer"
+            },
+            "invitee": {
+              "type": "string"
+            },
+            "type": {
+              "type": "integer"
+            },
+            "status": {
+              "type": "integer"
+            },
+            "is_reply": {
+              "type": "integer"
+            },
+            "organizer": {
+              "type": "string"
+            },
+            "meeting_id": {
+              "type": "string"
+            },
+            "external_meeting_id": {
+              "type": "string"
+            },
+            "start_time": {
+              "type": "number"
+            },
+            "end_time": {
+              "type": "number"
+            },
+            "action_time": {
+              "type": "number"
+            },
+            "attendees": {
+              "type": "array"
+            },
+            "channel_id": {
+              "type": "integer"
+            },
+            "duration": {
+              "type": "number"
+            },
+            "phone_number": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "data_del": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "item_id",
+            "item_uid",
+            "is_recovery",
+            "created_date",
+            "updated_date"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "integer"
+            },
+            "item_id": {
+              "type": "integer"
+            },
+            "item_uid": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "is_recovery": {
+              "type": "integer"
+            },
+            "created_date": {
+              "type": "number"
+            },
+            "updated_date": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    }
+  }
+}

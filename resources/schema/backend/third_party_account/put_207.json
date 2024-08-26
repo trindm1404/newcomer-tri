@@ -1,0 +1,189 @@
+{
+    "type": "object",
+    "required": [
+        "data",
+        "error"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "data": {
+            "type": "array",
+            "additionalItems": false,
+            "items": {
+                "type": "object",
+                "required": [
+                    "id",
+                    "server_income",
+                    "user_income",
+                    "port_income",
+                    "use_ssl_income",
+                    "type_income",
+                    "server_smtp",
+                    "user_smtp",
+                    "pass_smtp",
+                    "port_smtp",
+                    "use_ssl_smtp",
+                    "auth_type_smtp",
+                    "server_caldav",
+                    "server_path_caldav",
+                    "port_caldav",
+                    "use_ssl_caldav",
+                    "auth_type",
+                    "account_type",
+                    "account_sync",
+                    "full_name",
+                    "description",
+                    "icloud_user_id",
+                    "user_caldav",
+                    "email_address",
+                    "signature",
+                    "created_date",
+                    "updated_date"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                    "id": {
+                        "type": "number"
+                    },
+                    "server_income": {
+                        "type": "string"
+                    },
+                    "user_income": {
+                        "type": "string"
+                    },
+                    "port_income": {
+                        "type": "string"
+                    },
+                    "use_ssl_income": {
+                        "type": "number"
+                    },
+                    "type_income": {
+                        "type": "number"
+                    },
+                    "server_smtp": {
+                        "type": "string"
+                    },
+                    "user_smtp": {
+                        "type": "string"
+                    },
+                    "pass_smtp": {
+                        "type": "string"
+                    },
+                    "port_smtp": {
+                        "type": "string"
+                    },
+                    "use_ssl_smtp": {
+                        "type": "number"
+                    },
+                    "auth_type_smtp": {
+                        "type": "number"
+                    },
+                    "server_caldav": {
+                        "type": "string"
+                    },
+                    "server_path_caldav": {
+                        "type": "string"
+                    },
+                    "port_caldav": {
+                        "type": "string"
+                    },
+                    "use_ssl_caldav": {
+                        "type": "number"
+                    },
+                    "auth_type": {
+                        "type": "number"
+                    },
+                    "account_type": {
+                        "type": "number"
+                    },
+                    "account_sync": {
+                        "type": ["object", "null"],
+                        "required": [
+                            "Email",
+                            "Calendar",
+                            "Contact"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                            "Email": {
+                                "type": "number"
+                            },
+                            "Calendar": {
+                                "type": "number"
+                            },
+                            "Contact": {
+                                "type": "number"
+                            }
+                        }
+                    },
+                    "full_name": {
+                        "type": "string"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "icloud_user_id": {
+                        "type": "string"
+                    },
+                    "user_caldav": {
+                        "type": "string"
+                    },
+                    "email_address": {
+                        "type": ["string", "null"]
+                    },
+                    "signature": {
+                        "type": "string"
+                    },
+                    "created_date": {
+                        "type": "number"
+                    },
+                    "updated_date": {
+                        "type": "number"
+                    }
+                }
+            }
+        },
+        "error": {
+            "type": "object",
+            "required": [
+                "errors"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "errors": {
+                    "type": "array",
+                    "additionalItems": false,
+                    "items": {
+                        "type": "object",
+                        "required": [
+                            "code",
+                            "message",
+                            "attributes"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                            "code": {
+                                "type": "string"
+                            },
+                            "message": {
+                                "type": "string"
+                            },
+                            "attributes": {
+                                "type": "object",
+                                "required": [
+                                    "id"
+                                ],
+                                "additionalProperties": false,
+                                "properties": {
+                                    "id": {
+                                        "type": "string"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

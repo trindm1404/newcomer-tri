@@ -1,0 +1,192 @@
+{
+  "data": {
+    "type": "object",
+    "required": [
+      "data"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "type": "array",
+        "additionalItems": false,
+        "items": {
+          "type": "object",
+          "required": [
+            "created_date",
+            "updated_date",
+            "id",
+            "collection_id",
+            "favorite",
+            "color",
+            "is_hide",
+            "recent_time"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "created_date": {
+              "type": "number"
+            },
+            "updated_date": {
+              "type": "number"
+            },
+            "id": {
+              "type": "integer"
+            },
+            "collection_id": {
+              "type": "integer"
+            },
+            "favorite": {
+              "type": "integer"
+            },
+            "color": {
+              "type": "string"
+            },
+            "is_hide": {
+              "type": "integer"
+            },
+            "recent_time": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    }
+  },
+  "fields": {
+    "type": "object",
+    "required": [
+      "data"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "type": "array",
+        "additionalItems": false,
+        "items": {
+          "type": "object",
+          "required": [],
+          "additionalProperties": false,
+          "properties": {
+            "created_date": {
+              "type": "number"
+            },
+            "updated_date": {
+              "type": "number"
+            },
+            "id": {
+              "type": "integer"
+            },
+            "collection_id": {
+              "type": "integer"
+            },
+            "favorite": {
+              "type": "integer"
+            },
+            "color": {
+              "type": "string"
+            },
+            "is_hide": {
+              "type": "integer"
+            },
+            "recent_time": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      "data_del": {
+        "type": "array",
+        "additionalItems": true,
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "item_id",
+            "item_uid",
+            "is_recovery",
+            "created_date",
+            "updated_date"
+          ],
+          "additionalProperties": true,
+          "properties": {
+            "id": {
+              "type": "number"
+            },
+            "item_id": {
+              "type": "number"
+            },
+            "item_uid": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "is_recovery": {
+              "type": "number"
+            },
+            "created_date": {
+              "type": "number"
+            },
+            "updated_date": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    }
+  },
+  "has_del": {
+    "type": "object",
+    "required": [
+      "data",
+      "data_del"
+    ],
+    "additionalProperties": true,
+    "properties": {
+      "data": {
+        "type": "array",
+        "additionalItems": true,
+        "items": {}
+      },
+      "data_del": {
+        "type": "array",
+        "additionalItems": true,
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "item_id",
+            "item_uid",
+            "is_recovery",
+            "created_date",
+            "updated_date"
+          ],
+          "additionalProperties": true,
+          "properties": {
+            "id": {
+              "type": "number"
+            },
+            "item_id": {
+              "type": "number"
+            },
+            "item_uid": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "is_recovery": {
+              "type": "number"
+            },
+            "created_date": {
+              "type": "number"
+            },
+            "updated_date": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    }
+  }
+}

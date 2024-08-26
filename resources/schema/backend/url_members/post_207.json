@@ -1,0 +1,108 @@
+{
+  "type": "object",
+  "required": [
+    "data",
+    "error"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "type": "array",
+      "additionalItems": false,
+      "items": {
+        "type": "object",
+        "required": [
+          "created_date",
+          "updated_date",
+          "url",
+          "uid",
+          "order_number",
+          "order_update_time",
+          "recent_date",
+          "title",
+          "is_trashed",
+          "id",
+          "owner"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "created_date": {
+            "type": "number"
+          },
+          "updated_date": {
+            "type": "number"
+          },
+          "url": {
+            "type": "string"
+          },
+          "uid": {
+            "type": "string"
+          },
+          "order_number": {
+            "type": "number"
+          },
+          "order_update_time": {
+            "type": "number"
+          },
+          "recent_date": {
+            "type": "number"
+          },
+          "title": {
+            "type": "null"
+          },
+          "is_trashed": {
+            "type": "number"
+          },
+          "id": {
+            "type": "number"
+          },
+          "owner": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "error": {
+      "type": "object",
+      "required": [
+        "errors"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "errors": {
+          "type": "array",
+          "additionalItems": false,
+          "items": {
+            "type": "object",
+            "required": [
+              "attributes",
+              "code",
+              "message"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "attributes": {
+                "type": "object",
+                "required": [
+                  "collection_id"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "collection_id": {
+                    "type": "number"
+                  }
+                }
+              },
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

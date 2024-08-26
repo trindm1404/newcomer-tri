@@ -1,0 +1,9 @@
+---
+name: benchmark
+attributes:
+  method: TEXT
+  uri: TEXT
+  response_time: REAL
+  status_code: TEXT
+  params: TEXT
+  request_payload: TEXT

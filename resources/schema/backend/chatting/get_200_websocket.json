@@ -1,0 +1,45 @@
+{
+    "type": "object",
+    "required": [
+        "data"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "data": {
+            "type": "object",
+            "required": [
+                "websocketUrl",
+                "channels"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "websocketUrl": {
+                    "type": "string"
+                },
+                "channels": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "required": [
+                            "channel_arn",
+                            "internal_channel_id",
+                            "internal_channel_type"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                            "channel_arn": {
+                                "type": "string"
+                            },
+                            "internal_channel_id": {
+                                "type": "integer"
+                            },
+                            "internal_channel_type": {
+                                "type": "integer"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

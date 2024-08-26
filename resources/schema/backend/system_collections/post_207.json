@@ -1,0 +1,156 @@
+{
+  "type": "object",
+  "required": [
+    "data",
+    "error"
+  ],
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "object",
+            "required": [
+              "created_date",
+              "updated_date",
+              "name",
+              "type",
+              "sub_filter",
+              "local_filter",
+              "enable_mini_month",
+              "enable_quick_view",
+              "show_mini_month",
+              "id"
+            ],
+            "properties": {
+              "created_date": {
+                "type": "number"
+              },
+              "updated_date": {
+                "type": "number"
+              },
+              "name": {
+                "type": "string"
+              },
+              "type": {
+                "type": "integer"
+              },
+              "sub_filter": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "required": [],
+                "additionalProperties": true
+              },
+              "local_filter": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "required": [],
+                "additionalProperties": true
+              },
+              "is_default": {
+                "type": "integer"
+              },
+              "enable_mini_month": {
+                "type": "integer"
+              },
+              "enable_quick_view": {
+                "type": "integer"
+              },
+              "show_mini_month": {
+                "type": "integer"
+              },
+              "id": {
+                "type": "integer"
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "error": {
+      "type": "object",
+      "required": [
+        "errors"
+      ],
+      "properties": {
+        "errors": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "object",
+                "required": [
+                  "code",
+                  "message",
+                  "attributes"
+                ],
+                "properties": {
+                  "code": {
+                    "type": "string"
+                  },
+                  "message": {
+                    "type": "string"
+                  },
+                  "attributes": {
+                    "type": "object",
+                    "required": [
+                    ],
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "integer"
+                      },
+                      "sub_filter": {
+                        "type": [
+                          "object",
+                          "null"
+                        ],
+                        "required": [],
+                        "additionalProperties": true
+                      },
+                      "local_filter": {
+                        "type": [
+                          "object",
+                          "null"
+                        ],
+                        "required": [],
+                        "additionalProperties": true
+                      },
+                      "is_default": {
+                        "type": "integer"
+                      },
+                      "enable_mini_month": {
+                        "type": "integer"
+                      },
+                      "enable_quick_view": {
+                        "type": "integer"
+                      },
+                      "show_mini_month": {
+                        "type": "integer"
+                      },
+                      "id": {
+                        "type": "integer"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

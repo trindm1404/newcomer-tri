@@ -1,0 +1,90 @@
+{
+    "type": "object",
+    "required": [
+        "data",
+        "error"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "data": {
+            "type": "array",
+            "additionalItems": false,
+            "items": {
+                "type": "object",
+                "required": [
+                    "created_date",
+                    "updated_date",
+                    "user_income",
+                    "port_smtp",
+                    "auth_type",
+                    "account_type",
+                    "account_sync",
+                    "id"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                    "created_date": {
+                        "type": "number"
+                    },
+                    "updated_date": {
+                        "type": "number"
+                    },
+                    "user_income": {
+                        "type": "string"
+                    },
+                    "port_smtp": {
+                        "type": "string"
+                    },
+                    "auth_type": {
+                        "type": "number"
+                    },
+                    "account_type": {
+                        "type": "number"
+                    },
+                    "account_sync": {
+                        "type": "null"
+                    },
+                    "id": {
+                        "type": "number"
+                    }
+                }
+            }
+        },
+        "error": {
+            "type": "object",
+            "required": [
+                "errors"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "errors": {
+                    "type": "array",
+                    "additionalItems": false,
+                    "items": {
+                        "type": "object",
+                        "required": [
+                            "code",
+                            "message",
+                            "attributes"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                            "code": {
+                                "type": "string"
+                            },
+                            "message": {
+                                "type": "string"
+                            },
+                            "attributes": {
+                                "type": "object",
+                                "required": [],
+                                "additionalProperties": true,
+                                "properties": {}
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

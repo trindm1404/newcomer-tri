@@ -1,0 +1,22 @@
+{
+    "type": "object",
+    "required": [
+        "data"
+    ],
+    "properties": {
+        "data": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "uid"
+                ],
+                "properties": {
+                    "uid": {
+                        "type": "string"
+                    }
+                }
+            }
+        }
+    }
+}

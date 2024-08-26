@@ -1,0 +1,112 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "properties": {
+    "data": {
+      "type": "array",
+      "additionalItems": false,
+      "items": {
+        "type": "object",
+        "required": [
+          "created_date",
+          "updated_date",
+          "name",
+          "match_type",
+          "order_number",
+          "conditions",
+          "destinations",
+          "account_id",
+          "id",
+          "is_enable",
+          "is_trashed",
+          "apply_all"
+        ],
+        "properties": {
+          "created_date": {
+            "type": "number"
+          },
+          "updated_date": {
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "match_type": {
+            "type": "integer"
+          },
+          "order_number": {
+            "type": "number"
+          },
+          "conditions": {
+            "type": "array",
+            "additionalItems": true,
+            "items": {
+              "type": "object",
+              "required": [
+                "condition",
+                "operator",
+                "value"
+              ],
+              "properties": {
+                "condition": {
+                  "type": "integer"
+                },
+                "operator": {
+                  "type": "integer"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": true
+            }
+          },
+          "destinations": {
+            "type": "array",
+            "additionalItems": true,
+            "items": {
+              "type": "object",
+              "required": [
+                "action"
+              ],
+              "properties": {
+                "action": {
+                  "type": "integer"
+                },
+                "value": {
+                  "type": "string"
+                },
+                "collection_id": {
+                  "type": "integer"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "account_id": {
+            "type": "integer"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "is_enable": {
+            "type": "integer"
+          },
+          "is_trashed": {
+            "type": "integer"
+          },
+          "apply_all": {
+            "type": "integer"
+          },
+          "ref": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

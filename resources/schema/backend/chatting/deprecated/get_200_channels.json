@@ -1,0 +1,57 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "type": "object",
+      "required": [
+        "ChannelArn",
+        "NextToken",
+        "ChannelModerators"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "ChannelArn": {
+          "type": "string"
+        },
+        "NextToken": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "ChannelModerators": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "Moderator"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "Moderator": {
+                "type": "object",
+                "required": [
+                  "Arn",
+                  "Name"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "Arn": {
+                    "type": "string"
+                  },
+                  "Name": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

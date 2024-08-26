@@ -1,0 +1,79 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "properties": {
+    "data": {
+      "type": "object",
+      "required": [
+        "Meeting"
+      ],
+      "properties": {
+        "Meeting": {
+          "type": "object",
+          "required": [
+            "MeetingId",
+            "ExternalMeetingId",
+            "MediaPlacement",
+            "MediaRegion"
+          ],
+          "properties": {
+            "MeetingId": {
+              "type": "string"
+            },
+            "ExternalMeetingId": {
+              "type": "string"
+            },
+            "MediaPlacement": {
+              "type": "object",
+              "required": [
+                "AudioHostUrl",
+                "AudioFallbackUrl",
+                "ScreenDataUrl",
+                "ScreenSharingUrl",
+                "ScreenViewingUrl",
+                "SignalingUrl",
+                "TurnControlUrl",
+                "EventIngestionUrl"
+              ],
+              "properties": {
+                "AudioHostUrl": {
+                  "type": "string"
+                },
+                "AudioFallbackUrl": {
+                  "type": "string"
+                },
+                "ScreenDataUrl": {
+                  "type": "string"
+                },
+                "ScreenSharingUrl": {
+                  "type": "string"
+                },
+                "ScreenViewingUrl": {
+                  "type": "string"
+                },
+                "SignalingUrl": {
+                  "type": "string"
+                },
+                "TurnControlUrl": {
+                  "type": "string"
+                },
+                "EventIngestionUrl": {
+                  "type": "null"
+                }
+              },
+              "additionalProperties": false
+            },
+            "MediaRegion": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

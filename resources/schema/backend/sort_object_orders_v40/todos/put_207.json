@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "type": "object",
+  "required": [
+    "request_uid",
+    "data",
+    "error"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "request_uid": {
+      "type": "string"
+    },
+    "data": {
+      "type": "array",
+      "additionalItems": true,
+      "items": {
+        "type": "object",
+        "required": [
+          "order_number",
+          "order_update_time",
+          "uid",
+          "account_id",
+          "object_href"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "order_number": {
+            "type": "string"
+          },
+          "order_update_time": {
+            "type": "number"
+          },
+          "uid": {
+            "type": "string"
+          },
+          "account_id": {
+            "type": "integer"
+          },
+          "object_href": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "error": {
+      "type": "object",
+      "required": [
+        "errors"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "errors": {
+          "type": "array",
+          "additionalItems": true,
+          "items": {
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "attributes"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "attributes": {
+                "type": "object",
+                "required": [],
+                "additionalProperties": false,
+                "properties": {
+                  "order_number": {
+                    "type": "string"
+                  },
+                  "order_update_time": {
+                    "type": "number"
+                  },
+                  "uid": {
+                    "type": "string"
+                  },
+                  "account_id": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

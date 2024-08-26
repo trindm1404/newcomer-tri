@@ -1,0 +1,182 @@
+---
+oauth2:
+  checkemail: /checkemail
+  signup: /signup
+  token: /token
+  refresh: /refresh
+  changepass: /changepass
+  revoke: /revoke
+  resetpass: /resetpass
+  start_migrate: /start-migrate
+  migrate_status: /migrate-status
+  service_status: /service-status
+v4:
+  call_history: /call-history
+  call_history_delete: /call-history/delete
+  chat_attachments: /chat/attachments
+  chat_delete: /chat/delete
+  chat_download: /chat/download
+  chat_last_seen: /chat/last-seen
+  chat_messages: /chat/messages
+  chat_upload: /chat/upload
+  client_report_error_realtime: /client-report-error/realtime
+  clouds: /clouds
+  clouds_delete: /clouds/delete
+  clouds_reset_order: /clouds/reset-order
+  clouds_sort: /clouds/sort
+  collection_activities: /collection-activities
+  collection_comments: /collection-comments
+  collection_comments_delete: /collection-comments/delete
+  collection_comments_mentions: /collection-comments/mentions
+  collection_histories: /collection-histories
+  collection_histories_delete: /collection-histories/delete
+  collection_icons: /collection-icons
+  collection_notifications: /collection-notifications
+  collection_notifications_delete: /collection-notifications/delete
+  collection_notifications_status: /collection-notifications/status
+  collections: /collections
+  collections_badges: /collections/badges
+  collections_delete: /collections/delete
+  collections_instance_member: /collections-instance-member
+  collections_instance_member_delete: /collections-instance-member/delete
+  collections_last_used: /collections/last-used
+  collections_member: /collections-member
+  collections_member_leave_share: /collections-member/leave-share
+  conference: /conference
+  conference_attendees_remove: /conference/attendees/remove
+  conference_badges: /conference/badges
+  conference_call_phone: /conference/call-phone
+  conference_chat: /conference-chat
+  conference_chat_delete: /conference-chat/delete
+  conference_chat_download: /conference-chat/download
+  conference_chat_messages: /conference-chat/messages
+  conference_chat_messages_delete: /conference-chat/messages/delete
+  conference_chat_upload: /conference-chat/upload
+  conference_check_channel: /conference/check-channel
+  conference_delete: /conference/delete
+  conference_history: /conference-history
+  conference_history_delete: /conference-history/delete
+  conference_history_reply: /conference-history/reply
+  conference_last_seen: /conference/last-seen
+  conference_last_used: /conference/last-used
+  conference_members: /conference-members
+  conference_members_remove: /conference-members/remove
+  conference_move: /conference/move-channel
+  conference_reply_invite: /conference/reply-invite
+  conference_reply_invite_realtime: /conference/reply-invite-realtime
+  conference_schedule_call: /conference/schedule-call
+  conference_send_invite: /conference/send-invite
+  conference_send_invite_realtime: /conference/send-invite-realtime
+  conference_valid_token: /conference/valid-token
+  contact_avatar: /contact-avatar
+  contact_info: /contact/info
+  credential: /credential
+  credential_delete: /credential/delete
+  credential_salt: /credential/salt
+  devicetoken: /devicetoken
+  devicetoken_delete: /devicetoken/delete
+  devicetoken_send_invite: /devicetoken/send-invite
+  dynamic_key: /dynamic-key
+  file_member: /file-member
+  file_member_delete: /file-member/delete
+  file_member_download: /file-member/download
+  file_member_upload: /file-member/upload
+  files: /files
+  files_comment_delete: /files-comment/delete
+  files_comment_download: /files-comment/download
+  files_comment_upload: /files-comment/upload
+  files_delete: /files/delete
+  files_download: /files/download
+  global_setting: /setting
+  histories: /histories
+  histories_delete: /histories/delete
+  kanban_cards: /kanban-cards
+  kanban_cards_delete: /kanban-cards/delete
+  kanban_cards_member: /kanban-cards-member
+  kanban_cards_member_delete: /kanban-cards-member/delete
+  kanban_cards_member_sort: /kanban-cards-member/sort
+  kanban_cards_reset_order: /kanban-cards/reset-order
+  kanban_cards_sort: /kanban-cards/sort
+  kanbans: /kanbans
+  kanbans_delete: /kanbans/delete
+  kanbans_member: /kanbans-member
+  kanbans_member_delete: /kanbans-member/delete
+  kanbans_member_sort: /kanbans-member/sort
+  kanbans_reset_order: /kanbans/reset-order
+  kanbans_sort: /kanbans/sort
+  last_modified: /api-last-modified
+  linked_collection_object_members: /linked-collection-object-members
+  linked_collection_object_members_delete: /linked-collection-object-members/delete
+  linked_collection_objects: /linked-collection-objects
+  linked_collection_objects_delete: /linked-collection-objects/delete
+  linked_objects: /linked-objects
+  linked_objects_delete: /linked-objects/delete
+  manual_rules: /manual-rules
+  manual_rules_delete: /manual-rules/delete
+  metadata_emails: /metadata-emails
+  metadata_emails_delete: /metadata-emails/delete
+  object_orders_check_status: /object-orders/check-status
+  object_orders_reset_order_check_status: /object-orders/reset-order-check-status
+  platform_release: /platform-release
+  platform_setting: /platform-setting
+  platform_setting_defaults: /platform-setting-defaults
+  recent_objects: /recent-objects
+  recent_objects_delete: /recent-objects/delete
+  real_time_settings: /real-time/settings
+  real_time_socket: /real-time/socket
+  real_time_statistics: /real-time/statistics
+  service_status: /service-status
+  share_members: /share-members
+  share_members_member: /share-members/member
+  share_members_status: /share-members/status
+  share_members_un_share: /share-members/un-share
+  subscription: /subscription
+  suggested_collections: /suggested-collections
+  suggested_collections_delete: /suggested-collections/delete
+  system_collections: /system-collections
+  system_collections_delete: /system-collections/delete
+  third_party_account: /third-party-account
+  third_party_account_delete: /third-party-account/delete
+  todos_delete_order: /todos/delete-order
+  todos_order: /todos/order
+  todos_reset_order: /todos/reset-order
+  todos_sort: /todos/sort
+  trackings: /trackings
+  trackings_delete: /trackings/delete
+  trash_members: /trash-members
+  trashes: /trashes
+  trashes_delete: /trashes/delete
+  trashes_recover: /trashes/recover
+  url_members: /url-members
+  url_members_delete: /url-members/delete
+  urls: /urls
+  urls_delete: /urls/delete
+  urls_reset_order: /urls/reset-order
+  urls_sort: /urls/sort
+  user_profile: /user/profile
+  user_terminate: /user/terminate
+  versions: /versions
+  check_password_protect: /check-password-protect
+
+chime:
+  meetings: /meetings
+  attendees: /attendees
+  # chatting_delete: /chatting/delete
+  chatting_messages: /chatting-int/messages
+  chatting_websocket: /chatting-int/websocket
+  #  chatting: /chatting
+  #  chatting_channels: /chatting/channels
+  #  chatting_members: /chatting/members
+  #  chatting_remove_members: /chatting/remove-members
+  #  chatting_signature: /chatting/signature
+  #  chatting_messages: /chatting/messages
+  #  chatting_message: /chatting/message
+  channel_status: /channel/status
+
+sabredav:
+  calendarserver: /calendarserver.php/calendars/
+  addressbookserver: /addressbookserver.php/addressbooks/
+
+analytics:
+  events: /events
+  events_click: /events/click

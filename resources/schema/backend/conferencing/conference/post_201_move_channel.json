@@ -1,0 +1,58 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "collection_id",
+          "object_uid",
+          "object_type",
+          "account_id",
+          "object_href",
+          "is_trashed",
+          "created_date",
+          "updated_date",
+          "email_time"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "collection_id": {
+            "type": "integer"
+          },
+          "object_uid": {
+            "type": "string"
+          },
+          "object_type": {
+            "type": "string"
+          },
+          "account_id": {
+            "type": "integer"
+          },
+          "object_href": {
+            "type": ["string", "null"]
+          },
+          "is_trashed": {
+            "type": "integer"
+          },
+          "created_date": {
+            "type": "number"
+          },
+          "updated_date": {
+            "type": "number"
+          },
+          "email_time": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  }
+}

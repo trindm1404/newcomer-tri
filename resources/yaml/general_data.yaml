@@ -1,0 +1,228 @@
+object_types:
+  dav:
+    TODO: "VTODO"
+    EVENT: "VEVENT"
+    NOTE: "VJOURNAL"
+    CONTACT: "VCARD"
+  api:
+    BOOKMARK: "URL"
+    FILE: "CSFILE"
+    EMAIL: "EMAIL"
+    GMAIL: "GMAIL"
+    EMAIL365: "EMAIL365"
+    CONFERENCING: "CONFERENCING"
+    CHAT: "CHAT"
+    SCHEDULE_CALL: "SCHEDULE_CALL"
+    CONFERENCE_HISTORY: "CONFERENCE_HISTORY"
+  collections:
+    COLLECTION: "FOLDER"
+    SYSTEM_COLLECTION: "SYSTEM_COLLECTION"
+  histories:
+    blank: ""
+    RECEIVER: "RECEIVER"
+    SENDER: "SENDER"
+    INVITEE: "INVITEE"
+
+mail_boxes:
+  - "INBOX"
+  - "Drafts"
+  - "Sent"
+  - "Junk"
+  - "Trash"
+  - "Omni"
+
+collections_color:
+  - "#ac725e"
+  - "#d06b64"
+  - "#f83a22"
+  - "#fa573c"
+  - "#ff7537"
+  - "#ffad46"
+  - "#42d692"
+  - "#16a765"
+  - "#7bd148"
+  - "#b3dc6c"
+  - "#fbe983"
+  - "#fad165"
+  - "#92ffc0"
+  - "#9fffe7"
+  - "#9fc6e7"
+  - "#4986e7"
+  - "#9a9cff"
+  - "#b99aff"
+  - "#c2c2c2"
+  - "#cabdbf"
+  - "#cca6ac"
+  - "#f691b2"
+  - "#cd74e6"
+  - "#a47ae2"
+  - "#007aff"
+
+kanban_lists_color:
+  - "#d06a65"
+  - "#9fc6e7"
+  - "#f691b3"
+  - "#ffad47"
+  - "#b4dc6c"
+  - "#4786e7"
+  - "#a479e2"
+  - "#16a764"
+
+internal_user:
+  web:
+    prefix: "web763e90"
+    group: 1
+    group_name: "Web internal group"
+  mac:
+    prefix: "mac763e90"
+    group: 2
+    group_name: "MAC internal group"
+  ios:
+    prefix: "ios763e90"
+    group: 3
+    group_name: "Iphone internal group"
+  ipad:
+    prefix: "ipad763e90"
+    group: 4
+    group_name: "Ipad internal group"
+  qa:
+    prefix: "qa763e90"
+    group: 5
+    group_name: "QA internal group"
+  auto:
+    prefix: "auto763e90"
+    group: 6
+    group_name: "Auto internal group"
+
+last_modified:
+  user:
+    - user_profile
+  setting:
+    - global_setting
+    - setting
+  third_party_account:
+    - third_party_accounts
+    - third_party_account_delete
+  collection:
+    - collections
+    - collections_delete
+  kanban:
+    - kanbans
+    - kanbans_delete
+    - kanbans_sort
+    - kanbans_reset_order
+  file:
+    - files
+    - files_delete
+  kanban_card:
+    - kanban_cards
+    - kanban_cards_delete
+    - kanban_cards_sort
+    - kanban_cards_reset_order
+  kanban_card_member:
+    - kanban_cards_member
+  cloud:
+    - clouds
+    - clouds_delete
+    - clouds_sort
+    - clouds_reset_order
+  credential:
+    - credential
+    - credential_delete
+    - credential_salt
+  platform_setting:
+    - platform_settings
+  url:
+    - urls
+    - urls_delete
+    - urls_sort
+    - urls_reset_order
+  url_member:
+    - url_members
+    - url_members_delete
+  recent_object:
+    - recent_objects
+    - recent_objects_delete
+  contact_history:
+    - histories
+    - histories_delete
+  linked_object:
+    - linked_objects
+    - linked_objects_delete
+  linked_collection_object:
+    - linked_collection_objects
+    - linked_collection_objects_delete
+  linked_collection_object_member:
+    - linked_collection_object_members
+    - linked_collection_object_members_delete
+  email_tracking:
+    - trackings
+    - trackings_delete
+  trash:
+    - trashes
+    - trashes_delete
+    - trashes_recover
+    - trash_members
+  contact:
+    - contacts
+  metadata_email:
+    - metadata_emails
+    - metadata_emails_delete
+  todo:
+    - todos_sort
+    - todos_delete_order
+    - todos_reset_order
+  share_member:
+    - share_members
+    - share_members_status
+    - share_members_un_share
+  share_member_member:
+    - share_members_member
+  collection_member:
+    - collections_member
+    - collections_member_leave_share
+  system_collection:
+    - system_collections
+    - system_collections_delete
+  manual_rule:
+    - manual_rules
+    - manual_rules_delete
+  collection_instance_member:
+    - collections_instance_member
+    - collections_instance_member_delete
+  suggested_collection:
+    - suggested_collections
+    - suggested_collections_delete
+  file_member:
+    - file_member
+    - file_member_upload
+    - file_member_delete
+  subscription:
+    - subscription
+  conferencing:
+    - conference
+    - conference_delete
+  conference_member:
+    - conference_members
+    - conference_members_remove
+  conference_history:
+    - conference_history
+    - conference_history_delete
+    - conference_history_reply
+  conference_chat:
+    - conference_chat
+    - conference_chat_delete
+  collection_icons:
+    - collection_icons
+  collection_comment:
+    - collection_comments
+    - collection_comments_delete
+    - collection_comments_mentions
+  collection_history:
+    - collection_histories
+    - collection_histories_delete
+  collection_activity:
+    - collection_activities
+  chat:
+    - chat_message
+    - chat_delete

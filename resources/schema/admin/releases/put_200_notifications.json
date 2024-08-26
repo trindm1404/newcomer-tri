@@ -1,0 +1,94 @@
+{
+  "type": "object",
+  "required": [
+    "code",
+    "data"
+  ],
+  "properties": {
+    "code": {
+      "type": "integer"
+    },
+    "data": {
+      "type": "object",
+      "required": [
+        "id",
+        "app_id",
+        "title",
+        "message",
+        "force_update",
+        "created_date",
+        "updated_date",
+        "base_release",
+        "destination_release"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "app_id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "force_update": {
+          "type": "integer"
+        },
+        "created_date": {
+          "type": "number"
+        },
+        "updated_date": {
+          "type": "number"
+        },
+        "base_release": {
+          "type": "object",
+          "required": [
+            "release_id",
+            "version",
+            "build_number"
+          ],
+          "properties": {
+            "release_id": {
+              "type": "integer"
+            },
+            "version": {
+              "type": "string"
+            },
+            "build_number": {
+              "type": "integer"
+            }
+          }
+        },
+        "destination_release": {
+          "type": "object",
+          "required": [
+            "release_id",
+            "version",
+            "build_number",
+            "url_download"
+          ],
+          "properties": {
+            "release_id": {
+              "type": "integer"
+            },
+            "version": {
+              "type": "string"
+            },
+            "build_number": {
+              "type": "integer"
+            },
+            "url_download": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

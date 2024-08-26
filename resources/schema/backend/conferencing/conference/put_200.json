@@ -1,0 +1,79 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "type": "array",
+      "additionalItems": false,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "share_title",
+          "vip",
+          "room_url",
+          "updated_date",
+          "email",
+          "is_creator",
+          "uid",
+          "created_date",
+          "revoke_time",
+          "channel_id",
+          "enable_chat_history"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "title": {
+            "type": "string"
+          },
+          "share_title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "vip": {
+            "type": "number"
+          },
+          "room_url": {
+            "type": "string"
+          },
+          "updated_date": {
+            "type": "number"
+          },
+          "email": {
+            "type": "string"
+          },
+          "is_creator": {
+            "type": "number"
+          },
+          "uid": {
+            "type": "string"
+          },
+          "created_date": {
+            "type": "number"
+          },
+          "revoke_time": {
+            "type": "number"
+          },
+          "channel_id": {
+            "type": "number"
+          },
+          "enable_chat_history": {
+            "type": "integer"
+          },
+          "view_chat_history": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "type": "object",
+      "required": [
+        "request_uid"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "request_uid": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+---
+test: auto763e90_test
+user: auto763e90_user
+admin: auto763e90_admin
+user32: auto763e90_user32
+user40: auto763e90_user40
+conf: auto763e90_conf
+another: auto763e90_other
+nightly: auto763e90_nl
+worker: auto763e90_wk
+debug: auto763e90_debug
+feature: auto763e90_feature
+automation: automation.team

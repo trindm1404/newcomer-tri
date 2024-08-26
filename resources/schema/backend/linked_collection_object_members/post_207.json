@@ -1,0 +1,108 @@
+{
+  "type": "object",
+  "required": [
+    "data",
+    "error"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "data": {
+      "type": "array",
+      "additionalItems": true,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "collection_id",
+          "object_uid",
+          "object_type",
+          "account_id",
+          "is_trashed",
+          "created_date",
+          "updated_date",
+          "email_time"
+        ],
+        "additionalProperties": true,
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "collection_id": {
+            "type": "number"
+          },
+          "object_uid": {
+            "type": [
+              "string",
+              "object"
+            ]
+          },
+          "object_type": {
+            "type": "string"
+          },
+          "object_href": {
+            "type": "string"
+          },
+          "account_id": {
+            "type": "number"
+          },
+          "is_trashed": {
+            "type": "number"
+          },
+          "created_date": {
+            "type": "number"
+          },
+          "updated_date": {
+            "type": "number"
+          },
+          "email_time": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "error": {
+      "type": "object",
+      "required": [
+        "errors"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "errors": {
+          "type": "array",
+          "additionalItems": true,
+          "items": {
+            "type": "object",
+            "required": [
+              "attributes",
+              "code",
+              "message"
+            ],
+            "additionalProperties": true,
+            "properties": {
+              "attributes": {
+                "type": "object",
+                "required": [
+                ],
+                "additionalProperties": true,
+                "properties": {
+                  "collection_id": {
+                    "type": "number"
+                  },
+                  "is_trashed": {
+                    "type": "number"
+                  }
+                }
+              },
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+    "type": "object",
+    "required": [
+        "data"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "data": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "channel_id",
+                    "meeting_id",
+                    "external_meeting_id",
+                    "status",
+                    "organizer"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                    "channel_id": {
+                        "type": "number"
+                    },
+                    "meeting_id": {
+                        "type": ["string","null"]
+                    },
+                    "external_meeting_id": {
+                        "type": ["string","null"]
+                    },
+                    "status": {
+                        "type": "integer"
+                    },
+                    "organizer": {
+                        "type": ["string","null"]
+                    }
+                }
+            }
+        }
+    }
+}

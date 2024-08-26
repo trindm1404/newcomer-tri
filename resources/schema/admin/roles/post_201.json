@@ -1,0 +1,41 @@
+{
+    "type": "object",
+    "required": [
+        "code",
+        "data"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "code": {
+            "type": "integer"
+        },
+        "data": {
+            "type": "object",
+            "required": [
+                "id",
+                "name",
+                "role",
+                "created_date",
+                "updated_date"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "id": {
+                    "type": "integer"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "role": {
+                    "type": "integer"
+                },
+                "created_date": {
+                    "type": "number"
+                },
+                "updated_date": {
+                    "type": "number"
+                }
+            }
+        }
+    }
+}

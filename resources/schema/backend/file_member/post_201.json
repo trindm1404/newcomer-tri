@@ -1,0 +1,74 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "type": "object",
+      "required": [
+        "created_date",
+        "updated_date",
+        "uid",
+        "url",
+        "filename",
+        "ext",
+        "object_uid",
+        "object_type",
+        "client_id",
+        "size",
+        "local_path",
+        "id"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "created_date": {
+          "type": "number"
+        },
+        "updated_date": {
+          "type": "number"
+        },
+        "uid": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "filename": {
+          "type": "string"
+        },
+        "ext": {
+          "type": "string"
+        },
+        "object_uid": {
+          "type": "string"
+        },
+        "object_type": {
+          "type": "string"
+        },
+        "client_id": {
+          "type": "string"
+        },
+        "size": {
+          "type": "number"
+        },
+        "local_path": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "id": {
+          "type": "number"
+        },
+        "collection_id": {
+          "type": "number"
+        },
+        "source": {
+          "type": "number"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "username",
+          "device_token",
+          "device_type",
+          "env_silent",
+          "cert_env"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "username": {
+            "type": "string"
+          },
+          "device_token": {
+            "type": "string"
+          },
+          "device_type": {
+            "type": "integer"
+          },
+          "env_silent": {
+            "type": "integer"
+          },
+          "cert_env": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  }
+}

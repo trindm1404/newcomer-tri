@@ -1,0 +1,89 @@
+{
+    "type": "object",
+    "required": [
+        "data"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "data": {
+            "type": "array",
+            "additionalItems": false,
+            "items": {
+                "type": "object",
+                "required": [
+                    "organizer",
+                    "invitee",
+                    "room_url",
+                    "room_id",
+                    "call_start_time",
+                    "call_end_time",
+                    "call_status",
+                    "call_type",
+                    "is_owner",
+                    "attendees",
+                    "created_date",
+                    "updated_date",
+                    "id"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                    "organizer": {
+                        "type": "string"
+                    },
+                    "invitee": {
+                        "type": "string"
+                    },
+                    "room_url": {
+                        "type": "string"
+                    },
+                    "room_id": {
+                        "type": "string"
+                    },
+                    "call_start_time": {
+                        "type": "number"
+                    },
+                    "call_end_time": {
+                        "type": "number"
+                    },
+                    "call_status": {
+                        "type": "number"
+                    },
+                    "call_type": {
+                        "type": "number"
+                    },
+                    "is_owner": {
+                        "type": "number"
+                    },
+                    "attendees": {
+                        "type": "array",
+                        "additionalItems": false,
+                        "items": {
+                            "type": "object",
+                            "required": [
+                                "email"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                                "email": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    },
+                    "created_date": {
+                        "type": "number"
+                    },
+                    "updated_date": {
+                        "type": "number"
+                    },
+                    "id": {
+                        "type": "number"
+                    },
+                    "ref": {
+                        "type": "string"
+                    }
+                }
+            }
+        }
+    }
+}

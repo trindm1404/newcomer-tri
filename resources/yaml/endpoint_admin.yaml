@@ -1,0 +1,40 @@
+---
+admin:
+  admin: /admin
+  admin_get_info_by_email: /admin/get_info_by_email
+  admin_update_subscription: /admin/update_subscription
+  admin_extend_expired_date: /admin/extend_expired_date
+  admin_migrate_data: /admin/migrate_data
+  admin_users: /admin/users
+  roles: /roles
+  permissions: /permissions
+  features: /features
+  dashboard: /dashboard
+  filters: /filters
+  groups: /groups
+  os_versions: /os-versions
+  releases: /releases
+  release_files: /release-files
+  platforms: /platforms
+  platform_release_push_notifications: /platform-release-push-notifications
+  users: /users
+  users_me: /users/me
+  users_recover_deleted: /users/recover-deleted
+  users_freeze: /users/freeze
+  users_unfreeze: /users/unfreeze
+  users_export: /users/export
+  users_terminate: /users/terminate
+  users_frozen: /users/frozen
+  users_frozen_export: /users/frozen/export
+  users_2fa_status: /users/2fa/status
+  users_2fa_enable: /users/2fa/enable
+  users_2fa_login: /users/2fa/login
+  users_2fa_verification: /users/2fa/verification
+  global_setting_default: /global-setting-default
+  platform_setting_defaults: /platform-setting-defaults
+  groups_users: /groups/users
+  password_protected: /password-protected
+  save_password_protected: /save-password-protected
+  email_group: /email-group
+  email_group_items: /email-group/items
+  

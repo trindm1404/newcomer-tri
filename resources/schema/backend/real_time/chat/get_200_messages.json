@@ -1,0 +1,110 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "type": "array",
+      "additionalProperties": false,
+      "items": {
+        "type": "object",
+        "required": [
+          "channel_id",
+          "channel_type",
+          "message_uid",
+          "message_text",
+          "metadata",
+          "parent_uid",
+          "reply_number",
+          "content_marked",
+          "message_marked",
+          "email",
+          "created_date",
+          "updated_date",
+          "deleted_date"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "channel_id": {
+            "type": "integer"
+          },
+          "channel_type": {
+            "type": "integer"
+          },
+          "message_uid": {
+            "type": "string"
+          },
+          "message_text": {
+            "type": "string"
+          },
+          "metadata": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "attachments": {
+                "type": "array"
+              },
+              "mentions": {
+                "type": "array"
+              }
+            }
+          },
+          "parent_uid": {
+            "type": ["string", "null"]
+          },
+          "reply_number": {
+            "type": "number"
+          },
+          "content_marked": {
+            "type": ["string","null"]
+          },
+          "message_marked": {
+            "type": ["object","null"],
+            "additionalProperties": false,
+            "properties": {
+              "message_uid": {
+                "type": "string"
+              },
+              "channel_id": {
+                "type": "number"
+              },
+              "email": {
+                "type": "string"
+              },
+              "content": {
+                "type": "string"
+              },
+              "metadata": {
+                "type": "object"
+              },
+              "sent_time": {
+                "type": "number"
+              },
+              "created_date": {
+                "type": "number"
+              },
+              "updated_date": {
+                "type": "number"
+              }
+            }
+          },
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "created_date": {
+            "type": "number"
+          },
+          "updated_date": {
+            "type": "number"
+          },
+          "deleted_date": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  }
+}

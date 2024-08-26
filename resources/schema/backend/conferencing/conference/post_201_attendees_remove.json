@@ -1,0 +1,31 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "meeting_id": {
+            "title": "Meeting Id",
+            "type": "string"
+          },
+          "attendee_id": {
+            "title": "Attendee Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "meeting_id",
+          "attendee_id"
+        ],
+        "title": "AttendeesRemoveSchema",
+        "type": "object"
+      }
+    }
+  }
+}

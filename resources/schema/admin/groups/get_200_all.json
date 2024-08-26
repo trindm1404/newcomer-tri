@@ -1,0 +1,52 @@
+{
+  "type": "object",
+  "required": [
+    "code",
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "code": {
+      "type": "integer"
+    },
+    "data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "number_users",
+          "description",
+          "group_type",
+          "internal_group",
+          "is_default"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "number_users": {
+            "type": "integer"
+          },
+          "description": {
+            "type": "string"
+          },
+          "group_type": {
+            "type": "string"
+          },
+          "internal_group": {
+            "type": "string"
+          },
+          "is_default": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  }
+}

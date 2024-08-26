@@ -1,0 +1,38 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "user_email",
+          "build_number",
+          "event_id",
+          "platform",
+          "env"
+        ],
+        "properties": {
+          "user_email": {
+            "type": "string"
+          },
+          "build_number": {
+            "type": "string"
+          },
+          "event_id": {
+            "type": "string"
+          },
+          "platform": {
+            "type": "string"
+          },
+          "env": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

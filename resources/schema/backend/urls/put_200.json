@@ -1,0 +1,60 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "created_date",
+          "updated_date",
+          "url",
+          "uid",
+          "title",
+          "order_number",
+          "order_update_time",
+          "recent_date",
+          "is_trashed"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "created_date": {
+            "type": "number"
+          },
+          "updated_date": {
+            "type": "number"
+          },
+          "url": {
+            "type": "string"
+          },
+          "uid": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "order_number": {
+            "type": "number"
+          },
+          "order_update_time": {
+            "type": "number"
+          },
+          "recent_date": {
+            "type": "number"
+          },
+          "is_trashed": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  }
+}

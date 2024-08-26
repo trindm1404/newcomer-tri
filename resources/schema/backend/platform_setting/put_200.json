@@ -1,0 +1,40 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "type": "object",
+      "required": [
+        "created_date",
+        "updated_date",
+        "id",
+        "data_setting",
+        "app_version"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "created_date": {
+          "type": "number"
+        },
+        "updated_date": {
+          "type": "number"
+        },
+        "id": {
+          "type": "number"
+        },
+        "data_setting": {
+          "type": "object",
+          "required": [],
+          "additionalProperties": true,
+          "properties": {}
+        },
+        "app_version": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

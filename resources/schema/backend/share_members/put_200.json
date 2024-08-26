@@ -1,0 +1,70 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "created_date",
+          "updated_date",
+          "id",
+          "collection_id",
+          "calendar_uri",
+          "access",
+          "shared_email",
+          "shared_status",
+          "account_id"
+        ],
+        "properties": {
+          "created_date": {
+            "type": "number"
+          },
+          "updated_date": {
+            "type": "number"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "collection_id": {
+            "type": "integer"
+          },
+          "calendar_uri": {
+            "type": "string"
+          },
+          "access": {
+            "type": "integer"
+          },
+          "shared_status": {
+            "type": "integer"
+          },
+          "contact_uid": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "contact_href": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "account_id": {
+            "type": "integer"
+          },
+          "shared_email": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
+
+

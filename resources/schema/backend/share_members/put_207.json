@@ -1,0 +1,105 @@
+{
+  "type": "object",
+  "required": [
+    "data",
+    "error"
+  ],
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "created_date",
+          "updated_date",
+          "id",
+          "collection_id",
+          "calendar_uri",
+          "access",
+          "shared_status",
+          "account_id",
+          "shared_email"
+        ],
+        "properties": {
+          "created_date": {
+            "type": "number"
+          },
+          "updated_date": {
+            "type": "number"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "collection_id": {
+            "type": "integer"
+          },
+          "calendar_uri": {
+            "type": "string"
+          },
+          "access": {
+            "type": "integer"
+          },
+          "shared_status": {
+            "type": "integer"
+          },
+          "contact_uid": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "contact_href": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "account_id": {
+            "type": "integer"
+          },
+          "shared_email": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "error": {
+    "type": "object",
+    "required": [
+      "errors"
+    ],
+    "properties": {
+      "errors": {
+        "type": "array",
+        "items": {
+          "anyOf": [
+            {
+              "type": "object",
+              "required": [
+                "code",
+                "message",
+                "attributes"
+              ],
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                },
+                "attributes": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        }
+      }
+    },
+    "additionalProperties": false
+  }
+}

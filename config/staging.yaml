@@ -1,0 +1,41 @@
+---
+url:
+  oauth2: https://oauth2-api.k8s.flostage.com
+  oauth2_token3s: https://oauth2-api-4qc-limit2.k8s.flostage.com
+  v4_raw: https://v41-api.k8s.flostage.com
+  v4: https://v41-api.k8s.flostage.com
+  sabredav: https://dav.k8s.flostage.com
+  chime: https://chime.k8s.flostage.com
+  admin: https://admin-api.k8s.flostage.com/intl-api
+  admin_gateway: https://admin.k8s.flostage.com/api
+  analytics: https://floanalytics.flostage.com
+  cdn: https://static-cdn.flostage.com
+
+# Credential
+# ----------
+user: auto763e90_test_240603@flostage.com
+user_po: auto763e90_admin_po01@flostage.com
+user_dev: auto763e90_admin_dev01@flostage.com
+user_po_2fa: auto763e90_admin_po02@flostage.com
+password: QWFAMTIzNDU=
+
+# Benchmark
+# ---------
+avg_res_time: 0.3
+max_res_time: 0.5
+
+# Mail server
+# -----------
+smtp_host: smtp.flostage.com
+smtp_port: 465
+imap_host: imap.flostage.com
+imap_port: 993
+
+# Email reporting
+# ---------------
+outgoing_server_smtp: mail.flomail.net
+outgoing_server_port: 465
+subject: Report API 4.1 Staging - %s
+sender_email: automation.team@flomail.net
+sender_password: QWFAMTIzNDU=
+to_emails: qaautomation@flomail.net

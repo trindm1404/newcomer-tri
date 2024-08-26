@@ -1,0 +1,194 @@
+{
+  "data": {
+    "type": "object",
+    "required": [
+      "data"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "created_date",
+            "updated_date",
+            "id",
+            "uid",
+            "local_path",
+            "url",
+            "source",
+            "filename",
+            "ext",
+            "object_uid",
+            "object_type",
+            "client_id",
+            "size"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "created_date": {
+              "type": "number"
+            },
+            "updated_date": {
+              "type": "number"
+            },
+            "id": {
+              "type": "number"
+            },
+            "uid": {
+              "type": "string"
+            },
+            "local_path": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "url": {
+              "type": "string"
+            },
+            "source": {
+              "type": "number"
+            },
+            "filename": {
+              "type": "string"
+            },
+            "ext": {
+              "type": "string"
+            },
+            "object_uid": {
+              "type": "string"
+            },
+            "object_type": {
+              "type": "string"
+            },
+            "client_id": {
+              "type": "string"
+            },
+            "size": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      "data_del": {
+        "type": "array",
+        "items": {}
+      }
+    }
+  },
+  "data_del": {
+    "type": "object",
+    "required": [
+      "data_del"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "type": "array",
+        "items": {}
+      },
+      "data_del": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "item_id",
+            "item_uid",
+            "is_recovery",
+            "created_date",
+            "updated_date"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "number"
+            },
+            "item_id": {
+              "type": "number"
+            },
+            "item_uid": {
+              "type": "null"
+            },
+            "is_recovery": {
+              "type": "number"
+            },
+            "created_date": {
+              "type": "number"
+            },
+            "updated_date": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    }
+  },
+  "fields": {
+    "type": "object",
+    "required": [
+      "data"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [],
+          "additionalProperties": false,
+          "properties": {
+            "created_date": {
+              "type": "number"
+            },
+            "updated_date": {
+              "type": "number"
+            },
+            "id": {
+              "type": "number"
+            },
+            "uid": {
+              "type": "string"
+            },
+            "local_path": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "url": {
+              "type": "string"
+            },
+            "source": {
+              "type": "number"
+            },
+            "filename": {
+              "type": "string"
+            },
+            "ext": {
+              "type": "string"
+            },
+            "object_uid": {
+              "type": "string"
+            },
+            "object_type": {
+              "type": "string"
+            },
+            "client_id": {
+              "type": "string"
+            },
+            "size": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      "data_del": {
+        "type": "array",
+        "items": {}
+      }
+    }
+  }
+}

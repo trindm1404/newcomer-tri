@@ -1,0 +1,101 @@
+{
+  "type": "object",
+  "required": [
+    "data",
+    "error"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "collection_id",
+          "calendar_uri",
+          "access",
+          "shared_status",
+          "shared_email",
+          "created_date",
+          "updated_date",
+          "account_id",
+          "id"
+        ],
+        "properties": {
+          "collection_id": {
+            "type": "integer"
+          },
+          "calendar_uri": {
+            "type": "string"
+          },
+          "access": {
+            "type": "integer"
+          },
+          "shared_status": {
+            "type": "integer"
+          },
+          "shared_email": {
+            "type": "string"
+          },
+          "contact_uid": {
+            "type": "string"
+          },
+          "contact_href": {
+            "type": "string"
+          },
+          "created_date": {
+            "type": "number"
+          },
+          "updated_date": {
+            "type": "number"
+          },
+          "account_id": {
+            "type": "integer"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "ref": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "error": {
+      "type": "object",
+      "required": [
+        "errors"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "errors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "attributes"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "attributes": {
+                "type": "object",
+                "required": [],
+                "additionalProperties": true,
+                "properties": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

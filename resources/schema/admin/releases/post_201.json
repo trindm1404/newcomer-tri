@@ -1,0 +1,212 @@
+{
+  "201_ios": {
+    "type": "object",
+    "required": [
+      "code",
+      "data"
+    ],
+    "additionalProperties": true,
+    "properties": {
+      "code": {
+        "type": "number"
+      },
+      "data": {
+        "type": "object",
+        "required": [
+          "id",
+          "owner",
+          "version",
+          "checksum",
+          "release_note",
+          "description",
+          "release_type",
+          "file_uid",
+          "app_id",
+          "build_number",
+          "os_support",
+          "length",
+          "file_dsym",
+          "file_dsym_uid",
+          "url_dsym_file",
+          "file_name",
+          "expire_date",
+          "is_expired",
+          "release_time",
+          "release_status",
+          "created_date",
+          "updated_date"
+        ],
+        "additionalProperties": true,
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "checksum": {
+            "type": "string"
+          },
+          "release_note": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "release_type": {
+            "type": "number"
+          },
+          "file_uid": {
+            "type": "null"
+          },
+          "app_id": {
+            "type": "string"
+          },
+          "build_number": {
+            "type": "number"
+          },
+          "os_support": {
+            "type": "string"
+          },
+          "length": {
+            "type": "number"
+          },
+          "file_dsym": {
+            "type": "string"
+          },
+          "file_dsym_uid": {
+            "type": "null"
+          },
+          "url_dsym_file": {
+            "type": "string"
+          },
+          "file_name": {
+            "type": "string"
+          },
+          "expire_date": {
+            "type": "number"
+          },
+          "is_expired": {
+            "type": "number"
+          },
+          "release_time": {
+            "type": "number"
+          },
+          "release_status": {
+            "type": "number"
+          },
+          "created_date": {
+            "type": "number"
+          },
+          "updated_date": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  },
+  "201_mac": {
+    "type": "object",
+    "required": [
+      "code",
+      "data"
+    ],
+    "additionalProperties": true,
+    "properties": {
+      "code": {
+        "type": "number"
+      },
+      "data": {
+        "type": "object",
+        "required": [
+          "id",
+          "owner",
+          "version",
+          "checksum",
+          "release_note",
+          "description",
+          "release_type",
+          "file_uid",
+          "url_update_file",
+          "app_id",
+          "build_number",
+          "os_support",
+          "file_dsym_uid",
+          "url_dsym_file",
+          "expire_date",
+          "is_expired",
+          "release_time",
+          "release_status",
+          "created_date",
+          "updated_date"
+        ],
+        "additionalProperties": true,
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "checksum": {
+            "type": "string"
+          },
+          "release_note": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "release_type": {
+            "type": "number"
+          },
+          "file_uid": {
+            "type": "string"
+          },
+          "url_update_file": {
+            "type": "string"
+          },
+          "app_id": {
+            "type": "string"
+          },
+          "build_number": {
+            "type": "number"
+          },
+          "os_support": {
+            "type": "string"
+          },
+          "file_dsym_uid": {
+            "type": "string"
+          },
+          "url_dsym_file": {
+            "type": "string"
+          },
+          "expire_date": {
+            "type": "number"
+          },
+          "is_expired": {
+            "type": "number"
+          },
+          "release_time": {
+            "type": "number"
+          },
+          "release_status": {
+            "type": "number"
+          },
+          "created_date": {
+            "type": "number"
+          },
+          "updated_date": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  }
+}

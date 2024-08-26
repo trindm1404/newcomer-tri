@@ -1,0 +1,116 @@
+def testEnv = params.Environment ?: "dev,qa,staging"
+def envList = testEnv.split(",")
+def userQa = []
+def userStaging = []
+def userDev = []
+
+def generateStage(users, environment) {
+    nodeAgent = environment.contains("staging") ? "us_agent" : environment.contains("qa") ? "sing_agent" : "backend_agent"
+    node(nodeAgent){
+        stage("Checkout source") {
+            timeout(10) {  // timeout to get source code in 10 minutes (often happens when the agent restarts)
+                waitUntil(initialRecurrencePeriod: 15000) { // poll git every 15 seconds
+                    script {
+                        try {
+                            git url: "git@github.com:LeftCoastLogic/auto-api.git",
+                                branch: "main-4.1", credentialsId: "jenkins_agent_credential"
+                            return true
+                        }
+                        catch (err) {
+                            return false
+                        }
+                    }
+                }
+            }
+            sh label: "Set up Python3 virtual environment", script: """
+                python3.12 -m venv flo-venv
+                pip3 install -qr requirements.txt
+            """
+        }
+        stage("${environment}") {
+            script {
+                users.each { user ->
+                    sh "pytest tests/tools/clean_data.py -k 'not clean_admin' --user=${user} --env=${environment} -n auto || true"
+                }
+            }
+        }
+    }
+}
+
+pipeline {
+    agent { label "master" }
+    environment {
+        PATH = "flo-venv/bin:$PATH"
+    }
+    stages {
+        stage("Get users") {
+            steps {
+                script {
+                    dir("/home/jenkins") {
+                        def userStrQa = ""
+                        def userStrStaging = ""
+                        def userStrDev = ""
+                        envList.each { p ->
+                            def fileName = "api_clean_user_data_${p}.txt"
+                            // Read existing user data
+                            if (fileExists("${fileName}")) {
+                                switch (p) {
+                                    case "dev":
+                                        userStrDev = readFile(file: fileName)
+                                        break
+                                    case "qa":
+                                        userStrQa = readFile(file: fileName)
+                                        break
+                                    case "staging":
+                                        userStrStaging = readFile(file: fileName)
+                                        break
+                                    default:
+                                        break
+                                }
+                            }
+                        }
+                        userDev = userStrDev.split("\n")
+                        userQa = userStrQa.split("\n")
+                        userStaging = userStrStaging.split("\n")
+                    }
+                }
+            }
+        }
+        stage("Clean data") {
+            steps {
+                script {
+                    parallelStages = [:]
+                    envList.each { p ->
+                        parallelStages[p] = {
+                            if (p == "dev" && userDev.length > 1) {
+                                generateStage(userDev, p)
+                            }
+                            if (p == "qa" && userQa.length > 1) {
+                                generateStage(userQa, p)
+                            }
+                            if (p == "staging" && userStaging.length > 1) {
+                                generateStage(userStaging, p)
+                            }
+                        }
+                    }
+                    parallel parallelStages
+                }
+            }
+        }
+        stage("Clear data files"){
+            steps {
+                script {
+                    dir("/home/jenkins") {
+                        envList.each { p ->
+                            def fileName = "api_clean_user_data_${p}.txt"
+                            // Get data in file if it exists
+                            if (fileExists("${fileName}")) {
+                                writeFile(file: fileName, text: '')
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

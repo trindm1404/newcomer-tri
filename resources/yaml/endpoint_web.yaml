@@ -1,0 +1,6 @@
+---
+web:
+  collections: /collection/collections
+  calendars: /calendar/calendars
+  collections_sharing: /collection-sharing
+  shared_members: /collection-sharing/shared-members

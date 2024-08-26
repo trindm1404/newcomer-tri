@@ -1,0 +1,181 @@
+{
+  "data": {
+    "type": "object",
+    "required": [
+      "data"
+    ],
+    "properties": {
+      "data": {
+        "type": "array",
+        "items": {
+          "anyOf": [
+            {
+              "type": "object",
+              "required": [
+                "id",
+                "collection_id",
+                "object_uid",
+                "object_type",
+                "account_id",
+                "is_trashed",
+                "created_date",
+                "updated_date",
+                "email_time"
+              ],
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "collection_id": {
+                  "type": "integer"
+                },
+                "object_uid": {
+                  "type": [
+                    "string",
+                    "object"
+                  ]
+                },
+                "object_type": {
+                  "type": "string"
+                },
+                "account_id": {
+                  "type": "integer"
+                },
+                "object_href": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "is_trashed": {
+                  "type": "integer"
+                },
+                "created_date": {
+                  "type": "number"
+                },
+                "updated_date": {
+                  "type": "number"
+                },
+                "email_time": {
+                  "type": "number"
+                },
+                "ref": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        }
+      }
+    },
+    "additionalProperties": false
+},
+  "fields": {
+    "type": "object",
+    "required": [
+      "data"
+    ],
+    "additionalProperties": true,
+    "properties": {
+      "data": {
+        "type": "array",
+        "additionalItems": true,
+        "items": {}
+      },
+      "data_del": {
+        "type": "array",
+        "additionalItems": true,
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "item_id",
+            "item_uid",
+            "is_recovery",
+            "created_date",
+            "updated_date"
+          ],
+          "additionalProperties": true,
+          "properties": {
+            "id": {
+              "type": "number"
+            },
+            "item_id": {
+              "type": "number"
+            },
+            "item_uid": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "is_recovery": {
+              "type": "number"
+            },
+            "created_date": {
+              "type": "number"
+            },
+            "updated_date": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    }
+  },
+  "has_del": {
+    "type": "object",
+    "required": [
+      "data",
+      "data_del"
+    ],
+    "additionalProperties": true,
+    "properties": {
+      "data": {
+        "type": "array",
+        "additionalItems": true,
+        "items": {}
+      },
+      "data_del": {
+        "type": "array",
+        "additionalItems": true,
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "item_id",
+            "item_uid",
+            "is_recovery",
+            "created_date",
+            "updated_date"
+          ],
+          "additionalProperties": true,
+          "properties": {
+            "id": {
+              "type": "number"
+            },
+            "item_id": {
+              "type": "number"
+            },
+            "item_uid": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "is_recovery": {
+              "type": "number"
+            },
+            "created_date": {
+              "type": "number"
+            },
+            "updated_date": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "invitee",
+          "type",
+          "status",
+          "organizer",
+          "meeting_id",
+          "external_meeting_id",
+          "start_time",
+          "end_time",
+          "action_time",
+          "updated_date",
+          "created_date",
+          "is_reply",
+          "attendees"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "invitee": {
+            "type": "string"
+          },
+          "start_time": {
+            "type": "number"
+          },
+          "end_time": {
+            "type": "number"
+          },
+          "action_time": {
+            "type": "number"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "type": {
+            "type": "integer"
+          },
+          "organizer": {
+            "type": "string"
+          },
+          "meeting_id": {
+            "type": "string"
+          },
+          "external_meeting_id": {
+            "type": "string"
+          },
+          "created_date": {
+            "type": "number"
+          },
+          "updated_date": {
+            "type": "number"
+          },
+          "is_reply": {
+            "type": "integer"
+          },
+          "ref": {
+            "type": "string"
+          },
+          "attendees": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "email"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "email": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "phone_number": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

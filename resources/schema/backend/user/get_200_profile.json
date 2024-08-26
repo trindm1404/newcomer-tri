@@ -1,0 +1,107 @@
+{
+  "40": {
+    "type": "object",
+    "required": [
+      "data"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "type": "object",
+        "required": [
+          "email",
+          "fullname",
+          "description",
+          "birthday",
+          "gender",
+          "quota_limit_bytes",
+          "disabled",
+          "updated_date"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "birthday": {
+            "type": "string"
+          },
+          "gender": {
+            "type": "number"
+          },
+          "quota_limit_bytes": {
+            "type": "number"
+          },
+          "disabled": {
+            "type": "number"
+          },
+          "updated_date": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  },
+  "latest": {
+    "type": "object",
+    "required": [
+      "data"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "type": "object",
+        "required": [
+          "email",
+          "fullname",
+          "description",
+          "birthday",
+          "gender",
+          "quota_limit_bytes",
+          "disabled",
+          "updated_date",
+          "role"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "fullname": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "birthday": {
+            "type": "string"
+          },
+          "gender": {
+            "type": "number"
+          },
+          "quota_limit_bytes": {
+            "type": "number"
+          },
+          "disabled": {
+            "type": "number"
+          },
+          "updated_date": {
+            "type": "number"
+          },
+          "role": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

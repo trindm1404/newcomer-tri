@@ -1,0 +1,113 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "type": "object",
+      "required": [
+        "ChannelArn",
+        "NextToken",
+        "ChannelMessages"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "ChannelArn": {
+          "type": "string"
+        },
+        "NextToken": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "ChannelMessages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "MessageId",
+              "Content",
+              "Metadata",
+              "Type",
+              "CreatedTimestamp",
+              "LastUpdatedTimestamp",
+              "LastEditedTimestamp",
+              "Sender",
+              "Redacted",
+              "Status",
+              "ContentType"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "MessageId": {
+                "type": "string"
+              },
+              "Content": {
+                "type": "string"
+              },
+              "Metadata": {
+                "type": "null"
+              },
+              "Type": {
+                "type": "string"
+              },
+              "CreatedTimestamp": {
+                "type": "string"
+              },
+              "LastUpdatedTimestamp": {
+                "type": "string"
+              },
+              "LastEditedTimestamp": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "Sender": {
+                "type": "object",
+                "required": [
+                  "Arn",
+                  "Name"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "Arn": {
+                    "type": "string"
+                  },
+                  "Name": {
+                    "type": "string"
+                  }
+                }
+              },
+              "Redacted": {
+                "type": "boolean"
+              },
+              "Status": {
+                "type": "object",
+                "required": [
+                  "Value",
+                  "Detail"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "Value": {
+                    "type": "string"
+                  },
+                  "Detail": {
+                    "type": "null"
+                  }
+                }
+              },
+              "ContentType": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

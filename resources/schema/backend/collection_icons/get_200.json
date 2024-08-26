@@ -1,0 +1,77 @@
+{
+  "data": {
+    "type": "object",
+    "required": [
+      "data"
+    ],
+    "properties": {
+      "data": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "shortcut",
+            "cdn_url",
+            "icon_type",
+            "description",
+            "updated_date",
+            "created_date"
+          ],
+          "properties": {
+            "id": {
+              "type": "integer"
+            },
+            "shortcut": {
+              "type": "string"
+            },
+            "cdn_url": {
+              "type": "string"
+            },
+            "icon_type": {
+              "type": "integer"
+            },
+            "description": {
+              "type": "string"
+            },
+            "updated_date": {
+              "type": "number"
+            },
+            "created_date": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    }
+  },
+  "fields": {
+    "type": "object",
+    "required": [
+      "data"
+    ],
+    "properties": {
+      "id": {
+        "type": "integer"
+      },
+      "shortcut": {
+        "type": "string"
+      },
+      "cdn_url": {
+        "type": "string"
+      },
+      "icon_type": {
+        "type": "integer"
+      },
+      "description": {
+        "type": "string"
+      },
+      "updated_date": {
+        "type": "number"
+      },
+      "created_date": {
+        "type": "number"
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "type": "object",
+      "required": [
+        "verify_status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "verify_status": {
+          "type": "integer"
+        }
+      }
+    }
+  }
+}

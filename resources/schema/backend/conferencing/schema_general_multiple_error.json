@@ -1,0 +1,29 @@
+{
+  "type": "object",
+  "required": [
+    "statusCode",
+    "message"
+  ],
+  "properties": {
+    "statusCode": {
+      "type": "integer"
+    },
+    "message": {
+      "type": [
+        "string",
+        "array"
+      ],
+      "items": {
+        "anyOf": [
+          {
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "error": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

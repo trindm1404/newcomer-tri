@@ -1,0 +1,28 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "api_name",
+          "updated_date"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "api_name": {
+            "type": "string"
+          },
+          "updated_date": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  }
+}

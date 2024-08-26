@@ -1,0 +1,109 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "properties": {
+    "data": {
+      "type": "array",
+      "additionalItems": false,
+      "items": {
+        "type": "object",
+        "required": [
+          "created_date",
+          "updated_date",
+          "id",
+          "name",
+          "match_type",
+          "order_number",
+          "is_enable",
+          "is_trashed",
+          "apply_all",
+          "account_id",
+          "conditions",
+          "destinations"
+        ],
+        "properties": {
+          "created_date": {
+            "type": "number"
+          },
+          "updated_date": {
+            "type": "number"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "match_type": {
+            "type": "integer"
+          },
+          "order_number": {
+            "type": "number"
+          },
+          "is_enable": {
+            "type": "integer"
+          },
+          "is_trashed": {
+            "type": "integer"
+          },
+          "apply_all": {
+            "type": "integer"
+          },
+          "account_id": {
+            "type": "integer"
+          },
+          "conditions": {
+            "type": "array",
+            "additionalItems": false,
+            "items": {
+              "type": "object",
+              "required": [
+                "condition",
+                "operator",
+                "value"
+              ],
+              "properties": {
+                "condition": {
+                  "type": "integer"
+                },
+                "operator": {
+                  "type": "integer"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "destinations": {
+            "type": "array",
+            "additionalItems": true,
+            "items": {
+              "type": "object",
+              "required": [
+                "action"
+              ],
+              "properties": {
+                "action": {
+                  "type": "integer"
+                },
+                "value": {
+                  "type": "string"
+                },
+                "collection_id": {
+                  "type": "integer"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

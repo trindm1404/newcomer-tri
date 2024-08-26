@@ -1,0 +1,55 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "created_date",
+          "updated_date",
+          "account_id",
+          "object_uid",
+          "object_type",
+          "object_href",
+          "recent_date",
+          "id"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "created_date": {
+            "type": "number"
+          },
+          "updated_date": {
+            "type": "number"
+          },
+          "account_id": {
+            "type": "integer"
+          },
+          "object_uid": {
+            "type": "string"
+          },
+          "object_type": {
+            "type": "string"
+          },
+          "object_href": {
+            "type": "string"
+          },
+          "recent_date": {
+            "type": "number"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "ref": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

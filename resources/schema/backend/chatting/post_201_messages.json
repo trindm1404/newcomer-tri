@@ -1,0 +1,46 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "type": "object",
+      "required": [
+        "ChannelArn",
+        "MessageId",
+        "Status",
+        "SubChannelId"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "ChannelArn": {
+          "type": "string"
+        },
+        "MessageId": {
+          "type": "string"
+        },
+        "Status": {
+          "type": "object",
+          "required": [
+            "Value",
+            "Detail"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "Value": {
+              "type": "string"
+            },
+            "Detail": {
+              "type": "null"
+            }
+          }
+        },
+        "SubChannelId": {
+          "type": "null"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "properties": {
+    "data": {
+      "type": "object",
+      "required": [
+        "message_uid",
+        "channel_type",
+        "channel_id",
+        "created_date",
+        "updated_date",
+        "deleted_date"
+      ],
+      "properties": {
+        "message_uid": {
+          "type": "string"
+        },
+        "channel_type": {
+          "type": "integer"
+        },
+        "channel_id": {
+          "type": "integer"
+        },
+        "message_text": {
+          "type": "string"
+        },
+        "parent_uid": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "metadata": {
+          "type": "object",
+          "properties": {
+            "attachments": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string"
+                  },
+                  "size": {
+                    "type": "integer"
+                  },
+                  "file_id": {
+                    "type": "integer"
+                  },
+                  "ref": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "mentions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "email"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "message_marked": {
+          "type": "object",
+          "properties": {
+            "message_uid": {
+              "type": "string"
+            },
+            "channel_id": {
+              "type": "number"
+            },
+            "email": {
+              "type": "string"
+            },
+            "content": {
+              "type": "string"
+            },
+            "metadata": {
+              "type": "object"
+            },
+            "sent_time": {
+              "type": "number"
+            },
+            "created_date": {
+              "type": "number"
+            },
+            "updated_date": {
+              "type": "number"
+            },
+            "deleted_date": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    }
+  }
+}

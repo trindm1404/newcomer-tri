@@ -1,0 +1,32 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "is_creator",
+          "updated_date"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "is_creator": {
+            "type": "number"
+          },
+          "updated_date": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  }
+}

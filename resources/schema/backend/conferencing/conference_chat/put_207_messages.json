@@ -1,0 +1,44 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "type": "array",
+      "additionalProperties": false,
+      "items" : {
+        "type": "object",
+        "required": [
+          "internal_channel_id",
+          "internal_channel_type",
+          "internal_message_uid",
+          "msg",
+          "status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "internal_channel_id": {
+            "type": "integer"
+          },
+          "internal_channel_type": {
+            "type": "integer"
+          },
+          "internal_message_uid": {
+            "type": "string"
+          },
+          "msg": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "id": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  }
+}

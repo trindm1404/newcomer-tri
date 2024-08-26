@@ -1,0 +1,95 @@
+{
+  "type": "object",
+  "required": [
+    "data",
+    "error"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "type": "array",
+      "additionalItems": false,
+      "items": {
+        "type": "object",
+        "required": [
+          "bookmark_data",
+          "uid",
+          "order_number",
+          "order_update_time",
+          "created_date",
+          "updated_date",
+          "id"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "bookmark_data": {
+            "type": "string"
+          },
+          "real_filename": {
+            "type": ["string", "null"]
+          },
+          "uid": {
+            "type": "string"
+          },
+          "order_number": {
+            "type": "number"
+          },
+          "order_update_time": {
+            "type": "number"
+          },
+          "created_date": {
+            "type": "number"
+          },
+          "updated_date": {
+            "type": "number"
+          },
+          "id": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "error": {
+      "type": "object",
+      "required": [
+        "errors"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "errors": {
+          "type": "array",
+          "additionalItems": false,
+          "items": {
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "attributes"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "attributes": {
+                "type": "object",
+                "required": [
+                  "bookmark_data"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "bookmark_data": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

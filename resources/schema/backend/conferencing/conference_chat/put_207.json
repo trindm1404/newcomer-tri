@@ -1,0 +1,102 @@
+{
+  "type": "object",
+  "required": [
+    "data",
+    "error"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "type": "array",
+      "additionalItems": false,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "updated_date",
+          "room_url",
+          "vip",
+          "email",
+          "is_creator",
+          "uid",
+          "created_date",
+          "revoke_time",
+          "channel_id"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "title": {
+            "type": "string"
+          },
+          "updated_date": {
+            "type": "number"
+          },
+          "room_url": {
+            "type": "string"
+          },
+          "vip": {
+            "type": "number"
+          },
+          "email": {
+            "type": "string"
+          },
+          "is_creator": {
+            "type": "number"
+          },
+          "uid": {
+            "type": "string"
+          },
+          "created_date": {
+            "type": "number"
+          },
+          "revoke_time": {
+            "type": "number"
+          },
+          "channel_id": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "error": {
+      "type": "object",
+      "required": [
+        "errors"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "errors": {
+          "type": "array",
+          "additionalItems": false,
+          "items": {
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "attributes"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "attributes": {
+                "type": "object",
+                "required": [],
+                "additionalProperties": true,
+                "properties": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

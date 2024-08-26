@@ -1,0 +1,49 @@
+{
+    "type": "object",
+    "required": [
+        "data"
+    ],
+    "additionalProperties": true,
+    "properties": {
+        "data": {
+            "type": "object",
+            "required": [
+                "created_date",
+                "updated_date",
+                "uid",
+                "filename",
+                "dir",
+                "ext",
+                "size",
+                "id"
+            ],
+            "additionalProperties": true,
+            "properties": {
+                "created_date": {
+                    "type": "number"
+                },
+                "updated_date": {
+                    "type": "number"
+                },
+                "uid": {
+                    "type": "string"
+                },
+                "filename": {
+                    "type": "string"
+                },
+                "dir": {
+                    "type": "string"
+                },
+                "ext": {
+                    "type": "string"
+                },
+                "size": {
+                    "type": "integer"
+                },
+                "id": {
+                    "type": "integer"
+                }
+            }
+        }
+    }
+}

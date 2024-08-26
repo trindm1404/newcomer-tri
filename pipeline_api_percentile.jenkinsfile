@@ -1,0 +1,193 @@
+def test_agent = "sing_agent"
+// def test_agent = "us_agent"
+// def test_agent = "macmini49.12_agent"
+pipeline {
+    agent {
+      label "${test_agent}"
+    }
+    environment {
+        ALLURE_DIR = "allure-result-${BUILD_TAG}"
+        ALLURE_DIR_PERCENTILE = "allure-result-percentile-${BUILD_TAG}"
+        SERVER = "https://allure-sing.flodev.net"
+
+        ENV = "qa" // "staging"
+        BRANCH = "${params.Branch}"
+        PREFIX = "auto763e90_pod1"
+    }
+    stages{
+        stage("Setup environment") {
+            steps {
+                script {
+                    currentBuild.displayName = "#${BUILD_NUMBER} | ${params.Method} | ${params.Endpoint}"
+                }
+                timeout(10) {
+                    waitUntil(initialRecurrencePeriod: 15000) {
+                        script {
+                            currentBuild.displayName = "#${BUILD_NUMBER} | ${params.Method} | ${params.Endpoint}"
+                            try {
+                                git url: 'git@github.com:LeftCoastLogic/auto-api.git',
+                                credentialsId: 'jenkins_agent_credential', branch: '$BRANCH'
+                                return true
+                            }
+                            catch (exception) {
+                                return false
+                            }
+                        }
+                    }
+                    sh label: "Set up Python3 virtual environment", script: """
+                        python3.12 -m venv flo-venv
+                        . flo-venv/bin/activate
+                        pip3 install -qr requirements.txt
+                    """
+                }
+            }
+        }
+        stage("Testing") {
+            steps{
+                script {
+                        def suite = params.Suite == "" ? "" : "/${params.Suite}"
+                        def endpoint = params.Endpoint.startsWith('/') ? params.Endpoint.minus('/') : params.Endpoint
+                        endpoint = endpoint.replace("-", "_")
+
+                        def API = "/${endpoint.split("/")[0]}"
+                        def sub_API = ""
+                        def method = "test_${params.Method.toLowerCase()}"
+
+                        if (endpoint.contains("/")) {
+                            sub_API = endpoint.split("/")[1]
+                            method = "${method}_${sub_API}"
+                        }
+
+                        method = params.Method.toLowerCase() == "all" ? "" : "/${method}.py"
+
+                        for (int i = 1; i <= params.Run.toInteger(); i++) {
+                            def allure_dir = env.ALLURE_DIR + "_" + i
+                            if (suite == "last_modified") {
+                                sh """
+                                    . flo-api-env/bin/activate
+                                    pytest tests/${params.Type} -m 'last_modified' --user=${env.PREFIX}_${BUILD_NUMBER}_${i} --env=${env.ENV} --alluredir=${allure_dir} || true
+                                """
+                            }
+                            else {
+                                sh """
+                                    . flo-api-env/bin/activate
+                                    pytest tests/${params.Type}${suite}${API}${method} ${params.Option} --user=${env.PREFIX}_${BUILD_NUMBER}_${i} --env=${env.ENV} --alluredir=${allure_dir} || true
+
+                                """
+                            }
+                        }
+                    }
+                }
+        }
+        stage("Collect Result") {
+            steps {
+                script {
+                    def data = ''
+                    for (int i = 1; i <= params.Run.toInteger(); i++) {
+                        def allure_dir = env.ALLURE_DIR + "_" + i
+                        dir("$WORKSPACE") {
+                            if (["us_agent", "sing_agent"].contains(test_agent) == true) {
+                                sh """
+                                    /home/jenkins/tools/ru.yandex.qatools.allure.jenkins.tools.AllureCommandlineInstallation/allure-2138/allure-2.13.8/bin/allure generate ${allure_dir} -c -o /home/jenkins/workspace/${JOB_NAME}/allure-report-${i}
+                                """
+                            }
+                            else {
+                                sh """
+                                    allure generate ${allure_dir} -c -o /Users/jenkins/workspace/${JOB_NAME}/allure-report-${i}
+                                """
+                            }
+                            sh """
+                                cp -rf resources/allure_custom_41/* allure-report-${i}
+                                tar -czf ${BUILD_TAG}-allure-report.tar.gz allure-report-${i}
+                            """
+                            stash includes: "${BUILD_TAG}-allure-report.tar.gz", name: 'allure-report-' + i
+                            sh """
+                                rm ${BUILD_TAG}-allure-report.tar.gz
+                            """
+                        }
+                        data += "${env.SERVER}/${BUILD_TAG}-${i}\n"
+                    }
+                    sh """
+                        rm -rf allure-result-*
+                    """
+                    writeFile(file: 'allure-link.txt', text: data)
+                }
+            }
+        }
+        stage("Attach Report") {
+            agent {
+                label "sing_agent"
+            }
+            steps {
+                script {
+                    for (int i = 1; i <= params.Run.toInteger(); i++) {
+                        def allure_dir = env.ALLURE_DIR + "_" + i
+                        dir("/var/www/allure/${BUILD_TAG}-${i}") {
+                            unstash 'allure-report-' + i
+                            sh """
+                                tar -xzf ${BUILD_TAG}-allure-report.tar.gz
+                                mv allure-report-${i}/* .
+                                rm -rf ${BUILD_TAG}-allure-report.tar.gz
+                            """
+                        }
+                    }
+                    // Add users to clean data file
+                    dir("/home/jenkins/workspace") {
+                        def fileEnv = "${env.ENV}"
+                        def fileName = "clean_data-${fileEnv}.txt"
+                        def userList = ""
+                        // Get data in file if it exists
+                        if (fileExists("${fileName}")) {
+                            userList += readFile(file: fileName)
+                        }
+                        
+                        // Append new data if it is not exists
+                        for (int i = 1; i <= params.Run.toInteger(); i++) {
+                            if (!userList.contains("${env.PREFIX}_${BUILD_NUMBER}_${i}")) {
+                                userList += "${env.PREFIX}_${BUILD_NUMBER}_${i}\n"
+                            }
+                        }
+                        
+                        // Re-write the file
+                        writeFile(file: fileName, text: userList)
+                    }
+                }
+            }
+        }
+        stage("Percentiles") {
+            steps {
+                script {
+                    sh """
+                        . flo-api-env/bin/activate
+                        pytest tests/test_percentile.py --percentile="${params.Benchmark}, ${params.Percentile}" --alluredir=${env.ALLURE_DIR_PERCENTILE} || true
+                    """
+                }
+            }
+        }
+        stage("Publish Report") {
+            steps {
+                script {
+                    dir("$WORKSPACE") {
+                        allure([
+                            includeProperties: false,
+                            jdk: '',
+                            properties: [],
+                            reportBuildPolicy: 'ALWAYS',
+                            results: [[path: "${env.ALLURE_DIR_PERCENTILE}"]]
+                        ])
+                    }
+                    sh """
+                        cp -rf resources/allure_custom_41/* allure-report
+                        zip -r allure-report.zip allure-report
+                    """
+
+                    archiveArtifacts artifacts: "allure-report.zip"
+
+                    sh """
+                        rm -rf allure*
+                    """
+                }
+            }
+        }
+    }
+}

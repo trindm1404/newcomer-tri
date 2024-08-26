@@ -1,0 +1,131 @@
+{
+  "data": {
+    "type": "object",
+    "required": [
+      "data"
+    ],
+    "properties": {
+      "data": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "created_date",
+            "updated_date",
+            "id",
+            "collection_id",
+            "calendar_uri",
+            "access",
+            "shared_status",
+            "shared_email",
+            "contact_uid",
+            "contact_href",
+            "account_id"
+          ],
+          "properties": {
+            "created_date": {
+              "type": "number"
+            },
+            "updated_date": {
+              "type": "number"
+            },
+            "id": {
+              "type": "number"
+            },
+            "collection_id": {
+              "type": "number"
+            },
+            "calendar_uri": {
+              "type": "string"
+            },
+            "access": {
+              "type": "number"
+            },
+            "shared_status": {
+              "type": "number"
+            },
+            "shared_email": {
+              "type": "string"
+            },
+            "contact_uid": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "contact_href": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "account_id": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "additionalProperties": false
+  },
+  "fields": {
+    "type": "object",
+    "required": [
+      "data"
+    ],
+    "properties": {
+      "data": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+          ],
+          "properties": {
+            "created_date": {
+              "type": "number"
+            },
+            "updated_date": {
+              "type": "number"
+            },
+            "id": {
+              "type": "number"
+            },
+            "collection_id": {
+              "type": "number"
+            },
+            "calendar_uri": {
+              "type": "string"
+            },
+            "access": {
+              "type": "number"
+            },
+            "shared_status": {
+              "type": "number"
+            },
+            "shared_email": {
+              "type": "string"
+            },
+            "contact_uid": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "contact_href": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "account_id": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "additionalProperties": false
+  }
+}

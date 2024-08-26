@@ -1,0 +1,57 @@
+{
+  "type": "object",
+  "required": [
+    "code",
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "code": {
+      "type": "string"
+    },
+    "data": {
+      "type": "object",
+      "required": [
+        "version",
+        "checksum",
+        "release_note",
+        "build_number",
+        "os_support",
+        "link_download",
+        "length",
+        "release_time",
+        "message"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "type": "string"
+        },
+        "checksum": {
+          "type": "string"
+        },
+        "release_note": {
+          "type": ["string", "null"]
+        },
+        "build_number": {
+          "type": "integer"
+        },
+        "os_support": {
+          "type": "string"
+        },
+        "link_download": {
+          "type": "string"
+        },
+        "length": {
+          "type": "integer"
+        },
+        "release_time": {
+          "type": "number"
+        },
+        "message": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

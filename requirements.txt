@@ -1,0 +1,26 @@
+pytest
+pytest-check == 2.2.2
+pytest-sugar
+pytest-mimesis
+pytest-order
+pycryptodome
+pyyaml
+vobject
+requests
+colorlog
+allure-pytest
+jsonschema
+mimesis
+numpy == 1.26.4
+flake8
+black
+pyjsonpath
+tqdm
+pytest-xdist
+websockets
+certifi
+python-socketio[client]
+Pillow
+opencv-python == 4.9.0.80
+pyotp
+pyzbar

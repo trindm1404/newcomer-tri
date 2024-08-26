@@ -1,0 +1,152 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "type": "array",
+      "additionalItems": false,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "calendar_uri",
+          "parent_id",
+          "name",
+          "created_date",
+          "updated_date",
+          "color",
+          "type",
+          "due_date",
+          "flag",
+          "is_hide",
+          "alerts",
+          "recent_time",
+          "kanban_mode",
+          "is_trashed",
+          "is_expand",
+          "view_mode",
+          "icon"
+        ],
+        "additionalProperties": false,
+        "properties": {
+            "id": {
+              "type": "integer"
+            },
+            "calendar_uri": {
+              "type": "string"
+            },
+            "parent_id": {
+              "type": "integer"
+            },
+            "name": {
+              "type": "string"
+            },
+            "created_date": {
+              "type": "number"
+            },
+            "updated_date": {
+              "type": "number"
+            },
+            "color": {
+              "type": "string"
+            },
+            "type": {
+              "type": "integer"
+            },
+            "due_date": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "flag": {
+              "type": "integer"
+            },
+            "is_hide": {
+              "type": "integer"
+            },
+            "alerts": {
+              "type": ["array", "null"],
+              "items": {
+                "type": "object",
+                "required": [
+                  "uid",
+                  "action",
+                  "trigger",
+                  "description"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "uid": {
+                    "type": "string"
+                  },
+                  "action": {
+                    "type": "string"
+                  },
+                  "trigger": {
+                    "type": "object",
+                    "required": [
+                      "days",
+                      "past",
+                      "hours",
+                      "weeks",
+                      "minutes",
+                      "seconds"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "days": {
+                        "type": "integer"
+                      },
+                      "past": {
+                        "type": "boolean"
+                      },
+                      "hours": {
+                        "type": "integer"
+                      },
+                      "weeks": {
+                        "type": "integer"
+                      },
+                      "minutes": {
+                        "type": "integer"
+                      },
+                      "seconds": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "description": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "recent_time": {
+              "type": "number"
+            },
+            "kanban_mode": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "is_trashed": {
+              "type": "integer"
+            },
+            "is_expand": {
+              "type": "integer"
+            },
+            "view_mode": {
+              "type": "integer"
+            },
+            "icon": {
+              "type": "string"
+            }
+          }
+      }
+    }
+  }
+}

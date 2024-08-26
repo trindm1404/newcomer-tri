@@ -1,0 +1,139 @@
+{
+  "type": "object",
+  "required": [
+    "code",
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "code": {
+      "type": "integer"
+    },
+    "data": {
+      "type": "object",
+      "required": [
+        "configured_acc",
+        "used_storage",
+        "versions",
+        "groups"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "configured_acc": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "user_income",
+              "account_type"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "user_income": {
+                "type": "string"
+              },
+              "account_type": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "used_storage": {
+          "type": "object",
+          "required": [
+            "message",
+            "event",
+            "todo",
+            "note",
+            "contact"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "message": {
+              "type": "integer"
+            },
+            "event": {
+              "type": "integer"
+            },
+            "todo": {
+              "type": "integer"
+            },
+            "note": {
+              "type": "integer"
+            },
+            "contact": {
+              "type": "integer"
+            }
+          }
+        },
+        "versions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "tracking_app"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "tracking_app": {
+                "type": "object",
+                "required": [
+                  "app_version",
+                  "build_number",
+                  "flo_version",
+                  "name",
+                  "last_used_date"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "app_version": {
+                    "type": "string"
+                  },
+                  "build_number": {
+                    "type": "string"
+                  },
+                  "flo_version": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "last_used_date": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "name",
+              "description",
+              "group_type"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "number"
+              },
+              "name": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "group_type": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

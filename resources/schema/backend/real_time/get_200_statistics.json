@@ -1,0 +1,35 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "properties": {
+    "data": {
+      "type": "object",
+      "required": [
+        "message_size_usage",
+        "message_count",
+        "channel_count",
+        "created_date",
+        "updated_date"
+      ],
+      "properties": {
+        "message_size_usage": {
+          "type": "integer"
+        },
+        "message_count": {
+          "type": "integer"
+        },
+        "channel_count": {
+          "type": "integer"
+        },
+        "created_date": {
+          "type": "number"
+        },
+        "updated_date": {
+          "type": "number"
+        }
+      }
+    }
+  }
+}

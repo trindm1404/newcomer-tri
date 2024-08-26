@@ -1,0 +1,32 @@
+{
+  "type": "object",
+  "required": [
+    "code",
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "code": {
+      "type": "integer"
+    },
+    "data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "verify_code",
+          "time_code_expire"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "verify_code": {
+            "type": "string"
+          },
+          "time_code_expire": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  }
+}

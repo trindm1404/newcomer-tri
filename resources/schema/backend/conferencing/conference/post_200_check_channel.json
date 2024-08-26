@@ -1,0 +1,81 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "participants",
+          "id",
+          "room_url",
+          "vip",
+          "email",
+          "is_creator",
+          "uid",
+          "title",
+          "share_title",
+          "created_date",
+          "updated_date",
+          "revoke_time",
+          "channel_id"
+        ],
+        "properties": {
+          "participants": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "email"
+              ],
+              "properties": {
+                "email": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "id": {
+            "type": "integer"
+          },
+          "room_url": {
+            "type": "string"
+          },
+          "vip": {
+            "type": "integer"
+          },
+          "email": {
+            "type": "string"
+          },
+          "is_creator": {
+            "type": "integer"
+          },
+          "uid": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "share_title": {
+            "type": "string"
+          },
+          "created_date": {
+            "type": "number"
+          },
+          "updated_date": {
+            "type": "number"
+          },
+          "revoke_time": {
+            "type": "integer"
+          },
+          "channel_id": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,264 @@
+{
+  "type": "object",
+  "required": [
+    "data",
+    "error"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "color": {
+            "title": "Color",
+            "type": "string"
+          },
+          "calendar_uri": {
+            "title": "Calendar Uri",
+            "type": "string"
+          },
+          "parent_id": {
+            "title": "Parent Id",
+            "type": "integer"
+          },
+          "type": {
+            "title": "Type",
+            "type": "integer"
+          },
+          "due_date": {
+            "title": "Due Date",
+            "type": "number"
+          },
+          "flag": {
+            "$ref": "#/$defs/BoolIntEnum"
+          },
+          "is_hide": {
+            "$ref": "#/$defs/BoolIntEnum"
+          },
+          "alerts": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/$defs/AlertsSchema"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Alerts"
+          },
+          "recent_time": {
+            "title": "Recent Time",
+            "type": "number"
+          },
+          "kanban_mode": {
+            "$ref": "#/$defs/BoolIntEnum"
+          },
+          "is_trashed": {
+            "$ref": "#/$defs/BoolIntEnum"
+          },
+          "is_expand": {
+            "$ref": "#/$defs/BoolIntEnum"
+          },
+          "view_mode": {
+            "$ref": "#/$defs/BoolIntEnum"
+          },
+          "icon": {
+            "title": "Icon",
+            "type": "string"
+          },
+          "realtime_channel": {
+            "title": "Realtime Channel",
+            "type": "string"
+          },
+          "ref": {
+            "title": "Ref",
+            "type": "string"
+          },
+          "created_date": {
+            "title": "Created Date",
+            "type": "number"
+          },
+          "updated_date": {
+            "title": "Updated Date",
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "color",
+          "calendar_uri",
+          "parent_id",
+          "type",
+          "due_date",
+          "flag",
+          "is_hide",
+          "alerts",
+          "recent_time",
+          "kanban_mode",
+          "is_trashed",
+          "is_expand",
+          "view_mode",
+          "icon",
+          "realtime_channel",
+          "created_date",
+          "updated_date"
+        ],
+        "title": "CollectionsSchema",
+        "type": "object"
+      }
+    },
+    "error": {
+      "additionalProperties": false,
+      "properties": {
+        "errors": {
+          "items": {
+            "$ref": "#/$defs/ErrorSingleSchema"
+          },
+          "title": "Errors",
+          "type": "array"
+        }
+      },
+      "required": [
+        "errors"
+      ],
+      "title": "ErrorMultipleSchema",
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "AlertsSchema": {
+      "properties": {
+        "uid": {
+          "title": "Uid",
+          "type": "string"
+        },
+        "action": {
+          "enum": [
+            "AUDIO",
+            "DISPLAY",
+            "EMAIL",
+            "PROCEDURE"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "trigger": {
+          "$ref": "#/$defs/TriggerSchema"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        }
+      },
+      "required": [
+        "uid",
+        "action",
+        "trigger",
+        "description"
+      ],
+      "title": "AlertsSchema",
+      "type": "object"
+    },
+    "BoolIntEnum": {
+      "enum": [
+        0,
+        1
+      ],
+      "title": "BoolIntEnum",
+      "type": "integer"
+    },
+    "TriggerSchema": {
+      "properties": {
+        "past": {
+          "title": "Past",
+          "type": "boolean"
+        },
+        "weeks": {
+          "title": "Weeks",
+          "type": "integer"
+        },
+        "days": {
+          "title": "Days",
+          "type": "integer"
+        },
+        "hours": {
+          "title": "Hours",
+          "type": "integer"
+        },
+        "minutes": {
+          "title": "Minutes",
+          "type": "integer"
+        },
+        "seconds": {
+          "title": "Seconds",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "past",
+        "weeks",
+        "days",
+        "hours",
+        "minutes",
+        "seconds"
+      ],
+      "title": "TriggerSchema",
+      "type": "object"
+    },
+    "ErrorSingleSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "title": "Code"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "attributes": {
+          "anyOf": [
+            {
+              "items": {},
+              "type": "array"
+            },
+            {
+              "type": "object"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Attributes"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "ErrorSingleSchema",
+      "type": "object"
+    }
+  }
+}

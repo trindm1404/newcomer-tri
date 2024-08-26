@@ -1,0 +1,99 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "message_id",
+          "account_id",
+          "object_type",
+          "emails",
+          "subject",
+          "status",
+          "time_send",
+          "time_tracking",
+          "replied_time",
+          "created_date",
+          "updated_date"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "message_id": {
+            "type": "string"
+          },
+          "account_id": {
+            "type": "integer"
+          },
+          "object_type": {
+            "type": "string"
+          },
+          "emails": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "email"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "email": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "subject": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "time_send": {
+            "type": "number"
+          },
+          "time_tracking": {
+            "type": "number"
+          },
+          "replied_time": {
+            "type": "number"
+          },
+          "created_date": {
+            "type": "number"
+          },
+          "updated_date": {
+            "type": "number"
+          },
+          "object_uid": {
+            "type": [
+              "object",
+              "string"
+            ],
+            "required": [
+              "uid",
+              "path"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "uid": {
+                "type": "integer"
+              },
+              "path": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

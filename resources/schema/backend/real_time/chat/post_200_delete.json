@@ -1,0 +1,45 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "type": "array",
+      "additionalProperties": false,
+      "items": {
+        "type": "object",
+        "required": [
+          "channel_id",
+          "channel_type",
+          "message_uid",
+          "created_date",
+          "updated_date",
+          "deleted_date"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "channel_id": {
+            "type": "integer"
+          },
+          "channel_type": {
+            "type": "integer"
+          },
+          "message_uid": {
+            "type": "string"
+          },
+          "created_date": {
+            "type": "number"
+          },
+          "updated_date": {
+            "type": "number"
+          },
+          "deleted_date": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  }
+}

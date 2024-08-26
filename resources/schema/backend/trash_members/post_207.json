@@ -1,0 +1,109 @@
+{
+  "type": "object",
+  "required": [
+    "data",
+    "error"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "data": {
+      "type": "array",
+      "additionalItems": true,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "object_type",
+          "object_href",
+          "created_date",
+          "updated_date",
+          "object_uid",
+          "sync_token",
+          "status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "object_id": {
+            "type": "number"
+          },
+          "object_type": {
+            "type": "string"
+          },
+          "object_href": {
+            "type": "string"
+          },
+          "created_date": {
+            "type": "number"
+          },
+          "updated_date": {
+            "type": "number"
+          },
+          "trash_time": {
+            "type": "number"
+          },
+          "object_uid": {
+            "type": "string"
+          },
+          "ref": {
+            "type": "string"
+          },
+          "sync_token": {
+            "type": "number"
+          },
+          "status": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "error": {
+      "type": "object",
+      "required": [
+        "errors"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "errors": {
+          "type": "array",
+          "additionalItems": true,
+          "items": {
+            "type": "object",
+            "required": [
+              "attributes",
+              "code",
+              "message"
+            ],
+            "additionalProperties": true,
+            "properties": {
+              "attributes": {
+                "type": "object",
+                "required": [
+                  "object_id",
+                  "object_type"
+                ],
+                "additionalProperties": true,
+                "properties": {
+                  "object_id": {
+                    "type": "number"
+                  },
+                  "object_type": {
+                    "type": "string"
+                  }
+                }
+              },
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

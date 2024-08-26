@@ -1,0 +1,56 @@
+{
+  "type": "object",
+  "required": [
+    "code",
+    "data"
+  ],
+  "properties": {
+    "code": {
+      "type": "integer"
+    },
+    "data": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "app_reg_id",
+              "app_alias",
+              "email_register",
+              "created_date",
+              "updated_date",
+              "app_name"
+            ],
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "app_reg_id": {
+                "type": "string"
+              },
+              "app_alias": {
+                "type": "string"
+              },
+              "email_register": {
+                "type": "string"
+              },
+              "created_date": {
+                "type": "integer"
+              },
+              "updated_date": {
+                "type": "integer"
+              },
+              "app_name": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  },
+  "additionalProperties": false
+}

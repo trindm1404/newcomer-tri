@@ -1,0 +1,64 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "is_creator",
+          "updated_date",
+          "created_date",
+          "channel_id",
+          "join_time",
+          "view_chat_history",
+          "created_by"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "email": {
+            "type": "string"
+          },
+          "is_creator": {
+            "type": "integer"
+          },
+          "updated_date": {
+            "type": "number"
+          },
+          "created_date": {
+            "type": "number"
+          },
+          "revoke_time": {
+            "type": "number"
+          },
+          "channel_id": {
+            "type": "integer"
+          },
+          "ref": {
+            "type": "string"
+          },
+          "join_time": {
+            "type": "number"
+          },
+          "view_chat_history": {
+            "type": "integer"
+          },
+          "created_by": {
+            "type": "string"
+          },
+          "phone_number": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

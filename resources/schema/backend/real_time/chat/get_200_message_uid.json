@@ -1,0 +1,109 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "properties": {
+    "data": {
+      "type": "object",
+      "required": [
+        "channel_id",
+        "message_uid",
+        "channel_type",
+        "email",
+        "message_marked",
+        "message_text",
+        "metadata",
+        "content_marked",
+        "deleted_date",
+        "parent_uid",
+        "reply_number",
+        "created_date",
+        "updated_date"
+      ],
+      "properties": {
+        "channel_id": {
+          "type": "integer"
+        },
+        "message_uid": {
+          "type": "string"
+        },
+        "channel_type": {
+          "type": "integer"
+        },
+        "email": {
+          "type": "string"
+        },
+        "message_marked": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "message_uid": {
+              "type": "string"
+            },
+            "channel_id": {
+              "type": "number"
+            },
+            "email": {
+              "type": "string"
+            },
+            "content": {
+              "type": "string"
+            },
+            "metadata": {
+              "type": "object"
+            },
+            "sent_time": {
+              "type": "number"
+            },
+            "created_date": {
+              "type": "number"
+            },
+            "updated_date": {
+              "type": "number"
+            }
+          }
+        },
+        "message_text": {
+          "type": "string"
+        },
+        "metadata": {
+          "type": "object",
+          "required": [],
+          "properties": {
+            "attachments": {
+              "type": "array"
+            },
+            "mentions": {
+              "type": "array"
+            }
+          }
+        },
+        "content_marked": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "deleted_date": {
+          "type": "integer"
+        },
+        "parent_uid": {
+          "type": "string"
+        },
+        "reply_number": {
+          "type": "integer"
+        },
+        "created_date": {
+          "type": "number"
+        },
+        "updated_date": {
+          "type": "number"
+        }
+      }
+    }
+  }
+}

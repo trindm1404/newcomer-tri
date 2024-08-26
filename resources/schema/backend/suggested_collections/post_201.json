@@ -1,0 +1,77 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "created_date",
+          "updated_date",
+          "collection_id",
+          "criterion_type",
+          "criterion_value",
+          "frequency_used",
+          "account_id",
+          "third_object_uid",
+          "third_object_type",
+          "object_type",
+          "group_id",
+          "id"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "created_date": {
+            "type": "number"
+          },
+          "updated_date": {
+            "type": "number"
+          },
+          "collection_id": {
+            "type": "number"
+          },
+          "criterion_type": {
+            "type": "number"
+          },
+          "criterion_value": {
+            "type": [
+              "string",
+              "array"
+            ]
+          },
+          "frequency_used": {
+            "type": "number"
+          },
+          "account_id": {
+            "type": "number"
+          },
+          "third_object_uid": {
+            "type": "string"
+          },
+          "third_object_type": {
+            "type": "number"
+          },
+          "object_type": {
+            "type": "string"
+          },
+          "group_id": {
+            "type": "number"
+          },
+          "id": {
+            "type": "number"
+          },
+          "action_time": {
+            "type": "number"
+          },
+          "ref": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

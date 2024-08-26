@@ -1,0 +1,53 @@
+{
+  "type": "object",
+  "required": [
+    "data_del"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "type": "array",
+      "additionalItems": false,
+      "items": {}
+    },
+    "data_del": {
+      "type": "array",
+      "additionalItems": false,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "item_id",
+          "item_uid",
+          "is_recovery",
+          "created_date",
+          "updated_date"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "item_id": {
+            "type": "integer"
+          },
+          "item_uid": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "is_recovery": {
+            "type": "integer"
+          },
+          "created_date": {
+            "type": "number"
+          },
+          "updated_date": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  }
+}

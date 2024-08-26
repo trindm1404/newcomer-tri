@@ -1,0 +1,42 @@
+<table align="center">
+    <tr>
+        <td><img alt=""
+                 height="70" src="https://d1hbpr09pwz0sk.cloudfront.net/logo_url/flo-by-floware-6699ebcf" style="display: block; margin-left: auto; margin-right: auto;"
+                 width="70"/></td>
+        <td><h2 style="text-align: center;"><strong>Summary</strong></h2></td>
+    </tr>
+</table>
+<ul style="line-height:100%; padding-left: 30px; padding-right: 5px">
+    <li>
+        <h3><span>Total tests: </span>{total_tests} (in {duration})</h3>
+    </li>
+    <li>
+        <h3><span style="color: #339966;">Passed: </span>{num_pass}</h3>
+    </li>
+    <li>
+        <h3><span style="color: #ff0000;">Failed: </span>{num_fail_total}</h3>
+        <ul style="font-size: 12px;">
+            <li>
+                <h3><span style="color: #ff0000;">Function: </span>{num_failed_by_function}</h3>
+            </li>
+            <li>
+                <h3><span style="color: #e67e22;">Broken test: </span>{num_failed_by_broken}</h3>
+            </li>
+            <li>
+                <h3><span style="color: #808080;">Response time &gt; 300ms: </span>{num_failed_by_known_bug}</h3>
+            </li>
+            <li>
+                <h3><span style="color: #d35ebe;">Response time &gt; 500ms: </span>{num_failed_by_perf}</h3>
+            </li>
+        </ul>
+    </li>
+</ul>
+<p align="center" style="margin: 0px 5px;">
+    <strong>
+        <a href="{allure_link}"
+           style="margin: 0!important; display: inline-block; font-size: 20px; line-height: 48px; padding: 0 15px; text-decoration: none; background-color: #3ae8b4; border-radius: 10px; border-spacing: 0; color: #ffffff!important;">View
+            Allure Report</a></strong></p>
+<p align="center" style="margin: 10px 5px;">
+    <span style="font-size: small;"><em>(Contact Automation team to get the credential for access)</em></span>
+</p>
+<p style="color: #808080; margin: 15px 5px;">Regards,<br/>Automation Team</p>

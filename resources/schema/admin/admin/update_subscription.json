@@ -1,0 +1,16 @@
+{
+  "type": "object",
+  "required": [
+    "code",
+    "description"
+  ],
+  "properties": {
+    "code": {
+      "type": "integer"
+    },
+    "description": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

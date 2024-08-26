@@ -1,0 +1,122 @@
+{
+  "type": "object",
+  "required": [
+    "data",
+    "error"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "type": "array",
+      "additionalItems": false,
+      "items": {
+        "type": "object",
+        "required": [
+          "title",
+          "share_title",
+          "room_url",
+          "updated_date",
+          "created_date",
+          "uid",
+          "revoke_time",
+          "id",
+          "vip",
+          "email",
+          "is_creator",
+          "channel_id",
+          "enable_chat_history",
+          "view_chat_history",
+          "last_used",
+          "realtime_channel"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "share_title": {
+            "type": "string"
+          },
+          "room_url": {
+            "type": "string"
+          },
+          "updated_date": {
+            "type": "number"
+          },
+          "created_date": {
+            "type": "number"
+          },
+          "uid": {
+            "type": "string"
+          },
+          "revoke_time": {
+            "type": "number"
+          },
+          "id": {
+            "type": "number"
+          },
+          "vip": {
+            "type": "number"
+          },
+          "email": {
+            "type": "string"
+          },
+          "is_creator": {
+            "type": "number"
+          },
+          "channel_id": {
+            "type": "number"
+          },
+          "enable_chat_history": {
+            "type": "integer"
+          },
+          "view_chat_history": {
+            "type": "integer"
+          },
+          "last_used": {
+            "type": "number"
+          },
+          "realtime_channel": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "error": {
+      "type": "object",
+      "required": [
+        "errors"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "errors": {
+          "type": "array",
+          "additionalItems": false,
+          "items": {
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "attributes"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "attributes": {
+                "type": "object",
+                "required": [],
+                "additionalProperties": true,
+                "properties": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

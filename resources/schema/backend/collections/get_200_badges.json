@@ -1,0 +1,24 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "properties": {
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_unread_chat",
+        "total_unread_notifications"
+      ],
+      "properties": {
+        "total_unread_chat": {
+          "type": "integer"
+        },
+        "total_unread_notifications": {
+          "type": "integer"
+        }
+      }
+    }
+  }
+}

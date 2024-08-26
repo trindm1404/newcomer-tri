@@ -1,0 +1,28 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "event_id"
+        ],
+        "properties": {
+          "event_id": {
+            "type": "string"
+          },
+          "event_desc": {
+            "type": "string"
+          },
+          "event_category": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,274 @@
+---
+# Collections
+collections_default_value: &col_default
+  parent_id: 0
+  due_date: 0
+  flag: 0
+  is_hide: 0
+  alerts:
+  recent_time: 0
+  kanban_mode: 0
+  is_trashed: 0
+  is_expand: 0
+  view_mode: 1
+
+collections:
+  - name: General
+    color: "#4986e7"
+    type: -1
+    <<: *col_default
+  - name: Play
+    color: "#cd74e6"
+    type: -2
+    <<: *col_default
+  - name: Home
+    color: "#16a765"
+    type: -3
+    <<: *col_default
+  - name: Work
+    color: "#ffad46"
+    type: -5
+    <<: *col_default
+  - name: Archive
+    color: "#d06b64"
+    type: 0
+    <<: *col_default
+
+# Setting
+setting:
+  default_cal: ''
+  timezone: America/Chicago
+  alert_default: 1
+  deadline: -1
+  number_stask: 5
+  total_duration: 21600
+  buffer_time: 900
+  hide_stask: 0
+  default_folder: ''
+  contact_display_name: 1
+  contact_display_inlist: 0
+  del_warning: 1
+  hide_future_task: 0
+  mail_auto_download_check: 0
+  mail_num_time_dont_auto_download: 6
+  mail_time_dont_auto_download: 1
+  mail_display_act_button: 0
+  number_mail_lines_preview: 4
+  mail_moving_check: 3
+  mail_size_dont_download: 10
+  show_nutshell: 1
+  send_invite: 0
+  from_email: ''
+  avatar: ''
+  m_show: 23
+  dw_show: 23
+  agenda_show: 23
+  signature: ''
+  filing_email: 0
+  theme_mode: 0
+  scroll_24h: 1
+  hide_done_todo: 1
+  indicate_done_todo: 0
+  todo_ask: 0
+  note_ask: 0
+  note_collection_id: 0
+  todo_collection_id: 0
+  clean_after_opening: 1
+
+setting_configuration:
+  working_time:
+    - day: "Mon"
+      iMin: 32400
+      iMax: 64800
+    - day: "Tue"
+      iMin: 32400
+      iMax: 64800
+    - day: "Wed"
+      iMin: 32400
+      iMax: 64800
+    - day: "Thu"
+      iMin: 32400
+      iMax: 64800
+    - day: "Fri"
+      iMin: 32400
+      iMax: 64800
+    - day: "Sat"
+      iMin: 32400
+      iMax: 64800
+    - day: "Sun"
+      iMin: 32400
+      iMax: 64800
+  week_start: 0
+  event_duration: 3600
+  alert_before: 0
+  default_alert_ade: 0
+  due_task: 0
+  default_alert_todo: 0
+  snooze_default: 900
+  task_duration: 1800
+
+# Kanbans
+kanbans_default_value: &kanban_default
+  archive_status: 0
+  show_done_todo: 0
+  add_new_obj_type: 0
+  archived_time: 0
+  kanban_type: 1
+  is_trashed: 0
+
+kanbans:
+  - &k_recently_added
+    name: Recently Added
+    color: "#007AFF"
+    sort_by_type: 3
+    <<: *kanban_default
+  - &k_email
+    name: Email
+    color: "#0074b3"
+    sort_by_type: 3
+    <<: *kanban_default
+  - &k_events
+    name: Events
+    color: "#f94956"
+    sort_by_type: 3
+    <<: *kanban_default
+  - &k_todos
+    name: ToDo's
+    color: "#7CCD2D"
+    sort_by_type: 0
+    <<: *kanban_default
+  - &k_contacts
+    name: Contacts
+    color: "#a0867d"
+    sort_by_type: 1
+    <<: *kanban_default
+  - &k_calls
+    name: Calls
+    color: "#49BB89"
+    sort_by_type: 3
+    <<: *kanban_default
+  - &k_notes
+    name: Notes
+    color: "#FFA834"
+    sort_by_type: 3
+    <<: *kanban_default
+  - &k_websites
+    name: Websites
+    color: "#B658DE"
+    sort_by_type: 3
+    <<: *kanban_default
+  - &k_files
+    name: Files
+    color: "#969696"
+    sort_by_type: 0
+    <<: *kanban_default
+
+kanbans_share_owner:
+  - name: Members
+    color: "#666666"
+    sort_by_type: 0
+    <<: *kanban_default
+  - &k_notifications
+    name: Notifications
+    color: "#49BB89"
+    sort_by_type: 3
+    <<: *kanban_default
+  - *k_recently_added
+  - *k_email
+  - *k_events
+  - *k_todos
+  - *k_contacts
+  - *k_calls
+  - *k_notes
+  - *k_websites
+  - *k_files
+
+kanbans_share_member:
+  - *k_notifications
+  - *k_recently_added
+  - *k_events
+  - *k_todos
+  - *k_calls
+  - *k_notes
+  - *k_websites
+
+# URLs bookmark
+urls_bookmark:
+  - url: https://www.wsj.com/asia
+    title: The Wall Street Journal & Breaking News, Business, Financial and Economic
+      News, World News and Video
+    is_trashed: 0
+    order_number: 1
+  - url: https://www.nytimes.com
+    title: The New York Times - Breaking News, World News & Multimedia
+    is_trashed: 0
+    order_number: 2
+  - url: https://www.yahoo.com/news
+    title: Yahoo News - Latest News & Headlines
+    is_trashed: 0
+    order_number: 3
+  - url: https://www.usatoday.com
+    title: 'USA TODAY: Latest World and US News  - USATODAY.com'
+    is_trashed: 0
+    order_number: 4
+  - url: https://sports.yahoo.com
+    title: Yahoo Sports | Sports News, Scores, Fantasy Games
+    is_trashed: 0
+    order_number: 5
+  - url: https://www.expedia.com
+    title: 'Expedia Travel: Search Hotels, Cheap Flights, Car Rentals & Vacations'
+    is_trashed: 0
+    order_number: 6
+  - url: https://www.dpreview.com
+    title: Digital Photography Review
+    is_trashed: 0
+    order_number: 7
+  - url: https://floware.com
+    title: Floware - Less Work More Flo
+    is_trashed: 0
+    order_number: 8
+  - url: https://www.apple.com/
+    title: Apple
+    is_trashed: 0
+    order_number: 9
+
+# System collections
+system_collections_default_value: &scs_default
+  sub_filter:
+  local_filter:
+  is_default: 1
+  enable_mini_month: 0
+  enable_quick_view: 0
+  show_mini_month: 1
+
+system_collections:
+  - name: Email
+    type: 1
+    <<: *scs_default
+  - name: Calendar
+    type: 2
+    <<: *scs_default
+  - name: ToDo's
+    type: 3
+    <<: *scs_default
+  - name: Contacts
+    type: 4
+    <<: *scs_default
+  - name: Calls
+    type: 10
+    <<: *scs_default
+  - name: Notes
+    type: 5
+    <<: *scs_default
+  - name: Websites
+    type: 6
+    <<: *scs_default
+  - name: Files
+    type: 7
+    <<: *scs_default
+  - name: Organizer
+    type: 8
+    <<: *scs_default
+  - name: Old Notification
+    type: 9
+    <<: *scs_default

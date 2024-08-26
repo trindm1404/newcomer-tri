@@ -1,0 +1,248 @@
+/* Nightly Job Information
+- Jobs: api-4.1-nightly-qa, api-4.1-nightly-staging
+- Discard old builds: Max 15 builds
+- Do not allow concurrent builds
+- Build Trigger: Build periodically
+    TZ=Asia/Ho_Chi_Minh
+    0 19 * * *
+- Pipeline script from SCM
+    Repository URL: git@github.com:LeftCoastLogic/auto-api.git
+    Credentials: jenkins_agent_credential
+    Branches to build: main-4.1
+    Script Path: pipeline_api_41_nightly.jenkinsfile
+*/
+
+if (JOB_NAME.contains("qa")) {
+    testEnv = "qa"
+} else if (JOB_NAME.contains("staging")) {
+    testEnv = "staging"
+} else {
+    testEnv = "dev"
+}
+
+def stageList = [
+    [user: 0, mark: "-m '(user0 or last_modified) and not new_ticket'", waitStart: 15],
+    [user: 1, mark: "-m '(user1 or user11) and not new_ticket'", waitStart: 0],
+    [user: 2, mark: "-m '(user2 or user3) and not new_ticket'", waitStart: 1],
+    [user: 4, mark: "-m 'user4 and not new_ticket'", waitStart: 2],
+    [user: 5, mark: "-m 'user5 and not new_ticket'", waitStart: 3],
+    [user: 6, mark: "-m 'user6 and not new_ticket'", waitStart: 4],
+    [user: 7, mark: "-m '(user7 or user8) and not new_ticket'", waitStart: 5],
+    [user: 8, mark: "-m '(user12) and not new_ticket'", waitStart: 6],
+]
+def testOptions = "--retries=6 --sleep=5 --clean_user"
+def envInfo = [
+    dev    : [
+        envSubject     : "Dev",
+        agentRunner    : "backend_agent",
+        gitBranch      : "main-4.1", // latest code
+        isParallelTest : true,
+        userPrefix     : params["userPrefix"] ?: "auto763e90_nl_130624",
+        emailRecipients: "flobackend_team@flomail.net,quangbv@flomail.net"
+    ],
+    qa     : [
+        envSubject     : "QA",
+        agentRunner    : "sing_agent",
+        gitBranch      : "main-4.1", // latest code
+        isParallelTest : true,
+        userPrefix     : params["userPrefix"] ?: "auto763e90_nl_130624",
+        emailRecipients: "qaautomation@flomail.net,flobackend_team@flomail.net"
+    ],
+    staging: [
+        envSubject     : "Staging",
+        agentRunner    : "us_agent",
+        gitBranch      : "main", // stable code
+        isParallelTest : false,
+        userPrefix     : params["userPrefix"] ?: "auto763e90_nl_090724",
+        emailRecipients: "qaautomation@flomail.net,flobackend_team@flomail.net,danielng@flomail.net,htmhanh2000@flomail.net"
+    ]
+]
+
+def gitBranch = envInfo[testEnv]["gitBranch"]
+def isParallelTest = envInfo[testEnv]["isParallelTest"]
+def userPrefix = envInfo[testEnv]["userPrefix"]
+def emailRecipients = envInfo[testEnv]["emailRecipients"]
+def emailSubject = "🔥 Report API 4.1 ${envInfo[testEnv]['envSubject']} - %s"
+
+def generateStages(stageInfo) {
+    def user = stageInfo["user"]
+    def mark = stageInfo["mark"]
+    def waitStart = stageInfo["waitStart"]
+    stage("User ${user}") {
+        def testCommand = "pytest tests/backend ${mark} --env=${TEST_ENV} --clean_data "
+        testCommand += "--user=${USER_PREFIX}_${user} ${TEST_OPTIONS} --alluredir=${ALLURE_RESULT_DIR}"
+
+        // 1st run test without the worker waiting
+        if (IS_PARALLEL_TEST == "true" && waitStart > 0) {
+            sleep time: waitStart, unit: "SECONDS"
+        }
+        timeout(time: 120, unit: "MINUTES") {
+            retry(2) {
+                try {
+                    sh "${testCommand} -k 'not worker'"
+                } catch (err) {
+                    unstable(message: "User ${user} is unstable")
+                }
+            }
+        }
+
+        // 2nd run test with the worker waiting
+        if (IS_PARALLEL_TEST == "true") {
+            sleep time: 30, unit: "SECONDS"
+        }
+        timeout(time: 120, unit: "MINUTES") {
+            retry(2) {
+                try {
+                    sh "${testCommand} -k 'worker'"
+                } catch (err) {
+                    unstable(message: "User ${user} worker is unstable")
+                }
+            }
+        }
+    }
+}
+
+pipeline {
+    agent { label envInfo[testEnv]["agentRunner"] }
+    environment {
+        // General variables
+        PATH = "flo-venv/bin:$PATH"
+        JOB_BUILD = "${JOB_NAME}-${BUILD_NUMBER}"
+        ALLURE_PATH = "/usr/share/nginx/html/allure/${JOB_BUILD}"
+        ALLURE_LINK = "http://auto.flodev.net/allure/${JOB_BUILD}"
+        ALLURE_RESULT_DIR = "allure-result-${JOB_BUILD}"
+        ALLURE_REPORT_DIR = "allure-report-${JOB_BUILD}"
+        // Convert Groovy parameters to environment variables as string for global usage
+        TEST_ENV = "${testEnv}"
+        IS_PARALLEL_TEST = "${isParallelTest}"
+        USER_PREFIX = "${userPrefix}"
+        TEST_OPTIONS = "${testOptions}"
+    }
+    stages {
+        stage("Prepare test env") {
+            steps {
+                timeout(10) {  // timeout to get source code in 10 minutes (often happens when the agent restarts)
+                    waitUntil(initialRecurrencePeriod: 15000) { // poll git every 15 seconds
+                        script {
+                            EXECUTION_TYPE = isParallelTest ? "parallel" : "sequential"
+                            currentBuild.displayName = "#${BUILD_NUMBER} | ${EXECUTION_TYPE}"
+                            try {
+                                git url: "git@github.com:LeftCoastLogic/auto-api.git",
+                                    branch: gitBranch, credentialsId: "jenkins_agent_credential"
+                                return true
+                            }
+                            catch (err) {
+                                return false
+                            }
+                        }
+                    }
+                    sh label: "Set up Python3 virtual environment", script: """
+                        python3.12 -m venv flo-venv
+                        pip3 install -qr requirements.txt
+                    """
+                }
+            }
+        }
+        stage("Execute test") {
+            steps {
+                script {
+                    sh "rm -rf allure*"
+                    if (isParallelTest) {
+                        def parallelStages = [:]
+                        stageList.each { p -> parallelStages["User ${p["user"]}"] = { generateStages(p) } }
+                        parallel parallelStages
+                    } else {
+                        stageList.each { p -> generateStages(p) }
+                    }
+                }
+            }
+        }
+        stage("Attach report") {
+            steps {
+                script {
+                    dir(WORKSPACE) {
+                        // Customize the Allure test environment properties
+                        def props = """
+                            Environment=${TEST_ENV.toUpperCase()}
+                            Execution_type=${EXECUTION_TYPE.capitalize()}
+                            Worker_waiting=True
+                            User_prefix=${USER_PREFIX}
+                        """
+                        writeFile file: "${ALLURE_RESULT_DIR}/environment.properties", text: props.trim().stripIndent()
+
+                        /* Generate the Allure report, this plugin will do:
+                        - Input : the path to the test results directory (e.g, '/home/jenkins/workspace/<job_name>/allure-results-<job_name>-15')
+                        - Output:
+                          . Include additional files into the results directory ('environment.properties', 'executor.json', 'testrun.json')
+                          . Copy the 'history' directory which is extracted from the available artifact 'allure-report.zip in' the nearest build.
+                          . Generate Allure report directory named 'allure-report' at the executed agent
+                          . Create a Build Artifact named 'allure-report.zip' on Jenkins master job build number
+                            at location: /var/lib/jenkins/jobs/<job_name>/builds/<build_number>/archive/allure-report.zip
+                          . Create an Allure report link having history trend on Jenkins job build number
+                        */
+                        allure([
+                            includeProperties: false,
+                            jdk              : "",
+                            properties       : [],
+                            reportBuildPolicy: "ALWAYS",
+                            results          : [[path: "${ALLURE_RESULT_DIR}"]] // the path to the test result directory
+                        ])
+
+                        sh """
+                            cp -rf resources/allure_custom_41/* allure-report
+                            tar -czf ${ALLURE_REPORT_DIR}.tar.gz allure-report
+                        """
+                        stash includes: "${ALLURE_REPORT_DIR}.tar.gz", name: "allure-report"
+                    }
+                }
+            }
+        }
+        stage("Publish report") {
+            agent { label "master" }
+            steps {
+                script {
+                    dir(ALLURE_PATH) {
+                        unstash "allure-report"
+                        def buildNumber = "${BUILD_NUMBER}".toInteger()
+                        sh """
+                            tar -xzf ${ALLURE_REPORT_DIR}.tar.gz
+                            mv allure-report/* .
+                            rm -rf allure*
+                            # Remove old builds and keep 20 latest builds
+                            rm -rf ../${JOB_NAME}-${buildNumber - 20}
+                            rm -rf ../${JOB_NAME}-${buildNumber - 20}@tmp
+                        """
+                    }
+                    // Create a new text file to contain the users list for cleaning up their data
+                    dir("/home/jenkins") {
+                        def fileName = "api_clean_user_data_${testEnv}.txt"
+                        def userList = ""
+                        // Read existing user data
+                        if (fileExists("${fileName}")) {
+                            userList += readFile(file: fileName)
+                        }
+                        // Append new user data
+                        stageList.each { p ->
+                            if (!userList.contains("${p['user']}")) {
+                                userList += "${USER_PREFIX}_${p['user']}\n"
+                            }
+                        }
+                        // Update the file content
+                        writeFile file: fileName, text: userList
+                    }
+                }
+            }
+        }
+        stage("Email report") {
+            steps {
+                script {
+                    sh """
+                        pytest tests/test_send_email_report.py --env=${TEST_ENV} --subject='${emailSubject}' \
+                            --report_to='${emailRecipients}' --allure_link=${ALLURE_LINK} || true
+                        rm -rf allure-*
+                    """
+                }
+            }
+        }
+    }
+}

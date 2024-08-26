@@ -1,0 +1,29 @@
+{
+  "type": "object",
+  "required": [
+    "avatarUrl",
+    "code",
+    "error"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "avatarUrl": {
+      "type": "string"
+    },
+    "code": {
+      "type": "integer"
+    },
+    "error": {
+      "type": "object",
+      "required": [
+        "message"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "message": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

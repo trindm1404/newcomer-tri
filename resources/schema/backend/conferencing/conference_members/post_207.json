@@ -1,0 +1,112 @@
+{
+  "type": "object",
+  "required": [
+    "data",
+    "error"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "email",
+          "is_creator",
+          "updated_date",
+          "created_date",
+          "channel_id",
+          "join_time",
+          "view_chat_history",
+          "created_by"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "email": {
+            "type": "string"
+          },
+          "is_creator": {
+            "type": "integer"
+          },
+          "updated_date": {
+            "type": "number"
+          },
+          "created_date": {
+            "type": "number"
+          },
+          "revoke_time": {
+            "type": "number"
+          },
+          "channel_id": {
+            "type": "integer"
+          },
+          "join_time": {
+            "type": "number"
+          },
+          "view_chat_history": {
+            "type": "integer"
+          },
+          "created_by": {
+            "type": "string"
+          },
+          "phone_number": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "error": {
+      "type": "object",
+      "required": [
+        "errors"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "errors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "attributes"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "attributes": {
+                "type": "object",
+                "required": [
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "channel_id": {
+                    "type": "integer"
+                  },
+                  "email": {
+                    "type": "string"
+                  },
+                  "is_creator": {
+                    "type": "integer"
+                  },
+                  "phone_number": {
+                      "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

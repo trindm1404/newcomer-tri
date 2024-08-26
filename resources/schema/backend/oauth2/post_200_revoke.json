@@ -1,0 +1,21 @@
+{
+    "type": "object",
+    "required": [
+        "data"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "data": {
+            "type": "object",
+            "required": [
+                "is_revoke"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "is_revoke": {
+                    "type": "boolean"
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,62 @@
+[
+ {
+   "name": "Failed status code!",
+   "traceRegex": ".*Failed status code.*",
+   "messageRegex": ".*Failed status code.*",
+   "matchedStatuses": ["failed"]
+ },
+ {
+   "name": "Failed schema!",
+   "traceRegex": ".*Failed schema.*",
+   "messageRegex": ".*Failed schema.*",
+   "matchedStatuses": ["failed"]
+ },
+ {
+   "name": "Failed data compare!",
+   "traceRegex": ".*Failed data compare.*",
+   "messageRegex": ".*Failed data compare.*",
+   "matchedStatuses": ["failed"]
+ },
+ {
+   "name": "Failed duplicate data!",
+   "traceRegex": ".*Failed duplicate data.*",
+   "messageRegex": ".*Failed duplicate data.*",
+   "matchedStatuses": ["failed"]
+ },
+ {
+   "name": "Failed fields in data!",
+   "traceRegex": ".*Failed fields in data.*",
+   "messageRegex": ".*Failed fields in data.*",
+   "matchedStatuses": ["failed"]
+ },
+ {
+   "name": "Failed OAuth2!",
+   "traceRegex": ".*Failed OAuth2.*",
+   "messageRegex": ".*Failed OAuth2.*",
+   "matchedStatuses": ["failed"]
+ },
+ {
+   "name": "Failed SabreDAV!",
+   "traceRegex": ".*Failed SabreDAV.*",
+   "messageRegex": ".*Failed SabreDAV.*",
+   "matchedStatuses": ["failed"]
+ },
+ {
+   "name": "Server error!",
+   "traceRegex": ".*Server error.*",
+   "messageRegex": ".*Server error.*",
+   "matchedStatuses": ["failed"]
+ },
+ {
+   "name": "Timed out error!",
+   "traceRegex": ".*Timed out error.*",
+   "messageRegex": ".*Timed out error.*",
+   "matchedStatuses": ["failed"]
+ },
+ {
+   "name": "Failed Prerequisite data!",
+   "traceRegex": ".*Failed Prerequisite data.*",
+   "messageRegex": ".*Failed Prerequisite data.*",
+   "matchedStatuses": ["failed"]
+ }
+]

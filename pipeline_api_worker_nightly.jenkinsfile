@@ -1,0 +1,313 @@
+def test_env = params.Environment ? params.Environment : "staging" // (available values: 4.1: ['staging', 'qa'], 4.0: ['staging40', 'qa40'])
+def test_api = params.API ? params.API : "backend"
+def test_options = "--retries=3 --sleep=5 --clean_user"
+
+def parallel_run = params.Parallel ? params.Parallel : "false"
+def worker_run = params.Worker ? params.Worker : "false"
+def send_report = params.SendReport ? params.SendReport : "false"
+
+def branch_type = "Worker"
+def report_to = "quangbv@flomail.net"
+def user_prefix = "auto763e90_wk_130524"
+
+def data = ""
+def stageList = []
+def workerList =  [
+    "last_modified": [user: 'lm', mark: "last_modified"],
+    "manual_rules": [user: 'mr', mark: "manual_rules"],
+    "delete_links_objects": [user: 'dlo', mark: "delete_links_objects"],
+    "trash": [user: 't', mark: "trash"],
+    "third_party_account": [user: 'tpa', mark: "third_party_account"],
+    "report_cache_user": [user: 'rcu', mark: "report_cache_user"],
+    "kanban": [user: 'k', mark: "kanban"],
+    "delete_collection": [user: 'dc', mark: "delete_collection"],
+    "delete_objects": [user: 'do', mark: "delete_objects"],
+    "common": [user: 'c', mark: "common"],
+    "sort_objects": [user: 'so', mark: "sort_objects"],
+    "upload_file": [user: 'uf', mark: "upload_file"]
+]
+
+for (worker in worker_run.split(",")) {
+    stageList.add(workerList[worker])
+}
+
+def generateStage(user, mark) {
+    stage("Worker ${mark}") {
+        timeout(time: 2, unit: "HOURS") {
+            retry(2) {
+                script {
+                    def url_v4 = params.url_v4 ? "--url_v4='${params.url_v4}'" : ""
+                    if ("${env.TEST}".contains("40")) {
+                        run_mark = "'${mark} and not v41'"
+                    }
+                    else {
+                        run_mark = "'${mark}'"
+                    }
+                    
+                    try {
+                        sh """
+                            . flo-venv/bin/activate
+                            pytest tests/backend/ -m ${run_mark} --user=${env.USER_PREFIX}_${user} ${url_v4} ${env.OPTIONS} --env=${env.TEST} --alluredir=${env.ALLURE_DIR}-${mark} || true
+                        """
+                    } catch (err) {
+                        unstable(message: "Worker ${mark} is unstable")
+                    }
+                }
+            }
+        }
+    }
+}
+
+pipeline {
+    environment {
+        SERVER = "http://172.16.49.10:8080/allure"
+        SERVER_PUBLIC = "https://allure-sing.flodev.net"
+        ALLURE_DIR = "allure-result-${BUILD_TAG}"
+        ALLURE_DIR_WORKER = "allure-result-worker-${BUILD_TAG}"
+        ALLURE_LINK = "https://allure-sing.flodev.net/${BUILD_TAG}"
+        SUBJECT = "Report Worker 4.2 QA - %s"
+
+        TEST = "${test_env}"
+        API = "${test_api}"
+        PARALLEL = "${parallel_run}"
+        WORKER = "${worker_run}"
+        SEND_REPORT = "${send_report}"
+        REPORT_TO = "${report_to}"
+
+        USER_PREFIX = "${user_prefix}"
+        OPTIONS = "${test_options}"
+    }
+    agent {
+        label test_env.contains("staging") ? "us_agent" : test_env.contains("qa") ? "sing_agent" : "macmini49.12_agent"
+    }
+    stages {
+        stage("Checkout source") {
+            steps {
+                script {
+                    currentBuild.displayName = "#${BUILD_NUMBER} | ${params.Environment}"
+                }
+                timeout(10) {  // Timeout to get source code in 10 minutes
+                    waitUntil(initialRecurrencePeriod: 15000) {  // Poll git every 15 seconds
+                        script {
+                            try {
+                                git url: 'git@github.com:LeftCoastLogic/auto-api.git',
+                                credentialsId: 'jenkins_agent_credential', branch: 'main-4.1'
+                                return true
+                            }
+                            catch (exception) {
+                                return false
+                            }
+                        }
+                    }
+                    sh label: "Set up Python3 virtual environment", script: """
+                        python3.12 -m venv flo-venv
+                        . flo-venv/bin/activate
+                        pip3 install -qr requirements.txt
+                    """
+                }
+            }
+        }
+        stage("Execute tests") {
+            steps {
+                script {
+                    def parallelStages = [:]
+                    stageList.each { p ->
+                        parallelStages["Worker ${p["mark"]}"] = {
+                            generateStage(p["user"], p["mark"])
+                        }
+                    }
+                    parallel parallelStages
+                }
+            }
+        }
+        stage("Collect Result") {
+            steps {
+                script {
+                    dir("$WORKSPACE") {
+                        sh """
+                            tar -czf allure_custom_41.tar.gz resources/allure_custom_41
+                        """
+                        stash includes: "allure_custom_41.tar.gz", name: "allure_custom_41"
+                        sh """
+                            rm allure_custom_41.tar.gz
+                        """
+                    }
+                    stageList.each { p ->
+                        sh """
+                            tar -czf ${BUILD_TAG}-allure-report.tar.gz ${env.ALLURE_DIR}-${p['mark']}
+                        """
+                        stash includes: "${BUILD_TAG}-allure-report.tar.gz", name: "allure-result-${p['mark']}"
+                        sh """
+                            rm ${BUILD_TAG}-allure-report.tar.gz
+                        """
+                    }
+                }
+            }
+        }
+        stage("Publish report worker") {
+            agent {
+                label "macmini49.10_agent"
+            }
+            steps {
+                script {
+                    dir("/usr/local/var/www/allure") {
+                        unstash "allure_custom_41"
+                        sh """
+                            tar -xzf allure_custom_41.tar.gz
+                            rm -rf allure_custom_41.tar.gz
+                        """
+                    }
+                    stageList.each { p ->
+                      dir("/usr/local/var/www/allure/${BUILD_TAG}/${p['mark']}") {
+                            unstash "allure-result-${p['mark']}"
+                            sh """
+                                tar -xzf ${BUILD_TAG}-allure-report.tar.gz
+                                rm -rf ${BUILD_TAG}-allure-report.tar.gz
+                            """
+                            def build_number = "${BUILD_NUMBER}".toInteger()
+                            def executor = """
+                                {
+                                    "buildName": "${JOB_NAME}",
+                                    "buildOrder": "${BUILD_NUMBER}",
+                                    "buildUrl": "https://jkqa.flodev.net/job/${JOB_NAME}/${BUILD_NUMBER}/",
+                                    "name": "Jenkins",
+                                    "reportName": "AllureReport",
+                                    "reportUrl": "${env.SERVER}/${BUILD_TAG}/${p['mark']}",
+                                    "type": "jenkins",
+                                    "url": "https://jkqa.flodev.net/job/${JOB_NAME}"
+                                }
+                            """
+                            writeFile(file: 'executor.json', text: executor)
+                            sh """
+                                cp -rf executor.json ${env.ALLURE_DIR}-${p['mark']}/ || true
+                                cp -rf /usr/local/var/www/allure/jenkins-${JOB_NAME}-${build_number-1}/${p['mark']}/history ${env.ALLURE_DIR}-${p['mark']}/ || true
+                            """
+                            sh """
+                                allure generate ${env.ALLURE_DIR}-${p['mark']} -c -o allure-report-${p['mark']}
+                                cp -rf allure-report-${p['mark']}/* .
+                                rm -rf allure-re*
+                            """
+                            sh """
+                                cp -rf /usr/local/var/www/allure/resources/allure_custom_41/* .
+                            """
+                            sh """
+                                rm -rf /usr/local/var/www/allure/jenkins-${JOB_NAME}-{0..${build_number-15}} || true
+                                rm -rf /usr/local/var/www/allure/jenkins-${JOB_NAME}-{0..${build_number-15}}@tmp || true
+                            """
+                            data += "${env.SERVER}/${BUILD_TAG}/${p['mark']}\n"
+                        }
+                    }
+                }
+            }
+        }
+        stage("Statistics") {
+            steps {
+                script {
+                    writeFile(file: 'allure-link.txt', text: data)
+                    sh """
+                        . flo-venv/bin/activate
+                        pytest tests/test_worker_nightly.py --alluredir=${env.ALLURE_DIR_WORKER} || true
+                    """
+                }
+            }
+        }
+        stage("Attach report") {
+            steps {
+                script {
+                    dir("$WORKSPACE") {
+                        stageList.each { p ->
+                            sh """
+                                cp -rf ${env.ALLURE_DIR}-${p['mark']}/* ${env.ALLURE_DIR_WORKER}
+                                allure generate ${env.ALLURE_DIR}-${p['mark']} -c -o allure-report-${p['mark']}
+                            """
+                            // allure generate ${env.ALLURE_DIR}-${p['mark']} -c -o allure-report-${p['mark']}
+                        }
+                        
+                        // Attach run environment into allure
+                        env_prop = """
+                            Environment=${env.TEST.toUpperCase()}
+                            API=${env.API.capitalize()} (${branch_type})
+                            Worker=${env.WORKER.split(",").join(", ")}
+                            User_Prefix=${env.USER_PREFIX}
+                        """
+                        writeFile(file: 'environment.properties', text: env_prop)
+                        sh """
+                            cp -rf environment.properties ${env.ALLURE_DIR_WORKER}
+                        """
+                        
+                        // Generate allure
+                        allure([
+                            includeProperties: false,
+                            jdk: '',
+                            properties: [],
+                            reportBuildPolicy: 'ALWAYS',
+                            results: [[path: "${ALLURE_DIR_WORKER}"]]
+                        ])
+                    }
+                    sh """
+                        cp -rf resources/allure_custom_41/* allure-report
+                        tar -czf ${BUILD_TAG}-allure-report.tar.gz allure-report
+                    """
+                    stash includes: "${BUILD_TAG}-allure-report.tar.gz", name: 'allure-report'
+                    sh """
+                        rm ${BUILD_TAG}-allure-report.tar.gz
+                    """
+                }
+            }
+        }
+        stage("Publish report") {
+            agent {
+                label "sing_agent"
+            }
+            steps {
+                script {
+                    dir("/var/www/allure/${BUILD_TAG}") {
+                        unstash 'allure-report'
+                        sh """
+                            tar -xzf ${BUILD_TAG}-allure-report.tar.gz
+                            mv allure-report/* .
+                            rm -rf ${BUILD_TAG}-allure-report.tar.gz
+                            rm -rf allure-*
+                        """
+                    }
+                    // Add users to clean data file
+                    dir("/home/jenkins/workspace") {
+                        def fileEnv = test_env.replace("40", "")
+                        def fileName = "clean_data-${fileEnv}.txt"
+                        def userList = ""
+                        // Get data in file if it exists
+                        if (fileExists("${fileName}")) {
+                            userList += readFile(file: fileName)
+                        }
+                        
+                        // Append new data if it is not exists
+                        stageList.each { p ->
+                            if (!userList.contains("${env.USER_PREFIX}_${p['user']}")) {
+                                userList += "${env.USER_PREFIX}_${p['user']}\n"
+                            }
+                        }
+                        
+                        // Re-write the file
+                        writeFile(file: fileName, text: userList)
+                    }
+                }
+            }
+        }
+        stage("Send report") {
+            steps {
+                script {
+                    if(env.SEND_REPORT == "true") {
+                        def run_version = env.TEST.contains("40") ? "4.0" : "4.1"
+                        def run_env = env.TEST.contains("staging") ? "Staging" : env.TEST.contains("qa") ? "QA" : "Dev"
+                        def run_api = env.API.contains("admin") ? "API admin" : "API"
+                        sh """
+                            . flo-venv/bin/activate
+                            pytest tests/test_send_email_worker_report.py --env=${env.TEST} --report_to=${report_to} --subject="Report ${run_api} ${run_version} ${run_env} - %s (${branch_type})" --allure_link=${env.ALLURE_LINK} || true
+                            rm -rf allure-*
+                        """
+                    }
+                }
+            }
+        }
+    }
+}

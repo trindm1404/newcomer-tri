@@ -1,0 +1,41 @@
+{
+  "type": "object",
+  "required": [
+    "request_uid",
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "request_uid": {
+      "type": "string"
+    },
+    "data": {
+      "type": "array",
+      "additionalItems": false,
+      "items": {
+        "type": "object",
+        "required": [
+          "order_number",
+          "order_update_time",
+          "id",
+          "kanban_id"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "order_number": {
+            "type": "number"
+          },
+          "order_update_time": {
+            "type": "number"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "kanban_id": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  }
+}

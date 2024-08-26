@@ -1,0 +1,53 @@
+{
+  "type": "object",
+  "required": [
+    "code",
+    "data"
+  ],
+  "properties": {
+    "code": {
+      "type": "integer"
+    },
+    "data": {
+      "type": "object",
+      "required": [
+        "google",
+        "yahoo",
+        "icloud",
+        "other_3rd",
+        "pre",
+        "pro",
+        "standard",
+        "users"
+      ],
+      "properties": {
+        "google": {
+          "type": "integer"
+        },
+        "yahoo": {
+          "type": "integer"
+        },
+        "icloud": {
+          "type": "integer"
+        },
+        "other_3rd": {
+          "type": "integer"
+        },
+        "pre": {
+          "type": "integer"
+        },
+        "pro": {
+          "type": "integer"
+        },
+        "standard": {
+          "type": "integer"
+        },
+        "users": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

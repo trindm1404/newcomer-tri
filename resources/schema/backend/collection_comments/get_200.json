@@ -1,0 +1,310 @@
+{
+  "data": {
+    "type": "object",
+    "required": [
+      "data"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "collection_activity_id",
+            "email",
+            "action",
+            "action_time",
+            "comment",
+            "parent_id",
+            "created_date",
+            "updated_date",
+            "collection_id",
+            "object_uid",
+            "object_type",
+            "object_href",
+            "attachments",
+            "mentions"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "integer"
+            },
+            "collection_activity_id": {
+              "type": "integer"
+            },
+            "email": {
+              "type": "string"
+            },
+            "action": {
+              "type": "integer"
+            },
+            "action_time": {
+              "type": "number"
+            },
+            "comment": {
+              "type": "string"
+            },
+            "parent_id": {
+              "type": "integer"
+            },
+            "created_date": {
+              "type": "number"
+            },
+            "updated_date": {
+              "type": "number"
+            },
+            "collection_id": {
+              "type": "integer"
+            },
+            "object_uid": {
+              "type": "string"
+            },
+            "object_type": {
+              "type": "string"
+            },
+            "object_href": {
+              "type": "string"
+            },
+            "attachments": {
+              "type": "array",
+              "items": {}
+            },
+            "mentions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "email"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "email": {
+                    "type": ["string", "null"],
+                    "format": "email"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "fields": {
+    "type": "object",
+    "required": [
+      "data"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "integer"
+            },
+            "collection_activity_id": {
+              "type": "integer"
+            },
+            "email": {
+              "type": "string"
+            },
+            "action": {
+              "type": "integer"
+            },
+            "action_time": {
+              "type": "number"
+            },
+            "comment": {
+              "type": "string"
+            },
+            "parent_id": {
+              "type": "integer"
+            },
+            "created_date": {
+              "type": "number"
+            },
+            "updated_date": {
+              "type": "number"
+            },
+            "collection_id": {
+              "type": "integer"
+            },
+            "object_uid": {
+              "type": "string"
+            },
+            "object_type": {
+              "type": "string"
+            },
+            "object_href": {
+              "type": "string"
+            },
+            "attachments": {
+              "type": "array",
+              "items": {}
+            },
+            "mentions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "email"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "email": {
+                    "type": ["string", "null"],
+                    "format": "email"
+                  },
+                  "mention_text": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "data_del": {
+    "type": "object",
+    "required": [
+      "data",
+      "data_del"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "number"
+            },
+            "collection_activity_id": {
+              "type": "number"
+            },
+            "email": {
+              "type": "string"
+            },
+            "action": {
+              "type": "number"
+            },
+            "action_time": {
+              "type": "number"
+            },
+            "comment": {
+              "type": "string"
+            },
+            "parent_id": {
+              "type": "number"
+            },
+            "created_date": {
+              "type": "number"
+            },
+            "updated_date": {
+              "type": "number"
+            },
+            "collection_id": {
+              "type": "number"
+            },
+            "object_uid": {
+              "type": "string"
+            },
+            "object_type": {
+              "type": "string"
+            },
+            "object_href": {
+              "type": "string"
+            },
+            "attachments": {
+              "type": "array",
+              "items": {}
+            },
+            "mentions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "email"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "email": {
+                    "type": ["string", "null"],
+                    "format": "email"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "data_del": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "item_id",
+            "item_uid",
+            "item_type",
+            "is_recovery",
+            "created_date",
+            "updated_date"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "number"
+            },
+            "item_id": {
+              "type": "number"
+            },
+            "item_uid": {
+              "type": "string"
+            },
+            "item_type": {
+              "type": "string"
+            },
+            "is_recovery": {
+              "type": "number"
+            },
+            "created_date": {
+              "type": "number"
+            },
+            "updated_date": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    }
+  },
+  "data_empty": {
+    "type": "object",
+    "required": [
+      "data"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "type": "array",
+        "maxItems": 0
+      }
+    }
+  }
+}

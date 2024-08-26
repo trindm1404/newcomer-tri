@@ -1,0 +1,303 @@
+{
+  "data": {
+    "type": "object",
+    "required": [
+      "data"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "collection_id",
+            "object_uid",
+            "object_type",
+            "email",
+            "action",
+            "action_time",
+            "content",
+            "created_date",
+            "updated_date",
+            "comment_id",
+            "last_object_title",
+            "status",
+            "assignees"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "integer"
+            },
+            "collection_id": {
+              "type": "integer"
+            },
+            "object_uid": {
+              "type": "string"
+            },
+            "object_type": {
+              "type": "string"
+            },
+            "object_href": {
+            },
+            "email": {
+              "type": "string"
+            },
+            "action": {
+              "type": "integer"
+            },
+            "action_time": {
+              "type": "number"
+            },
+            "content": {
+              "type": "string"
+            },
+            "created_date": {
+              "type": "number"
+            },
+            "updated_date": {
+              "type": "number"
+            },
+            "comment_id": {
+              "type": "integer"
+            },
+            "last_object_title": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "status": {
+              "type": "integer"
+            },
+            "assignees": {
+              "type": "array",
+              "items": {
+                "required": [
+                  "email"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "email": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            },
+            "kanban_card_id": {
+              "type": "integer"
+            },
+            "kanban_id": {
+              "type": "integer"
+            }
+          }
+        }
+      },
+      "metadata": {
+        "type": "object",
+        "required": [
+          "total_unread"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "total_unread": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  },
+  "is_web": {
+    "type": "object",
+    "required": [
+      "data"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "collection_id",
+            "object_uid",
+            "object_type",
+            "email",
+            "action",
+            "action_time",
+            "content",
+            "created_date",
+            "updated_date",
+            "comment_id",
+            "last_object_title",
+            "status",
+            "assignees"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "integer"
+            },
+            "collection_id": {
+              "type": "integer"
+            },
+            "object_uid": {
+              "type": "string"
+            },
+            "object_type": {
+              "type": "string"
+            },
+            "object_href": {
+            },
+            "email": {
+              "type": "string"
+            },
+            "action": {
+              "type": "integer"
+            },
+            "action_time": {
+              "type": "number"
+            },
+            "content": {
+              "type": "string"
+            },
+            "created_date": {
+              "type": "number"
+            },
+            "updated_date": {
+              "type": "number"
+            },
+            "comment_id": {
+              "type": "integer"
+            },
+            "last_object_title": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "status": {
+              "type": "number"
+            },
+            "assignees": {
+              "type": "array",
+              "items": {
+                "required": [
+                  "email"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "email": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            },
+            "kanban_card_id": {
+              "type": "integer"
+            },
+            "kanban_id": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    }
+  },
+  "fields": {
+    "type": "object",
+    "required": [
+      "data"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "integer"
+            },
+            "collection_id": {
+              "type": "integer"
+            },
+            "object_uid": {
+              "type": "string"
+            },
+            "object_type": {
+              "type": "string"
+            },
+            "object_href": {
+            },
+            "comment_id": {
+              "type": "integer"
+            },
+            "email": {
+              "type": "string"
+            },
+            "action": {
+              "type": "integer"
+            },
+            "action_time": {
+              "type": "number"
+            },
+            "content": {
+              "type": "string"
+            },
+            "created_date": {
+              "type": "number"
+            },
+            "updated_date": {
+              "type": "number"
+            },
+            "last_object_title": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "status": {
+              "type": "number"
+            },
+            "assignees": {
+              "type": "array",
+              "items": {
+                "required": [
+                  "email"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "email": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            },
+            "kanban_card_id": {
+              "type": "integer"
+            },
+            "kanban_id": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    }
+  }
+}

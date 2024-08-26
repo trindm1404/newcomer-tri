@@ -1,0 +1,202 @@
+{
+  "data": {
+    "type": "object",
+    "required": [
+      "data"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "email",
+            "is_creator",
+            "updated_date",
+            "created_date",
+            "revoke_time",
+            "channel_id",
+            "join_time",
+            "phone_number",
+            "view_chat_history"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "integer"
+            },
+            "email": {
+              "type": "string"
+            },
+            "is_creator": {
+              "type": "integer"
+            },
+            "updated_date": {
+              "type": "number"
+            },
+            "created_date": {
+              "type": "number"
+            },
+            "revoke_time": {
+              "type": "number"
+            },
+            "channel_id": {
+              "type": "integer"
+            },
+            "join_time": {
+              "type": "number"
+            },
+            "view_chat_history": {
+              "type": "integer"
+            },
+            "phone_number": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "fields": {
+    "type": "object",
+    "required": [
+      "data"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "integer"
+            },
+            "email": {
+              "type": "string"
+            },
+            "is_creator": {
+              "type": "integer"
+            },
+            "updated_date": {
+              "type": "number"
+            },
+            "created_date": {
+              "type": "number"
+            },
+            "revoke_time": {
+              "type": "number"
+            },
+            "channel_id": {
+              "type": "integer"
+            },
+            "join_time": {
+              "type": "number"
+            },
+            "view_chat_history": {
+              "type": "integer"
+            },
+            "phone_number": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "has_del": {
+    "type": "object",
+    "required": [
+      "data_del"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "integer"
+            },
+            "email": {
+              "type": "string"
+            },
+            "is_creator": {
+              "type": "integer"
+            },
+            "updated_date": {
+              "type": "number"
+            },
+            "created_date": {
+              "type": "number"
+            },
+            "revoke_time": {
+              "type": "number"
+            },
+            "channel_id": {
+              "type": "integer"
+            },
+            "join_time": {
+              "type": "number"
+            },
+            "view_chat_history": {
+              "type": "integer"
+            },
+            "phone_number": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "data_del": {
+        "type": "array",
+        "items": {
+          "anyOf": [
+            {
+              "type": "object",
+              "required": [
+                "id",
+                "item_id",
+                "item_uid",
+                "is_recovery",
+                "created_date",
+                "updated_date"
+              ],
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "item_id": {
+                  "type": "integer"
+                },
+                "item_uid": {
+                  "type": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "is_recovery": {
+                  "type": "integer"
+                },
+                "created_date": {
+                  "type": "number"
+                },
+                "updated_date": {
+                  "type": "number"
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        }
+      }
+    }
+  }
+}

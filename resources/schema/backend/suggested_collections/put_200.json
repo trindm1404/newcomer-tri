@@ -1,0 +1,32 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "frequency_used",
+          "action_time"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "frequency_used": {
+            "type": "integer"
+          },
+          "action_time": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  }
+}

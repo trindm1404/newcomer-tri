@@ -1,0 +1,86 @@
+{
+  "data": {
+    "type": "object",
+    "required": [
+      "data",
+      "error"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "email",
+            "collection_id",
+            "object_uid",
+            "object_type",
+            "content",
+            "comment_id",
+            "action_time",
+            "created_date",
+            "updated_date",
+            "status"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "integer"
+            },
+            "email": {
+              "type": "string",
+              "format": "email"
+            },
+            "collection_id": {
+              "type": "integer"
+            },
+            "object_uid": {
+              "type": "string"
+            },
+            "object_type": {
+              "type": "string"
+            },
+            "content": {
+              "type": "string"
+            },
+            "comment_id": {
+              "type": "integer"
+            },
+            "action_time": {
+              "type": "number"
+            },
+            "created_date": {
+              "type": "number"
+            },
+            "updated_date": {
+              "type": "number"
+            },
+            "status": {
+              "type": "integer"
+            }
+          }
+        }
+      },
+      "error": {
+        "type": "object",
+        "required": [
+          "errors"
+        ],
+        "errors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "attributes"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  }
+}

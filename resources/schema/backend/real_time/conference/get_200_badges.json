@@ -1,0 +1,38 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "properties": {
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "missed_call_channel_ids",
+        "total_missed_calls",
+        "total_unread_chat",
+        "unread_chat_channel_ids"
+      ],
+      "properties": {
+        "missed_call_channel_ids": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "total_missed_calls": {
+          "type": "integer"
+        },
+        "total_unread_chat": {
+          "type": "integer"
+        },
+        "unread_chat_channel_ids": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  }
+}

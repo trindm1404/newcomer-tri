@@ -1,0 +1,105 @@
+{
+  "type": "object",
+  "required": [
+    "data",
+    "error"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "channel_id",
+          "action_time",
+          "type",
+          "status",
+          "organizer",
+          "meeting_id"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "channel_id": {
+            "type": "integer"
+          },
+          "action_time": {
+            "type": "number"
+          },
+          "type": {
+            "type": "integer"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "organizer": {
+            "type": "string"
+          },
+          "meeting_id": {
+            "type": "string"
+          },
+          "external_meeting_id": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "error": {
+      "type": "object",
+      "required": [
+        "errors"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "errors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "attributes"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "attributes": {
+                "type": "object",
+                "required": [],
+                "additionalProperties": false,
+                "properties": {
+                  "email": {
+
+                  },
+                  "member_id": {
+
+                  },
+                  "channel_id": {
+
+                  },
+                  "action_time": {
+
+                  },
+                  "type": {
+
+                  },
+                  "status": {
+
+                  },
+                  "meeting_id": {
+
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

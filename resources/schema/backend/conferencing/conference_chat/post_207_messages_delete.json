@@ -1,0 +1,90 @@
+{
+  "type": "object",
+  "required": [
+    "data",
+    "error"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "type": "array",
+      "additionalProperties": false,
+      "items": {
+        "type": "object",
+        "required": [
+          "internal_channel_id",
+          "internal_channel_type",
+          "internal_message_uid",
+          "status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "internal_channel_id": {
+            "type": "integer"
+          },
+          "internal_channel_type": {
+            "type": "integer"
+          },
+          "internal_message_uid": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "id": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "error": {
+      "type": "object",
+      "required": [
+        "errors"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "errors": {
+          "type": "array",
+          "additionalItems": false,
+          "items": {
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "attributes"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "attributes": {
+                "type": "object",
+                "required": [
+                  "internal_message_uid",
+                  "internal_channel_id",
+                  "internal_channel_type"
+                ],
+                "properties": {
+                  "internal_channel_id": {
+                    "type": "integer"
+                  },
+                  "internal_channel_type": {
+                    "type": "integer"
+                  },
+                  "internal_message_uid": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

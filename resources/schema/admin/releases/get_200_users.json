@@ -1,0 +1,30 @@
+{
+    "type": "object",
+    "required": [
+        "code",
+        "data"
+    ],
+    "properties": {
+        "code": {
+            "type": "integer"
+        },
+        "data": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "email",
+                    "fullname"
+                ],
+                "properties": {
+                    "email": {
+                        "type": "string"
+                    },
+                    "fullname": {
+                        "type": "string"
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,50 @@
+{
+  "type": "object",
+  "required": [
+    "error"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "error": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "title": "Code"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "attributes": {
+          "anyOf": [
+            {
+              "items": {},
+              "type": "array"
+            },
+            {
+              "type": "object"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Attributes"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "ErrorSingleSchema",
+      "type": "object"
+    }
+  }
+}

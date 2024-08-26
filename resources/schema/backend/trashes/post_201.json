@@ -1,0 +1,77 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "object_id",
+          "object_type",
+          "created_date",
+          "updated_date",
+          "trash_time",
+          "sync_token",
+          "status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "object_id": {
+            "type": [
+              "null",
+              "integer"
+            ]
+          },
+          "object_type": {
+            "type": "string"
+          },
+          "object_href": {
+            "type": "string"
+          },
+          "created_date": {
+            "type": "number"
+          },
+          "updated_date": {
+            "type": "number"
+          },
+          "trash_time": {
+            "type": "number"
+          },
+          "object_uid": {
+            "type": [
+              "string",
+              "object",
+              "null"
+            ]
+          },
+          "old_object_uid": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "sync_token": {
+            "type": "number"
+          },
+          "status": {
+            "type": "number"
+          },
+          "ref": {
+            "type": "string"
+          },
+          "col_type": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,100 @@
+# Description: Parent suites for the test cases.
+# The parent suites are used to group the test cases in the test plan.
+
+# Backend
+SUT_BUSINESS_FLOW = "[Flow] Business Flows"
+SUT_FUNCTION_FLOW = "[Flow] Function Flows"
+SUT_KNOWN_ISSUES = "[Bug] Known Issues"
+SUT_OAUTH2 = "[OAuth] OAuth 2.0"
+SUT_ANALYTICS = "[Analytics] API Analytics"
+SUT_API_LAST_MODIFIED = "[Last Modified] API Last Modified"
+SUT_CLOUDS = "[Objects] Clouds (Files Panel)"
+SUT_COLLECTIONS = "[Collections] Collections"
+SUT_HISTORIES = "[Collections] Contact History"
+SUT_KANBAN_CARDS = "[Collections] Kanban Cards"
+SUT_KANBANS = "[Collections] Kanbans List"
+SUT_LINKED_COLLECTION_OBJECTS = "[Collections] Linked Collection Objects"
+SUT_LINKED_OBJECTS = "[Collections] Linked Objects"
+SUT_SUGGESTED_COLLECTIONS = "[Collections] Suggested Collections"
+SUT_SYSTEM_COLLECTIONS = "[Collections] System Collections"
+SUT_TRASHES = "[Collections] Trash Collections"
+
+SUT_MANUAL_RULES = "[Email] Manual Rules"
+SUT_METADATA_EMAILS = "[Email] Metadata Emails"
+SUT_TRACKINGS = "[Email] Email Tracking"
+
+SUT_COLLECTION_ICONS = "[Flo Mac] Collection Icons"
+SUT_DEVICE_TOKEN = "[Flo Mobile] Device Token"
+
+SUT_CREDENTIAL = "[Objects] Credential"
+SUT_URLS = "[Objects] URL Bookmark (Websites Panel)"
+
+SUT_CONTACT_AVATAR = "[SabreDAV] Contact Avatar"
+SUT_FILES = "[SabreDAV] File Attachment of Note"
+SUT_RECENT_OBJECTS = "[SabreDAV] Recent Objects"
+SUT_SABREDAV = "[SabreDAV] Objects"
+
+SUT_PLATFORM_SETTING = "[Setting] Platform Setting"
+SUT_SETTING = "[Setting] Global Setting"
+SUT_THIRD_PARTY_ACCOUNT = "[Setting] Third Party Account"
+SUT_USER_PROFILE = "[Setting] User Profile"
+SUT_CONTACT_INFO = "[Setting] Get/Download User's Avatar"
+
+SUT_SUBSCRIPTION = "[Subscription] Subscription Sync"
+
+SUT_CALL_HISTORY = "[Conferencing] Call History"
+SUT_CONFERENCE = "[Conferencing] Conferencing Sync"
+SUT_CONFERENCE_CHAT = "[Conferencing] Chat Object"
+SUT_CONFERENCE_HISTORY = "[Conferencing] History Logs Sync"
+SUT_CONFERENCE_MEMBERS = "[Conferencing] Participants Sync"
+SUT_BADGES_CONFERENCE = "[Conferencing] Badges (Call/Chat) and Chat object detail"
+
+SUT_COLLECTION_NOTIFICATIONS = "[Share] Notification Shared Objects Changes"
+SUT_COLLECTION_COMMENTS = "[Share] Comment Shared Objects"
+SUT_COLLECTION_HISTORIES = "[Share] History Shared Objects"
+SUT_COLLECTION_INSTANCE_MEMBER = "[Share] Shared Collection Settings Member"
+SUT_COLLECTION_MEMBER = "[Share] Collections Member"
+SUT_FILE_MEMBER = "[Share] File Attachment Shared Member"
+SUT_FILES_COMMENT = "[Share] File Attachment for Comment"
+SUT_KANBANS_MEMBER = "[Share] Kanbans List Share"
+SUT_KANBAN_CARDS_MEMBER = "[Share] Kanbans Cards Share"
+SUT_LINKED_COLLECTION_MEMBERS = "[Share] Linked Collection For Members"
+SUT_SHARE_MEMBERS = "[Share] Share Members"
+SUT_TRASH_OBJECTS_MEMBER = "[Share] Trash Objects By Member"
+SUT_TRASH_SHARED_COLLECTIONS = "[Share] Trash Shared Collections"
+SUT_URL_MEMBERS = "[Share] URL Bookmark Members"
+SUT_BADGES_SHARED_COLLECTIONS = "[Share] Badges For Shared Collection"
+
+SUT_RT_USER_TRACKING = "[Realtime] Usage Tracking - Conferencing"
+SUT_RT_CHAT = "[Realtime] Conferencing Chat"
+SUT_RT_CLIENT_REPORT_ERROR = "[Realtime] Client Report Error"
+SUT_RT_COLLECTION_COMMENTS = "[Realtime] Comment Shared Objects"
+SUT_RT_COLLECTION_HISTORIES = "[Realtime] History Shared Objects"
+SUT_RT_CONFERENCE = "[Realtime] Conferencing Sync"
+SUT_RT_CONFERENCE_MEMBERS = "[Realtime] Participants Sync"
+SUT_RT_TRASHES = "[Realtime] Trash Collections"
+SUT_RT_BADGES_CONFERENCE = "[Realtime] Badges (Call/Chat) and Chat object detail"
+
+# Worker
+SUT_WRK_COMMON = "[Worker] Common (file, subscriptionSendEmail)"
+SUT_WRK_DELETE_COLLECTION = "[Worker] Delete Collection (collection, collectionDeleteChildData)"
+SUT_WRK_DELETE_OBJECTS = "[Worker] Delete Objects (calDav)"
+SUT_WRK_KANBAN = "[Worker] Kanban (collectionCreateKanban, kanban)"
+SUT_WRK_OBJECTS = "[Worker] Sort Objects (sortObject, resetOrder)"
+SUT_WRK_DELETE_LINKS_OBJECTS = "[Worker] Delete Links Objects (deleteObject)"
+SUT_WRK_MANUAL_RULES = "[Worker] Manual Rules (dovecotLinkedMailCollection)"
+SUT_WRK_LAST_MODIFIED = "[Worker] Last Modified (apiLastModified)"
+SUT_WRK_TRASH = "[Worker] Trash (trash)"
+SUT_WRK_THIRD_PARTY_ACCOUNT = "[Worker] Third Party Account (thirdPartyAccount)"
+SUT_WRK_FILE_THUMBNAIL = "[Worker] File Thumbnail (fileThumbnail)"
+SUT_WRK_FILE_COMPRESSOR = "[Worker] File Compressor (fileCompressor)"
+SUT_WRK_REPORT_CACHED_USER = "[Worker] Report Cached User (reportCachedUser)"
+SUT_WRK_COLLECTION_NOTIFICATION_CLEANER = "[Worker] Delete Notifications By Setting (outdatedCollectionNotificationCleaner)"
+
+# Chime
+SUT_ATTENDEES = "[Chime] Attendees"
+SUT_MEETINGS = "[Chime] Meetings"
+SUT_CHANNEL_STATUS = "[Chime] Channel's status"
+SUT_CHATTING = "[Chime] Chatting"
+
+# Admin

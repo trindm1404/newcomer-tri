@@ -1,0 +1,344 @@
+{
+  "data": {
+    "type": "object",
+    "required": [
+      "data"
+    ],
+    "properties": {
+      "data": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "channel_id",
+            "uid",
+            "email",
+            "is_creator",
+            "description",
+            "vip",
+            "revoke_time",
+            "updated_date",
+            "created_date",
+            "room_url",
+            "title",
+            "share_title",
+            "start_time",
+            "end_time",
+            "action_time",
+            "status",
+            "type",
+            "participants",
+            "join_time",
+            "view_chat_history",
+            "enable_chat_history",
+            "last_used",
+            "realtime_channel"
+          ],
+          "properties": {
+            "id": {
+              "type": "integer"
+            },
+            "channel_id": {
+              "type": "integer"
+            },
+            "uid": {
+              "type": "string"
+            },
+            "email": {
+              "type": "string"
+            },
+            "is_creator": {
+              "type": "integer"
+            },
+            "description": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "vip": {
+              "type": "integer"
+            },
+            "revoke_time": {
+              "type": "number"
+            },
+            "updated_date": {
+              "type": "number"
+            },
+            "created_date": {
+              "type": "number"
+            },
+            "room_url": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "share_title": {
+              "type": "string"
+            },
+            "start_time": {
+              "type": [
+                "null",
+                "number"
+              ]
+            },
+            "end_time": {
+              "type": [
+                "null",
+                "number"
+              ]
+            },
+            "action_time": {
+              "type": [
+                "null",
+                "number"
+              ]
+            },
+            "status": {
+              "type": [
+                "null",
+                "number"
+              ]
+            },
+            "type": {
+              "type": [
+                "null",
+                "integer"
+              ]
+            },
+            "participants": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "email",
+                  "is_creator",
+                  "revoke_time"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "email": {
+                    "type": "string"
+                  },
+                  "is_creator": {
+                    "type": "integer"
+                  },
+                  "revoke_time": {
+                    "type": "number"
+                  }
+                }
+              }
+            },
+            "join_time": {
+              "type": "number"
+            },
+            "view_chat_history": {
+              "type": "integer"
+            },
+            "enable_chat_history": {
+              "type": "integer"
+            },
+            "last_used": {
+              "type": "number"
+            },
+            "realtime_channel": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "fields": {
+    "type": "object",
+    "required": [
+      "data"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "type": "array",
+        "additionalItems": false,
+        "items": {
+          "type": "object",
+          "required": [],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "number"
+            },
+            "channel_id": {
+              "type": "number"
+            },
+            "uid": {
+              "type": "string"
+            },
+            "email": {
+              "type": "string"
+            },
+            "is_creator": {
+              "type": "number"
+            },
+            "title": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "share_title": {
+              "type": "string"
+            },
+            "description": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "vip": {
+              "type": "number"
+            },
+            "revoke_time": {
+              "type": "number"
+            },
+            "updated_date": {
+              "type": "number"
+            },
+            "created_date": {
+              "type": "number"
+            },
+            "room_url": {
+              "type": "string"
+            },
+            "start_time": {
+              "type": [
+                "null",
+                "number"
+              ]
+            },
+            "end_time": {
+              "type": [
+                "null",
+                "number"
+              ]
+            },
+            "action_time": {
+              "type": [
+                "null",
+                "number"
+              ]
+            },
+            "status": {
+              "type": [
+                "null",
+                "number"
+              ]
+            },
+            "type": {
+              "type": [
+                "null",
+                "integer"
+              ]
+            },
+            "participants": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "email",
+                  "is_creator",
+                  "revoke_time"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "email": {
+                    "type": "string"
+                  },
+                  "is_creator": {
+                    "type": "integer"
+                  },
+                  "revoke_time": {
+                    "type": "number"
+                  }
+                }
+              }
+            },
+            "join_time": {
+              "type": "number"
+            },
+            "view_chat_history": {
+              "type": "integer"
+            },
+            "enable_chat_history": {
+              "type": "integer"
+            },
+            "last_used": {
+              "type": "number"
+            },
+            "realtime_channel": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "data_del": {
+    "type": "object",
+    "required": [
+      "data",
+      "data_del"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "type": "array",
+        "additionalItems": false,
+        "items": {}
+      },
+      "data_del": {
+        "type": "array",
+        "additionalItems": false,
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "item_id",
+            "item_uid",
+            "is_recovery",
+            "created_date",
+            "updated_date"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "number"
+            },
+            "item_id": {
+              "type": "number"
+            },
+            "item_uid": {
+              "type": "string"
+            },
+            "is_recovery": {
+              "type": "number"
+            },
+            "created_date": {
+              "type": "number"
+            },
+            "updated_date": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    }
+  }
+}

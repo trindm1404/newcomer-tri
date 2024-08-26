@@ -1,0 +1,45 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "type": "object",
+      "required": [
+        "id",
+        "members",
+        "channel_arn"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "members": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "email",
+              "member_arn"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "email": {
+                "type": "string"
+              },
+              "member_arn": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "channel_arn": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

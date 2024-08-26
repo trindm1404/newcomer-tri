@@ -1,0 +1,116 @@
+{
+  "type": "object",
+  "required": [
+    "data",
+    "error"
+  ],
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "object",
+            "required": [
+              "trash_time",
+              "object_id",
+              "object_type",
+              "created_date",
+              "updated_date",
+              "sync_token",
+              "id",
+              "status"
+            ],
+            "properties": {
+              "trash_time": {
+                "type": "number"
+              },
+              "object_id": {
+                "type": [
+                  "null",
+                  "integer"
+                ]
+              },
+              "object_uid": {
+                "type": [
+                  "string",
+                  "object",
+                  "null"
+                ]
+              },
+              "old_object_uid": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "object_type": {
+                "type": "string"
+              },
+              "created_date": {
+                "type": "number"
+              },
+              "updated_date": {
+                "type": "number"
+              },
+              "sync_token": {
+                "type": "integer"
+              },
+              "id": {
+                "type": "integer"
+              },
+              "status": {
+                "type": "integer"
+              },
+              "col_type": {
+                "type": "integer"
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "error": {
+      "type": "object",
+      "required": [
+        "errors"
+      ],
+      "properties": {
+        "errors": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "object",
+                "required": [
+                  "message",
+                  "code",
+                  "attributes"
+                ],
+                "properties": {
+                  "message": {
+                    "type": "string"
+                  },
+                  "code": {
+                    "type": "string"
+                  },
+                  "errno": {
+                    "type": "number"
+                  },
+                  "attributes": {
+                    "type": "object",
+                    "additionalProperties": true
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

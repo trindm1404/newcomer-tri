@@ -1,0 +1,27 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "channel_id",
+          "last_seen_call"
+        ],
+        "properties": {
+          "channel_id": {
+            "type": "integer"
+          },
+          "last_seen_call": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  }
+}

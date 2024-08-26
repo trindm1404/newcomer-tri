@@ -1,0 +1,19 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "properties": {
+    "data": {
+      "type": "object",
+      "required": [
+        "socket_url"
+      ],
+      "properties": {
+        "socket_url": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

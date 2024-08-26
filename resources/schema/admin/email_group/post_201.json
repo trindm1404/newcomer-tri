@@ -1,0 +1,37 @@
+{
+    "type": "object",
+    "required": [
+        "code",
+        "data"
+    ],
+    "additionalProperties": true,
+    "properties": {
+        "code": {
+            "type": "integer"
+        },
+        "data": {
+            "type": "object",
+            "required": [
+                "group_name",
+                "created_date",
+                "updated_date",
+                "id"
+            ],
+            "additionalProperties": true,
+            "properties": {
+                "group_name": {
+                    "type": "string"
+                },
+                "created_date": {
+                    "type": "number"
+                },
+                "updated_date": {
+                    "type": "number"
+                },
+                "id": {
+                    "type": "integer"
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,105 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "type": "object",
+      "required": [
+        "name",
+        "price",
+        "period",
+        "subs_type",
+        "description",
+        "transaction_id",
+        "purchase_type",
+        "purchase_status",
+        "today",
+        "components",
+        "created_date",
+        "updated_date",
+        "total_chat_sent",
+        "total_call_hosted",
+        "total_call_participated"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "price": {
+          "type": "number"
+        },
+        "period": {
+          "type": "integer"
+        },
+        "subs_type": {
+          "type": "integer"
+        },
+        "description": {
+          "type": "string"
+        },
+        "transaction_id": {
+          "type": "string"
+        },
+        "purchase_type": {
+          "type": "integer"
+        },
+        "purchase_status": {
+          "type": "integer"
+        },
+        "created_date": {
+          "type": "number"
+        },
+        "updated_date": {
+          "type": "number"
+        },
+        "today": {
+          "type": "integer"
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "used",
+              "comp_type",
+              "sub_value",
+              "description"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "used": {
+                "type": "integer"
+              },
+              "comp_type": {
+                "type": "integer"
+              },
+              "sub_value": {
+                "type": "integer"
+              },
+              "description": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "total_chat_sent": {
+          "type": "integer"
+        },
+        "total_call_hosted": {
+          "type": "number"
+        },
+        "total_call_participated": {
+          "type": "number"
+        }
+      }
+    }
+  }
+}

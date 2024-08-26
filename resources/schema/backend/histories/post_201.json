@@ -1,0 +1,80 @@
+{
+  "type": "object",
+  "required": [
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "action",
+          "source_object_type",
+          "destination_object_type",
+          "source_object_uid",
+          "destination_object_uid",
+          "id",
+          "is_trashed",
+          "created_date",
+          "updated_date"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "type": "number"
+          },
+          "source_object_type": {
+            "type": "string"
+          },
+          "destination_object_type": {
+            "type": "string"
+          },
+          "source_object_uid": {
+            "type": "string"
+          },
+          "destination_object_uid": {
+            "type": [
+              "object",
+              "string"
+            ]
+          },
+          "source_object_href": {
+            "type": "string"
+          },
+          "destination_object_href": {
+            "type": "string"
+          },
+          "destination_account_id": {
+            "type": "number"
+          },
+          "source_account_id": {
+            "type": "number"
+          },
+          "id": {
+            "type": "number"
+          },
+          "action_data": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "is_trashed": {
+            "type": "number"
+          },
+          "created_date": {
+            "type": "number"
+          },
+          "updated_date": {
+            "type": "number"
+          },
+          "ref": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,286 @@
+{
+  "data": {
+    "type": "object",
+    "required": [
+      "data"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "type": "array",
+        "additionalItems": false,
+        "items": {
+          "type": "object",
+          "required": [
+            "collection_id",
+            "name",
+            "created_date",
+            "updated_date",
+            "color",
+            "order_number",
+            "order_update_time",
+            "kanban_type",
+            "archived_time",
+            "id",
+            "archive_status",
+            "show_done_todo",
+            "add_new_obj_type",
+            "sort_by_type",
+            "is_trashed"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "user_id": {
+              "type": "number"
+            },
+            "collection_id": {
+              "type": "number"
+            },
+            "name": {
+              "type": "string"
+            },
+            "created_date": {
+              "type": "number"
+            },
+            "updated_date": {
+              "type": "number"
+            },
+            "color": {
+              "type": "string"
+            },
+            "order_number": {
+              "type": "number"
+            },
+            "order_update_time": {
+              "type": "number"
+            },
+            "kanban_type": {
+              "type": "number"
+            },
+            "archived_time": {
+              "type": "number"
+            },
+            "id": {
+              "type": "number"
+            },
+            "archive_status": {
+              "type": "number"
+            },
+            "show_done_todo": {
+              "type": "number"
+            },
+            "add_new_obj_type": {
+              "type": "number"
+            },
+            "sort_by_type": {
+              "type": "number"
+            },
+            "is_trashed": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      "data_del": {
+        "type": "array",
+        "additionalItems": false,
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "item_id",
+            "item_uid",
+            "is_recovery",
+            "created_date",
+            "updated_date"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "number"
+            },
+            "item_id": {
+              "type": "number"
+            },
+            "item_uid": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "is_recovery": {
+              "type": "number"
+            },
+            "created_date": {
+              "type": "number"
+            },
+            "updated_date": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    }
+  },
+  "fields": {
+    "type": "object",
+    "required": [
+      "data"
+    ],
+    "properties": {
+      "data": {
+        "type": "array",
+        "items": {
+          "anyOf": [
+            {
+              "type": "object",
+              "required": [
+              ],
+              "properties": {
+                "collection_id": {
+                  "type": "number"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "created_date": {
+                  "type": "number"
+                },
+                "updated_date": {
+                  "type": "number"
+                },
+                "color": {
+                  "type": "string"
+                },
+                "order_number": {
+                  "type": "number"
+                },
+                "order_update_time": {
+                  "type": "number"
+                },
+                "kanban_type": {
+                  "type": "number"
+                },
+                "archived_time": {
+                  "type": "number"
+                },
+                "id": {
+                  "type": "number"
+                },
+                "archive_status": {
+                  "type": "number"
+                },
+                "show_done_todo": {
+                  "type": "number"
+                },
+                "add_new_obj_type": {
+                  "type": "number"
+                },
+                "sort_by_type": {
+                  "type": "number"
+                },
+                "is_trashed": {
+                  "type": "number"
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "data_del": {
+        "type": "array",
+        "additionalItems": false,
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "item_id",
+            "item_uid",
+            "is_recovery",
+            "created_date",
+            "updated_date"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "number"
+            },
+            "item_id": {
+              "type": "number"
+            },
+            "item_uid": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "is_recovery": {
+              "type": "number"
+            },
+            "created_date": {
+              "type": "number"
+            },
+            "updated_date": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "additionalProperties": false
+  },
+  "has_del": {
+    "type": "object",
+    "required": [
+      "data",
+      "data_del"
+    ],
+    "additionalProperties": true,
+    "properties": {
+      "data": {
+        "type": "array",
+        "additionalItems": true,
+        "items": {}
+      },
+      "data_del": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "item_id",
+            "item_uid",
+            "is_recovery",
+            "created_date",
+            "updated_date"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "number"
+            },
+            "item_id": {
+              "type": "number"
+            },
+            "item_uid": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "is_recovery": {
+              "type": "number"
+            },
+            "created_date": {
+              "type": "number"
+            },
+            "updated_date": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    }
+  }
+}

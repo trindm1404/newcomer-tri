@@ -1,0 +1,100 @@
+{
+  "data": {
+    "type": "object",
+    "required": [
+      "data"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "required": [
+            "email",
+            "first_name",
+            "last_name",
+            "middle_name",
+            "fullname",
+            "avatar"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "email": {
+              "type": "string",
+              "format": "email"
+            },
+            "first_name": {
+              "type": ["string", "null"]
+            },
+            "last_name": {
+              "type": ["string", "null"]
+            },
+            "middle_name": {
+              "type": ["string", "null"]
+            },
+            "fullname": {
+              "type": ["string", "null"]
+            },
+            "avatar": {
+              "type": ["string", "null"]
+            }
+          }
+        }
+      }
+    }
+  },
+  "fields": {
+    "type": "object",
+    "required": [
+      "data"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "email": {
+              "type": "string",
+              "format": "email"
+            },
+            "first_name": {
+              "type": ["string", "null"]
+            },
+            "last_name": {
+              "type": ["string", "null"]
+            },
+            "middle_name": {
+              "type": ["string", "null"]
+            },
+            "fullname": {
+              "type": ["string", "null"]
+            },
+            "avatar": {
+              "type": ["string", "null"]
+            }
+          }
+        }
+      }
+    }
+  },
+  "data_empty": {
+    "type": "object",
+    "required": [
+      "data"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "type": "array",
+        "maxItems": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,402 @@
+{
+  "data": {
+    "type": "object",
+    "required": [
+      "data"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "type": "object",
+        "required": [
+          "created_date",
+          "updated_date",
+          "id",
+          "default_cal",
+          "timezone",
+          "working_time",
+          "event_duration",
+          "alert_default",
+          "snooze_default",
+          "task_duration",
+          "deadline",
+          "due_task",
+          "number_stask",
+          "total_duration",
+          "buffer_time",
+          "hide_stask",
+          "default_folder",
+          "contact_display_name",
+          "contact_display_inlist",
+          "del_warning",
+          "hide_future_task",
+          "mail_auto_download_check",
+          "mail_num_time_dont_auto_download",
+          "mail_time_dont_auto_download",
+          "mail_display_act_button",
+          "number_mail_lines_preview",
+          "mail_moving_check",
+          "mail_size_dont_download",
+          "show_nutshell",
+          "week_start",
+          "alert_before",
+          "send_invite",
+          "from_email",
+          "default_alert_ade",
+          "default_alert_todo",
+          "avatar",
+          "m_show",
+          "dw_show",
+          "agenda_show",
+          "omni_cal_id",
+          "signature",
+          "filing_email",
+          "theme_mode",
+          "scroll_24h",
+          "hide_done_todo",
+          "indicate_done_todo",
+          "todo_ask",
+          "note_ask",
+          "note_collection_id",
+          "todo_collection_id",
+          "notification_clean_date",
+          "clean_after_opening"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "created_date": {
+            "type": "number"
+          },
+          "updated_date": {
+            "type": "number"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "default_cal": {
+            "type": "string"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "working_time": {
+            "type": "array",
+            "items": {}
+          },
+          "event_duration": {
+            "type": "integer"
+          },
+          "alert_default": {
+            "type": "integer"
+          },
+          "snooze_default": {
+            "type": "integer"
+          },
+          "task_duration": {
+            "type": "integer"
+          },
+          "deadline": {
+            "type": "integer"
+          },
+          "due_task": {
+            "type": "integer"
+          },
+          "number_stask": {
+            "type": "integer"
+          },
+          "total_duration": {
+            "type": "integer"
+          },
+          "buffer_time": {
+            "type": "integer"
+          },
+          "hide_stask": {
+            "type": "integer"
+          },
+          "default_folder": {
+            "type": "integer"
+          },
+          "contact_display_name": {
+            "type": "integer"
+          },
+          "contact_display_inlist": {
+            "type": "integer"
+          },
+          "del_warning": {
+            "type": "integer"
+          },
+          "hide_future_task": {
+            "type": "integer"
+          },
+          "mail_auto_download_check": {
+            "type": "integer"
+          },
+          "mail_num_time_dont_auto_download": {
+            "type": "integer"
+          },
+          "mail_time_dont_auto_download": {
+            "type": "integer"
+          },
+          "mail_display_act_button": {
+            "type": "integer"
+          },
+          "number_mail_lines_preview": {
+            "type": "integer"
+          },
+          "mail_moving_check": {
+            "type": "integer"
+          },
+          "mail_size_dont_download": {
+            "type": "integer"
+          },
+          "show_nutshell": {
+            "type": "integer"
+          },
+          "week_start": {
+            "type": "integer"
+          },
+          "alert_before": {
+            "type": "integer"
+          },
+          "send_invite": {
+            "type": "integer"
+          },
+          "from_email": {
+            "type": "string"
+          },
+          "default_alert_ade": {
+            "type": "integer"
+          },
+          "default_alert_todo": {
+            "type": "integer"
+          },
+          "avatar": {
+            "type": "string"
+          },
+          "m_show": {
+            "type": "integer"
+          },
+          "dw_show": {
+            "type": "integer"
+          },
+          "agenda_show": {
+            "type": "integer"
+          },
+          "omni_cal_id": {
+            "type": "string"
+          },
+          "signature": {
+            "type": "string"
+          },
+          "filing_email": {
+            "type": "integer"
+          },
+          "theme_mode": {
+            "type": "integer"
+          },
+          "scroll_24h": {
+            "type": "integer"
+          },
+          "hide_done_todo": {
+            "type": "integer"
+          },
+          "indicate_done_todo": {
+            "type": "integer"
+          },
+          "todo_ask": {
+            "type": "integer"
+          },
+          "note_ask": {
+            "type": "integer"
+          },
+          "note_collection_id": {
+            "type": "integer"
+          },
+          "todo_collection_id": {
+            "type": "integer"
+          },
+          "notification_clean_date": {
+            "type": "integer"
+          },
+          "clean_after_opening": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  },
+  "fields": {
+    "type": "object",
+    "required": [
+      "data"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "data": {
+        "type": "object",
+        "required": [
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "created_date": {
+            "type": "number"
+          },
+          "updated_date": {
+            "type": "number"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "default_cal": {
+            "type": "string"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "working_time": {
+            "type": "array",
+            "items": {}
+          },
+          "event_duration": {
+            "type": "integer"
+          },
+          "alert_default": {
+            "type": "integer"
+          },
+          "snooze_default": {
+            "type": "integer"
+          },
+          "task_duration": {
+            "type": "integer"
+          },
+          "deadline": {
+            "type": "integer"
+          },
+          "due_task": {
+            "type": "integer"
+          },
+          "number_stask": {
+            "type": "integer"
+          },
+          "total_duration": {
+            "type": "integer"
+          },
+          "buffer_time": {
+            "type": "integer"
+          },
+          "hide_stask": {
+            "type": "integer"
+          },
+          "default_folder": {
+            "type": "integer"
+          },
+          "contact_display_name": {
+            "type": "integer"
+          },
+          "contact_display_inlist": {
+            "type": "integer"
+          },
+          "del_warning": {
+            "type": "integer"
+          },
+          "hide_future_task": {
+            "type": "integer"
+          },
+          "mail_auto_download_check": {
+            "type": "integer"
+          },
+          "mail_num_time_dont_auto_download": {
+            "type": "integer"
+          },
+          "mail_time_dont_auto_download": {
+            "type": "integer"
+          },
+          "mail_display_act_button": {
+            "type": "integer"
+          },
+          "number_mail_lines_preview": {
+            "type": "integer"
+          },
+          "mail_moving_check": {
+            "type": "integer"
+          },
+          "mail_size_dont_download": {
+            "type": "integer"
+          },
+          "show_nutshell": {
+            "type": "integer"
+          },
+          "week_start": {
+            "type": "integer"
+          },
+          "alert_before": {
+            "type": "integer"
+          },
+          "send_invite": {
+            "type": "integer"
+          },
+          "from_email": {
+            "type": "string"
+          },
+          "default_alert_ade": {
+            "type": "integer"
+          },
+          "default_alert_todo": {
+            "type": "integer"
+          },
+          "avatar": {
+            "type": "string"
+          },
+          "m_show": {
+            "type": "integer"
+          },
+          "dw_show": {
+            "type": "integer"
+          },
+          "agenda_show": {
+            "type": "integer"
+          },
+          "omni_cal_id": {
+            "type": "string"
+          },
+          "signature": {
+            "type": "string"
+          },
+          "filing_email": {
+            "type": "integer"
+          },
+          "theme_mode": {
+            "type": "integer"
+          },
+          "scroll_24h": {
+            "type": "integer"
+          },
+          "hide_done_todo": {
+            "type": "integer"
+          },
+          "indicate_done_todo": {
+            "type": "integer"
+          },
+          "todo_ask": {
+            "type": "integer"
+          },
+          "note_ask": {
+            "type": "integer"
+          },
+          "note_collection_id": {
+            "type": "integer"
+          },
+          "todo_collection_id": {
+            "type": "integer"
+          },
+          "notification_clean_date": {
+            "type": "integer"
+          },
+          "clean_after_opening": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  }
+}

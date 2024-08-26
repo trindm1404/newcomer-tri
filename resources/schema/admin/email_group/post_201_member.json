@@ -1,0 +1,41 @@
+{
+    "type": "object",
+    "required": [
+        "code",
+        "data"
+    ],
+    "additionalProperties": true,
+    "properties": {
+        "code": {
+            "type": "integer"
+        },
+        "data": {
+            "type": "object",
+            "required": [
+                "email_group_id",
+                "created_date",
+                "updated_date",
+                "id",
+                "email"
+            ],
+            "additionalProperties": true,
+            "properties": {
+                "email_group_id": {
+                    "type": "integer"
+                },
+                "created_date": {
+                    "type": "number"
+                },
+                "updated_date": {
+                    "type": "number"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "email": {
+                    "type": "string"
+                }
+            }
+        }
+    }
+}
