@@ -126,6 +126,7 @@ def test_positive_param_fields_using_junk_params_FB_1991(logger, create_data_col
         "icon",
         "created_date",
         "updated_date",
+        "channel_id"
     ]
 
     junk_fields = "junk_fields, abc"
@@ -139,7 +140,6 @@ def test_positive_param_fields_using_junk_params_FB_1991(logger, create_data_col
 
 def test_positive_junk_params(logger, create_data_collections, get_collections):
     amount = 3
-
     resp_post_data = create_data_collections(amount=amount)
     col_id = resp_post_data["data"][0]["id"]
 

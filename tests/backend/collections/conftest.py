@@ -13,7 +13,8 @@ start_test_time = time.time()
 
 @pytest.fixture(scope="package")
 def schema_collections(json_schema, schema_be_general):
-    return dict(success=json_schema(sub_schema_dir=api_name), **schema_be_general)
+    res = dict(success=json_schema(sub_schema_dir=api_name), **schema_be_general)
+    return res
 
 
 @pytest.fixture(scope="package")
@@ -52,7 +53,6 @@ def post_collections(logger, data, schema_collections):
     def _handler(payload, /, *, user_headers=None, step=TEST, check_code=201, schema=""):
         if not schema and step == TEST:
             schema = schema_collections["success"][f"post_{check_code}"]
-
         # logger.info(f"- [POST] Create {api_name}")
         resp = Services(user_headers).collections.post(payload, step=step, check_code=check_code, schema=schema)
 
@@ -79,7 +79,6 @@ def get_collections(logger, data, schema_collections, res_yaml):
     def _handler(query_params, /, *, user_headers=None, step=TEST, check_code=200, schema="", schema_type="data"):
         if not schema and step == TEST:
             schema = schema_collections["success"][f"get_{check_code}"][schema_type]
-
         # logger.info(f"- [GET] Get {api_name}")
         resp = Services(user_headers).collections.get(
             query_params, step=step, check_code=check_code, schema=schema)

@@ -28,10 +28,14 @@
           "is_trashed",
           "is_expand",
           "view_mode",
-          "icon"
+          "icon",
+          "channel_id"
         ],
         "additionalProperties": false,
         "properties": {
+          "channel_id": {
+             "type": ["integer", "null"]
+          },
             "id": {
               "type": "integer"
             },

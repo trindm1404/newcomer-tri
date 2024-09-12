@@ -4,7 +4,6 @@ import random
 import time
 from collections import defaultdict
 from typing import Callable, Final
-
 from requests import Response
 
 from src.consts.error_messages import ErrMsgDict
@@ -305,7 +304,6 @@ def __check_other_get_params__(resp: list | dict, query_params: dict, **kwargs) 
     param_list = {"fields"}
     params = param_list.intersection(query_params.keys())
     results = []
-
     for param in params:
         match param:
             case "fields":
