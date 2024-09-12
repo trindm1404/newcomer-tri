@@ -38,7 +38,9 @@
             "id": {
               "type": "integer"
             },
-            "channel_id": {},
+            "channel_id": {
+               "type": ["integer", "null"]
+            },
             "calendar_uri": {
               "type": "string"
             },
@@ -172,7 +174,9 @@
           "required": [],
           "additionalProperties": false,
           "properties": {
-            "channel_id": {},
+            "channel_id": {
+               "type": ["integer", "null"]
+            },
             "id": {
               "type": "integer"
             },

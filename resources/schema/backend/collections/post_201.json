@@ -10,7 +10,9 @@
       "items": {
         "additionalProperties": false,
         "properties": {
-          "channel_id": {},
+          "channel_id": {
+             "type": ["integer", "null"]
+          },
           "id": {
             "title": "Id",
             "type": "integer"

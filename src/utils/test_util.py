@@ -4,8 +4,6 @@ import random
 import time
 from collections import defaultdict
 from typing import Callable, Final
-
-import pytest
 from requests import Response
 
 from src.consts.error_messages import ErrMsgDict

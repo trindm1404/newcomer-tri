@@ -33,7 +33,9 @@
         ],
         "additionalProperties": false,
         "properties": {
-          "channel_id": {},
+          "channel_id": {
+             "type": ["integer", "null"]
+          },
             "id": {
               "type": "integer"
             },
