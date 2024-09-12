@@ -30,13 +30,15 @@
             "is_expand",
             "view_mode",
             "icon",
-            "realtime_channel"
+            "realtime_channel",
+            "channel_id"
           ],
           "additionalProperties": false,
           "properties": {
             "id": {
               "type": "integer"
             },
+            "channel_id": {},
             "calendar_uri": {
               "type": "string"
             },
@@ -170,6 +172,7 @@
           "required": [],
           "additionalProperties": false,
           "properties": {
+            "channel_id": {},
             "id": {
               "type": "integer"
             },
