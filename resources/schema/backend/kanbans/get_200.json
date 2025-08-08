@@ -26,7 +26,8 @@
             "show_done_todo",
             "add_new_obj_type",
             "sort_by_type",
-            "is_trashed"
+            "is_trashed",
+            "kanban_status"
           ],
           "additionalProperties": false,
           "properties": {
@@ -77,6 +78,9 @@
             },
             "is_trashed": {
               "type": "number"
+            },
+            "kanban_status": {
+              "type": "array"
             }
           }
         }

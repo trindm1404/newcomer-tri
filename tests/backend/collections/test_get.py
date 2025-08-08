@@ -33,7 +33,6 @@ def test_positive_only_page_size(logger, create_data_collections, get_collection
     create_data_collections(amount=amount)
     test_util.verify_get_page_size_only(get_collections)
 
-
 def test_positive_param_modified_lt(logger, create_data_collections, get_collections):
     amount = 3
     resp_post_data = create_data_collections(amount=amount)

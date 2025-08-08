@@ -23,7 +23,6 @@ def create_data_collections(user_test, user_col):
         return user_test.collections.create_data(
             create_params=dict(parent_id=0, is_trashed=0), amount=amount, modified_gte=start_test_time, **kwargs
         )
-
     return _handler
 
 
@@ -79,7 +78,7 @@ def get_collections(logger, data, schema_collections, res_yaml):
     def _handler(query_params, /, *, user_headers=None, step=TEST, check_code=200, schema="", schema_type="data"):
         if not schema and step == TEST:
             schema = schema_collections["success"][f"get_{check_code}"][schema_type]
-        # logger.info(f"- [GET] Get {api_name}")
+        logger.info(f"- [GET] Get {api_name}")
         resp = Services(user_headers).collections.get(
             query_params, step=step, check_code=check_code, schema=schema)
         return resp

@@ -182,6 +182,7 @@ def verify_get_paging(
             **dict(schema_type=schema_type) if schema_type else {},
         )
         resp_data = resp.get("data", []) or resp.get("data_del", [])
+
         check_data_get_params(resp_data, query)
         full_data.extend(resp_data)
 

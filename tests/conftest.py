@@ -157,7 +157,8 @@ def headers_po_2fa(data, access_token):
 
 @pytest.fixture(scope="session")
 def user_test(data, headers):
-    return Services(headers, data["user"])
+    a = Services(headers, data["user"])
+    return a
 
 
 @pytest.fixture(scope="session")
@@ -191,12 +192,13 @@ def access_token(data, public_key, fake_user, headers_app, access_token_2fa_logi
             otp = qr_otp_util.get_otp_from_qr_code(qr_base64)
             return AdminServices(header_2fa_login).users.post_2fa_verification(payload=dict(totp_token=otp))
         else:
-            return OAuth2Services(headers).token.post(
+            a =  OAuth2Services(headers).token.post(
                 token_model.required(
                     username=user,
                     password=password,
                 )
             )
+            return a
 
     def wrapper(
             *,
